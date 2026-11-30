@@ -3,8 +3,8 @@ import CKEditor from '../../../components/ckeditor/v4/ts_wrapper.js';
 import DailyNewsModule, { DailyNewsObject } from "./daily_news_module.js";
 import Stubegru from '../../../components/stubegru_core/logic/stubegru.js';
 import { Modal } from '../../../components/bootstrap/v3/ts_wrapper.js';
-import Toggle from '../../../components/toggles/toggle.js';
 import UserUtils from '../../../components/user_utils/user_utils.js';
+import StubegruToggle from '../../../components/stubegru_toggle/stubegru_toggle.js';
 
 
 
@@ -13,8 +13,8 @@ export default class DailyNewsView {
 
     richTextEditor: CKEditor;
     modal: Modal;
-    onlyCurrentToggle: Toggle;
-    priorityToggle: Toggle;
+    onlyCurrentToggle: StubegruToggle;
+    priorityToggle: StubegruToggle;
 
     async init() {
         this.richTextEditor = new CKEditor('daily_news_text', { height: "200px", extraPlugins: "wikiword" });
@@ -22,9 +22,9 @@ export default class DailyNewsView {
         this.modal = new Modal('#daily_news_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
 
-        this.priorityToggle = new Toggle("#daily_news_priority");
-        this.onlyCurrentToggle = new Toggle("#daily_news_only_current_toggle");
-        this.onlyCurrentToggle.addEventListener("change", this.updateShowCurrentState);
+        this.priorityToggle = new StubegruToggle("#daily_news_priority");
+        this.onlyCurrentToggle = new StubegruToggle("#daily_news_only_current_toggle");
+        this.onlyCurrentToggle.onChange(this.updateShowCurrentState);
 
         Stubegru.dom.querySelector("#daily_news_create_button").addEventListener("click", DailyNewsModule.controller.showDailyNewsModalForCreate);
         Stubegru.dom.querySelector("#daily_news_modal_form").addEventListener("submit", (event) => {
@@ -35,8 +35,7 @@ export default class DailyNewsView {
         this.resetModalForm(false);
     }
 
-    updateShowCurrentState = () => {
-        let state = this.onlyCurrentToggle.getState();
+    updateShowCurrentState(state) {
         Stubegru.dom.slideToState("#daily_news_item_container_future", state);
     }
 

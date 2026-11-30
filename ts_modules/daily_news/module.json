@@ -16,7 +16,7 @@
         ]
     },
     "html": [
-        "module.html"
+        "daily_news.html"
     ],
     "js": [
         "logic/daily_news_module.js"

@@ -15,7 +15,7 @@
                             <i class="fas fa-plus"></i> Neue Nachricht
                         </button>
 
-                        <input id="daily_news_only_current_toggle" type="checkbox" data-toggle="toggle" data-off="<i class='fas fa-clock'></i>&nbsp; Nur aktuelle anzeigen</button>" data-on="<i class='fas fa-check-double'></i>&nbsp; Alle anzeigen</button>" data-width="200px">
+                        <input type="checkbox" id="daily_news_only_current_toggle" data-off-text="<i class='far fa-clock'></i>&nbsp; Nur aktuelle anzeigen" data-on-text="<i class='fas fa-check-double'></i>&nbsp; Alle anzeigen" data-on-style="primary" data-off-style="default" data-width="220px">
                     </div>
                 </div>
                 <hr>
@@ -75,8 +75,8 @@
                                 <div class="modal-footer stubegru-modal-footer-wide">
                                     <div class="row">
                                         <div class="col-sm-6 text-left">
-                                            <span><b>Priorität:&nbsp;</b></span>
-                                            <input type="checkbox" data-toggle="toggle" id="daily_news_priority" data-on="Wichtig" data-off="Normal" data-width="100px" data-onstyle="danger">
+                                            <label>Priorität:</label>
+                                            <input type="checkbox" id="daily_news_priority" data-off-text="Normal" data-on-text="Wichtig" data-on-style="danger" data-off-style="default" data-width="100px">
                                         </div>
                                         <div class="col-sm-6 d-flex justify-content-end">
                                             <button class="btn btn-default mx-2" data-dismiss="modal" type="button"><i class="fas fa-times"></i>&nbsp; Abbrechen</button>
