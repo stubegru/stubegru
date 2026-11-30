@@ -37,10 +37,8 @@ export default class StubegruToggle {
         update();
     }
     setState(state) {
-        if (this.elem.checked !== state) {
-            this.elem.checked = state;
-            this.elem.dispatchEvent(new Event('change', { bubbles: true }));
-        }
+        this.elem.checked = state;
+        this.elem.dispatchEvent(new Event('change'));
     }
     getState() {
         return this.elem.checked;
