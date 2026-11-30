@@ -41,7 +41,7 @@ class AbsenceView {
         this.wholeDayToggle = new StubegruToggle("#absence_modal_form_whole_day_toggle");
         this.wholeDayToggle.onChange(this.onWholeDayToggleChange);
         this.recurringToggle = new StubegruToggle("#absence_modal_form_recurring_toggle");
-        this.recurringToggle.onChange((state) => Stubegru.dom.setVisibility(".absence-recurring-inputs", state));
+        this.recurringToggle.onChange(this.onRecurringToggleChange);
         this.notificationToggle = new StubegruToggle("#absence_modal_notification_toggle");
         this.form = Stubegru.dom.querySelector('#absence_modal_form');
         this.form.addEventListener("submit", (event) => {
@@ -58,6 +58,11 @@ class AbsenceView {
         //@ts-expect-error TODO: Do this without jQuery
         $('[data-toggle="tooltip"]').tooltip();
     }
+    onRecurringToggleChange(state) {
+        Stubegru.dom.setVisibility(".absence-recurring-inputs", state);
+        Stubegru.dom.setVisibility("#absence_modal_form_end_date", !state); // Hide end-date input if recurring is enabled
+        Stubegru.dom.setVisibility("#absence_modal_form_end_date_info", state); // Show end-date-info if recurring is enabled
+    }
     onWholeDayToggleChange(state) {
         Stubegru.dom.setVisibility(".absence-time-inputs", !state);
         Stubegru.dom.setVisibility(".absence-whole-day-inputs", state);
@@ -67,10 +72,11 @@ class AbsenceView {
     }
     resetModalForm = () => {
         this.form.reset();
-        this.wholeDayToggle.setState(false);
+        this.wholeDayToggle.setState(true);
         this.recurringToggle.setState(false);
         this.notificationToggle.setState(false);
         this.recurringDayLabel.innerHTML = "";
+        Stubegru.dom.hide("#absence_modal_form_end_date_info");
     };
     setFormData(absence) {
         Stubegru.dom.querySelectorAsInput("#absence_modal_form_id").value = absence.id;
@@ -118,7 +124,7 @@ class AbsenceView {
         else {
             //Use date and time
             startString = startDate + " " + startTime;
-            endString = endDate + " " + endTime; //TEST: Use startdate here...?
+            endString = startDate + " " + endTime; // !!! Use start-date here as end-date
         }
         startString = new Date(startString).toISOString();
         endString = new Date(endString).toISOString();
@@ -137,6 +143,9 @@ class AbsenceView {
         };
     }
     isEndTimeBeforeNow(absence) {
+        if (absence.wholeDay) {
+            return false;
+        } //A whole day has never ended :)
         const now = new Date();
         const end = new Date(absence.end);
         const endTimeMillis = end.getTime() % (1000 * 60 * 60 * 24); //get milliseconds since 0:00
@@ -265,8 +274,16 @@ class AbsenceView {
                     endString = "";
                 }
                 else {
-                    startString = formatDate(absence.start, "ab DD.MM.YYYY hh:mm");
-                    endString = formatDate(absence.end, "hh:mm");
+                    if (formatDate(absence.start, "YYYY-MM-DD") == formatDate(new Date(), "YYYY-MM-DD")) {
+                        //If the weekly recurring starts TODAY but in future time => show in present table
+                        startString = `${formatDate(absence.start, "hh:mm")} Uhr`;
+                        endString = `${formatDate(absence.end, "hh:mm")} Uhr`;
+                        tableId = "present";
+                    }
+                    else {
+                        startString = formatDate(absence.start, "ab DD.MM.YYYY hh:mm");
+                        endString = formatDate(absence.end, "hh:mm");
+                    }
                 }
             }
         }
