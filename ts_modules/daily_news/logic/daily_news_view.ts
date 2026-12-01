@@ -102,8 +102,8 @@ export default class DailyNewsView {
                         <p>${textWithRenderedWikiwords}</p>
                         <hr>
                         <div class="row">
-                            <div class="col-12 d-flex justify-content-end">
-                                <button class="btn daily-news-to-wiki-button mx-2 permission-MOVE_TO_WIKI permission-required" data-daily-news-id="${currentNews.id}">
+                            <div class="col-12 d-flex justify-content-end pe-2">
+                                <button class="btn btn-secondary daily-news-to-wiki-button mx-2 permission-MOVE_TO_WIKI permission-required" data-daily-news-id="${currentNews.id}">
                                     <i class="fas fa-share-square"></i>&nbsp; Ins Wiki schieben
                                 </button>
                                 <button class="btn btn-default daily-news-edit-button mx-2 permission-DAILY_NEWS_WRITE permission-required" data-daily-news-id="${currentNews.id}">
