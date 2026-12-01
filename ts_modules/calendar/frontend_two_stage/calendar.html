@@ -1,6 +1,6 @@
 <div class="col-md-12">
     <div class="panel panel-default">
-         <div class="panel-heading">
+        <div class="panel-heading">
             <a href="#collapse_calendar" data-toggle="collapse" aria-expanded="true" class="stubegru-module-title">
                 <h4 class="mb-4"><i class="far fa-calendar-alt"></i> Beratungstermine</h4>
                 <div class="stubegru-module-subtitle">Beratungstermine erstellen und vergeben. Räume und Mailtemplates bearbeiten.</div>
@@ -9,40 +9,37 @@
         <div class="panel-collapse collapse in" id="collapse_calendar" aria-expanded="false">
             <div class="panel-body">
 
-                <div class="panel panel-default">
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-3">
-                                <button id="calendar_new_meeting_button" type="button" class="btn btn-success btn-block permission-MEETINGS_WRITE permission-required">
-                                    <i class="far fa-calendar-plus"></i>&nbsp; Neuer Termin
-                                </button>
-                            </div>
-                            <div class="col-md-9">
-                                <div class="input-group">
+                <div class="row">
+                    <div class="col-md-3">
+                        <button id="calendar_new_meeting_button" type="button" class="btn btn-success btn-block permission-MEETINGS_WRITE permission-required">
+                            <i class="far fa-calendar-plus"></i>&nbsp; Neuer Termin
+                        </button>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="input-group">
 
-                                    <input type="text" class="form-control" placeholder="Suche nach Kunden" id="calendar_search_input">
-                                    <span class="input-group-addon" style="cursor: pointer;" title="Clear filter" id="calendar_search_clear_button"><i class="fas fa-times"></i></span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="calendar_search_info" style="margin-top: 10px;"></div>
-                        <div style="margin-top: 10px; display: none;" id="search_result_container">
-                            <table class="table table-striped table-hover">
-                                <tr>
-                                    <th>Termin</th>
-                                    <th>Kunde</th>
-                                    <th>Beratender</th>
-                                    <th>Datum</th>
-                                    <th>Uhrzeit</th>
-                                </tr>
-                                <tbody id="calendar_search_result_table">
-
-                                </tbody>
-                            </table>
+                            <input type="text" class="form-control" placeholder="Suche nach Kunden" id="calendar_search_input">
+                            <span class="input-group-addon" style="cursor: pointer;" title="Clear filter" id="calendar_search_clear_button"><i class="fas fa-times"></i></span>
                         </div>
                     </div>
                 </div>
+
+                <div id="calendar_search_info" style="margin-top: 10px;"></div>
+                <div style="margin-top: 10px; display: none;" id="search_result_container">
+                    <table class="table table-striped table-hover">
+                        <tr>
+                            <th>Termin</th>
+                            <th>Kunde</th>
+                            <th>Beratender</th>
+                            <th>Datum</th>
+                            <th>Uhrzeit</th>
+                        </tr>
+                        <tbody id="calendar_search_result_table">
+
+                        </tbody>
+                    </table>
+                </div>
+                <br>
 
                 <div id="calendar_filter_container">
                     <div class="alert alert-info">
@@ -156,8 +153,8 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-lg-4" style="display: flex; justify-content: space-between;">
-                                                        <button class="btn btn-info meeting-details" type="button" id="meeting_detail_edit_room_button"><i class="fas fa-pencil-alt"></i>&nbsp;Edit</button>
-                                                        <button class="btn btn-primary meeting-details" type="button" id="meeting_detail_new_room_button"><i class="fas fa-plus"></i>&nbsp;New</button>
+                                                        <button class="btn btn-default meeting-details" type="button" id="meeting_detail_edit_room_button"><i class="fas fa-pencil-alt"></i>&nbsp;Edit</button>
+                                                        <button class="btn btn-success meeting-details" type="button" id="meeting_detail_new_room_button"><i class="fas fa-plus"></i>&nbsp;New</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -172,8 +169,12 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-lg-4" style="display: flex; justify-content: space-between;">
-                                                        <button class="btn btn-info meeting-details" type="button" id="meeting_detail_edit_mail_template_button"><i class="fas fa-pencil-alt"></i>&nbsp;Edit</button>
-                                                        <button class="btn btn-primary meeting-details" type="button" id="meeting_detail_new_mail_template_button"><i class="fas fa-plus"></i>&nbsp;New</button>
+                                                        <button class="btn btn-default meeting-details" type="button" id="meeting_detail_edit_mail_template_button">
+                                                            <i class="fas fa-pencil-alt"></i>&nbsp;Edit
+                                                        </button>
+                                                        <button class="btn btn-success meeting-details" type="button" id="meeting_detail_new_mail_template_button">
+                                                            <i class="fas fa-plus"></i>&nbsp;New
+                                                        </button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -423,9 +424,9 @@
                                 <div class="row">
                                     <div class='col-sm-12'>
                                         <button class="btn btn-danger pull-left calendar-footer-button" type="button" id="meeting_delete_button"><i class="far fa-trash-alt"></i> Termin löschen</button>
-                                        <button data-dismiss="modal" class="btn btn-default" id="meeting_cancel_button" type="button"><i class="fas fa-times"></i> Termineditor schließen</button>
-                                        <button id="meeting_save_button" class="btn btn-success pull-right calendar-footer-button" type="submit" form="calendar_meeting_detail_form"><i class="fas fa-save"></i> Termin speichern</button>
-                                        <button id="meeting_save_next_button" class="btn btn-default pull-right calendar-footer-button" type="submit" form="calendar_meeting_detail_form"><i class="fas fa-check-circle"></i> Speichern und Nächster</button>
+                                        <button data-dismiss="modal" class="btn btn-default" id="meeting_cancel_button" type="button"><i class="fas fa-times"></i> Abbrechen</button>
+                                        <button id="meeting_save_button" class="btn btn-primary pull-right calendar-footer-button" type="submit" form="calendar_meeting_detail_form"><i class="fas fa-save"></i> Termin Speichern</button>
+                                        <button id="meeting_save_next_button" class="btn btn-default pull-right calendar-footer-button" type="submit" form="calendar_meeting_detail_form"><i class="fas fa-arrow-right"></i> Speichern und Nächster</button>
                                     </div>
                                 </div>
                             </div>
