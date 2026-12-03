@@ -55,8 +55,6 @@ class AbsenceView {
             }
         });
         this.resetModalForm();
-        //@ts-expect-error TODO: Do this without jQuery
-        $('[data-toggle="tooltip"]').tooltip();
     }
     onRecurringToggleChange(state) {
         Stubegru.dom.setVisibility(".absence-recurring-inputs", state);

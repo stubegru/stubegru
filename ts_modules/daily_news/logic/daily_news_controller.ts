@@ -48,7 +48,7 @@ export default class DailyNewsController {
     async deleteDailyNews(dailyNewsId) {
         let resp;
         try {
-            let confirmResp = await Alert.deleteConfirm("Nachricht löschen", "Soll die Nachricht wirklich gelöscht werden?");
+            let confirmResp = await Alert.confirmDelete("Nachricht löschen", "Soll die Nachricht wirklich gelöscht werden?");
             if (confirmResp != true) { return; }
             resp = await DailyNewsModule.service.delete(dailyNewsId) as StubegruHttpResponse;
             DailyNewsModule.controller.refreshListView();
@@ -60,13 +60,14 @@ export default class DailyNewsController {
     async moveDailyNewsToWiki(dailyNewsId) {
         let resp;
         try {
-            let confirmResp = await Alert.deleteConfirm("In Wiki Artikel umwandeln?", "Soll diese Tagesaktuelle Info wirklich in einen Wiki Artikel umgewandelt werden? Die Tagesaktuelle Info wird dadurch gelöscht.", "Umwandeln");
+            const text = "Soll diese Tagesaktuelle Info wirklich in einen Wiki Artikel umgewandelt werden? Die Tagesaktuelle Info wird dadurch gelöscht.";
+            let confirmResp = await Alert.confirm("In Wiki Artikel umwandeln?", text, "warning", "Umwandeln");
             if (confirmResp != true) { return; }
             resp = await DailyNewsModule.service.moveToWiki(dailyNewsId) as StubegruHttpResponse;
-            DailyNewsModule.controller.refreshListView();
-            setTimeout(()=>Alert.alertResp(resp),500); //Set Timeout so wait until the last alert is closed //TODO: Make pretty with promises
+            await DailyNewsModule.controller.refreshListView();
+            setTimeout(() => Alert.alertResp(resp), 500); //Set Timeout so wait until the last alert is closed //CLEAN_CODE: Make pretty with promises (needs Sweetalert v2)
         }
-        catch (error) { Alert.alertError(error); }
+        catch (error) { setTimeout(() => Alert.alertError(error), 500); } //CLEAN_CODE: Make pretty with promises (needs Sweetalert v2)
     }
 
     async showDailyNewsModalForUpdate(dailyNewsId: string) {

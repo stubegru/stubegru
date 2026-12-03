@@ -1,7 +1,6 @@
-import Alert from "../../../components/alert/alert.js";
 import Stubegru from "../../../components/stubegru_core/logic/stubegru.js";
 import { StubegruHttpResponse } from "../../../components/stubegru_core/logic/stubegru_fetch.js";
-import DailyNewsModule, { DailyNewsObject } from "./daily_news_module.js";
+import { DailyNewsObject } from "./daily_news_module.js";
 
 export default class DailyNewsService {
 

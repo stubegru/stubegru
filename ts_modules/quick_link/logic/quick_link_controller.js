@@ -48,7 +48,7 @@ export default class QuickLinkController {
     }
     async handleDeleteQuickLink(quickLinkId) {
         try {
-            let confirmResp = await Alert.deleteConfirm("Quicklink löschen", "Soll dieser Quicklink wirklich gelöscht werden?");
+            let confirmResp = await Alert.confirmDelete("Quicklink löschen", "Soll dieser Quicklink wirklich gelöscht werden?");
             if (confirmResp != true) {
                 return;
             }

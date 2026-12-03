@@ -99,7 +99,7 @@ export default class MeetingClientController {
         });
         cv.setAssignDeleteButtonEvent(async () => {
             try {
-                let confirmResp = await Alert.deleteConfirm("Kundendaten löschen", "Sollen die Kundendaten wirklich gelöscht werden? Der Kunde und der Berater werden darüber per Mail informiert.");
+                let confirmResp = await Alert.confirmDelete("Kundendaten löschen", "Sollen die Kundendaten wirklich gelöscht werden? Der Kunde und der Berater werden darüber per Mail informiert.");
                 if (confirmResp != true) {
                     return;
                 }

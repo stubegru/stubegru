@@ -40,7 +40,7 @@ export default class SpamFilterController {
     }
     async handleSpamFilterDelete(spamfilterId) {
         try {
-            let confirmResp = await Alert.deleteConfirm("Spam Filter löschen", "Möchtest du diesen Filter wirklich löschen?");
+            let confirmResp = await Alert.confirmDelete("Spam Filter löschen", "Möchtest du diesen Filter wirklich löschen?");
             if (confirmResp != true) {
                 return;
             }

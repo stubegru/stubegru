@@ -52,7 +52,7 @@ export default class AbsenceController {
 
     async handleDeleteAbsence(absenceId: string) {
         try {
-            let confirmResp = await Alert.deleteConfirm("Abwesenheit löschen", "Soll diese Abwesenheit wirklich gelöscht werden?");
+            let confirmResp = await Alert.confirmDelete("Abwesenheit löschen", "Soll diese Abwesenheit wirklich gelöscht werden?");
             if (confirmResp != true) { return; }
             let resp = await AbsenceModule.service.delete(absenceId) as StubegruHttpResponse;
             AbsenceModule.controller.refreshListView();

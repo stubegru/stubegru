@@ -49,7 +49,7 @@ export default class AbsenceController {
     }
     async handleDeleteAbsence(absenceId) {
         try {
-            let confirmResp = await Alert.deleteConfirm("Abwesenheit löschen", "Soll diese Abwesenheit wirklich gelöscht werden?");
+            let confirmResp = await Alert.confirmDelete("Abwesenheit löschen", "Soll diese Abwesenheit wirklich gelöscht werden?");
             if (confirmResp != true) {
                 return;
             }

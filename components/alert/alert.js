@@ -50,20 +50,20 @@ class Alert {
             }
         });
     }
-    /**
-     * @example let confirmResp = await Alert.deleteConfirm("Element löschen", "Soll dieses Element wirklich gelöscht werden?");
-     */
-    static deleteConfirm(title, text, confirmButtonText = "Löschen") {
+    static confirmDelete(title, text, confirmButtonText = "Löschen") {
+        return Alert.confirm(title, text, "error", confirmButtonText, "#DD6B55");
+    }
+    static confirm(title, text, icon = "info", confirmButtonText = "OK", confirmButtonColor = "#337ab7") {
         return new Promise(function (resolve, reject) {
             //@ts-expect-error Uses JS-Alerts module here
             swal({
                 title: title,
                 text: text,
                 html: true,
-                type: "error",
+                type: icon,
                 showCancelButton: true,
                 cancelButtonText: "Abbrechen",
-                confirmButtonColor: "#DD6B55",
+                confirmButtonColor: confirmButtonColor,
                 confirmButtonText: confirmButtonText,
             }, function (confirmed) {
                 resolve(confirmed);

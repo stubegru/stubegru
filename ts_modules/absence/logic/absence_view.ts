@@ -70,9 +70,6 @@ export default class AbsenceView {
         });
 
         this.resetModalForm();
-
-        //@ts-expect-error TODO: Do this without jQuery
-        $('[data-toggle="tooltip"]').tooltip();
     }
 
 
