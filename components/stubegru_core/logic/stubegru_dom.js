@@ -89,10 +89,10 @@ export default class StubegruDom {
         }
     };
     show(selector) {
-        this.querySelector(selector).style.removeProperty("display");
+        this.querySelector(selector).classList.remove("stubegru-hidden");
     }
     hide(selector) {
-        this.querySelector(selector).style.display = "none";
+        this.querySelector(selector).classList.add("stubegru-hidden");
     }
     setVisibility(selector, state) {
         state ? this.show(selector) : this.hide(selector);

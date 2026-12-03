@@ -57,10 +57,11 @@ stubegru.modules.userUtils.updateAdminElements = async function () {
         stubegru.modules.userUtils.permissionRequests = permissionRequests;
     }
 
-    $(`.permission-required`).hide(); //Hide all
+    document.querySelectorAll(`.permission-required`).forEach(elem => elem.classList.add("stubegru-hidden")) //Hide all
+
     for (let perm of permissionRequests) {
         if (perm.access) {
-            $(`.permission-${perm.name}`).show(); //then show allowed
+            document.querySelectorAll(`.permission-${perm.name}`).forEach(elem => elem.classList.remove("stubegru-hidden")) //Show all elements with present
         }
     }
 }
