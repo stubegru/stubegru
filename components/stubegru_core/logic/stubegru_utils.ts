@@ -83,7 +83,7 @@ export default class StubegruUtils {
     }
 
     showButtonSpinner(target: string | HTMLElement) {
-        let btn = ((typeof (target) == "string") ? Stubegru.dom.querySelector(target) : target) as HTMLButtonElement;
+        let btn = ((typeof (target) == "string") ? document.querySelector(target) : target) as HTMLButtonElement;
 
         const originalContent = btn.innerHTML;
         btn.setAttribute("data-stubegru-original-text", originalContent);
@@ -92,7 +92,7 @@ export default class StubegruUtils {
     }
 
     removeButtonSpinner(target: string | HTMLElement) {
-        let btn = ((typeof (target) == "string") ? Stubegru.dom.querySelector(target) : target) as HTMLButtonElement;
+        let btn = ((typeof (target) == "string") ? document.querySelector(target) : target) as HTMLButtonElement;
         btn.disabled = false;
         btn.innerHTML = btn.getAttribute("data-stubegru-original-text") ?? "Finished";
         btn.removeAttribute("data-stubegru-original-text");

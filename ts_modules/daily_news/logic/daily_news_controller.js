@@ -1,5 +1,4 @@
 import Alert from "../../../components/alert/alert.js";
-import Stubegru from "../../../components/stubegru_core/logic/stubegru.js";
 import DailyNewsModule from "./daily_news_module.js";
 export default class DailyNewsController {
     async init() {
@@ -82,7 +81,7 @@ export default class DailyNewsController {
     }
     async showDailyNewsModalForCreate() {
         try {
-            Stubegru.dom.querySelectorAsInput("#daily_news_id").value = "new";
+            document.querySelector("#daily_news_id").value = "new";
             DailyNewsModule.view.modal.show();
         }
         catch (error) {

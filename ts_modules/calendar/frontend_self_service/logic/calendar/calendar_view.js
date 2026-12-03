@@ -59,11 +59,11 @@ export default class CalendarView {
     }
     async showInfoText() {
         let text = await Stubegru.fetch.getText("ts_modules/calendar/backend/get_self_service_info_text.php");
-        Stubegru.dom.querySelector("#self_service_info_text").innerHTML = text;
+        document.querySelector("#self_service_info_text").innerHTML = text;
     }
     async showCalendarHelp() {
         let text = await Stubegru.fetch.getText("ts_modules/calendar/backend/get_self_service_calendar_help.php");
-        Stubegru.dom.querySelector("#self_service_calendar_help").innerHTML = text;
+        document.querySelector("#self_service_calendar_help").innerHTML = text;
     }
     showAppointmentContainer() {
         Stubegru.dom.hide("#self_service_info_text_container");
@@ -77,7 +77,7 @@ export default class CalendarView {
         //Remove old meetings
         this.fullCalendar.removeAllEvents();
         let titleProperties = { channel: false, owner: false, title: false };
-        let elem = Stubegru.dom.querySelector("#calendar_view_title_properties");
+        let elem = document.querySelector("#calendar_view_title_properties");
         const selectedOptions = elem.querySelectorAll('option:checked');
         Array.from(selectedOptions).forEach((elem) => titleProperties[elem.value] = true);
         //Add new meetings

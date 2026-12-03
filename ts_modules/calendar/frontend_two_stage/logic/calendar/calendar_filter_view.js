@@ -20,17 +20,17 @@ class CalendarFilterView {
     }
     async initFilterDropdowns(meetingList) {
         //Channel Filter
-        const channelFilterElem = Stubegru.dom.querySelector(`.calendar-filter-input[name='channel']`);
+        const channelFilterElem = document.querySelector(`.calendar-filter-input[name='channel']`);
         for (let propName in CalendarFilterView.channelDescriptions) {
             channelFilterElem.add(new Option(MeetingView.channelDescriptions[propName], propName));
         }
         ;
         //Free/Assigned Filter
-        const freeFilterElem = Stubegru.dom.querySelector(`.calendar-filter-input[name='filterAssignState']`);
+        const freeFilterElem = document.querySelector(`.calendar-filter-input[name='filterAssignState']`);
         freeFilterElem.add(new Option("Freie Termine", "free"));
         freeFilterElem.add(new Option("Vergebene Termine", "assigned"));
         //Owner filter
-        const ownerFilterElem = Stubegru.dom.querySelector(`.calendar-filter-input[name='ownerId']`);
+        const ownerFilterElem = document.querySelector(`.calendar-filter-input[name='ownerId']`);
         //Add all meeting-owner to the filter list once
         let knownAdvisors = []; //list of user ids
         for (let meeting of meetingList) {

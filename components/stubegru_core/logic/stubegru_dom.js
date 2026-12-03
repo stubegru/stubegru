@@ -1,17 +1,5 @@
 import Stubegru from "./stubegru.js";
 export default class StubegruDom {
-    /**
-     * Selects an Element from the DOM as HTMLInputElement
-     */
-    querySelectorAsInput(selector) {
-        return document.querySelector(selector);
-    }
-    querySelector(selector) {
-        return document.querySelector(selector);
-    }
-    querySelectorAll(selector) {
-        return document.querySelectorAll(selector);
-    }
     addEventListener(target, eventType, callback) {
         //@ts-expect-error
         $(target).on(eventType, callback);
@@ -21,7 +9,7 @@ export default class StubegruDom {
         $(target).off(eventType);
     }
     slideUp = (target, duration = 500) => {
-        let elem = (typeof (target) == "string") ? this.querySelector(target) : target;
+        let elem = (typeof (target) == "string") ? document.querySelector(target) : target;
         elem.style.transitionProperty = 'height, margin, padding';
         elem.style.transitionDuration = duration + 'ms';
         elem.style.boxSizing = 'border-box';
@@ -47,7 +35,7 @@ export default class StubegruDom {
         }, duration);
     };
     slideDown = (target, duration = 500) => {
-        let elem = (typeof (target) == "string") ? this.querySelector(target) : target;
+        let elem = (typeof (target) == "string") ? document.querySelector(target) : target;
         elem.style.removeProperty('display');
         let display = window.getComputedStyle(elem).display;
         if (display === 'none')
@@ -80,7 +68,7 @@ export default class StubegruDom {
         return state ? this.slideDown(target, duration) : this.slideUp(target, duration);
     };
     slideToggle = (target, duration = 500) => {
-        let elem = (typeof (target) == "string") ? this.querySelector(target) : target;
+        let elem = (typeof (target) == "string") ? document.querySelector(target) : target;
         if (window.getComputedStyle(elem).display === 'none') {
             return this.slideDown(elem, duration);
         }
@@ -89,10 +77,10 @@ export default class StubegruDom {
         }
     };
     show(selector) {
-        this.querySelector(selector).classList.remove("stubegru-hidden");
+        document.querySelector(selector).classList.remove("stubegru-hidden");
     }
     hide(selector) {
-        this.querySelector(selector).classList.add("stubegru-hidden");
+        document.querySelector(selector).classList.add("stubegru-hidden");
     }
     setVisibility(selector, state) {
         state ? this.show(selector) : this.hide(selector);
@@ -104,7 +92,7 @@ export default class StubegruDom {
      */
     async loadHtml(path, selector = "body") {
         let html = await Stubegru.fetch.getText(path);
-        this.querySelector(selector).insertAdjacentHTML("beforeend", html);
+        document.querySelector(selector).insertAdjacentHTML("beforeend", html);
     }
     /**
      * Load remote CSS and append to current document

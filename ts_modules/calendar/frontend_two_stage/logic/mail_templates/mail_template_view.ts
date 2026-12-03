@@ -13,14 +13,14 @@ export default class MailTemplateView {
         await this.showTemplateVariables(); //Show available template variables
         await this.initTemplateEditButtons();
 
-        Stubegru.dom.querySelectorAll(".meeting-template-input").forEach(elem => Stubegru.dom.addEventListener(elem, "change", () => CalendarModule.meetingView.setUnsavedChanges(true)));
+        document.querySelectorAll<HTMLElement>(".meeting-template-input").forEach(elem => Stubegru.dom.addEventListener(elem, "change", () => CalendarModule.meetingView.setUnsavedChanges(true)));
     }
 
     /**
     * Reset all inputs in the Calendar meeting mail template form
     */
     resetTemplateForm() {
-        let form = Stubegru.dom.querySelector("#meeting_detail_mail_template_form") as HTMLFormElement;
+        let form = document.querySelector("#meeting_detail_mail_template_form") as HTMLFormElement;
         form.reset();
         this.richTextEditor.setData("");
     }
@@ -38,7 +38,7 @@ export default class MailTemplateView {
             }
         }
         selectHtml += postHtml;
-        Stubegru.dom.querySelector("#meeting_detail_mail_template").innerHTML = selectHtml;
+        document.querySelector("#meeting_detail_mail_template").innerHTML = selectHtml;
     }
 
     async initTemplateEditButtons() {
@@ -77,7 +77,7 @@ export default class MailTemplateView {
             varHtml += `</ul><br>`;
         }
 
-        Stubegru.dom.querySelector("#mail_template_variables_container").innerHTML = varHtml;
+        document.querySelector("#mail_template_variables_container").innerHTML = varHtml;
     }
 
     setTemplateFormVisible(isVisible: boolean) {
@@ -86,17 +86,17 @@ export default class MailTemplateView {
 
     getTemplateData() {
         let templateData = {} as MailTemplate;
-        templateData.id = Stubegru.dom.querySelectorAsInput("#mail_template_id").value;
-        templateData.titel = Stubegru.dom.querySelectorAsInput("#mail_template_title").value;
-        templateData.betreff = Stubegru.dom.querySelectorAsInput("#mail_template_subject").value;
+        templateData.id = document.querySelector<HTMLInputElement>("#mail_template_id").value;
+        templateData.titel = document.querySelector<HTMLInputElement>("#mail_template_title").value;
+        templateData.betreff = document.querySelector<HTMLInputElement>("#mail_template_subject").value;
         templateData.text = this.richTextEditor.getData();
         return templateData;
     }
 
     setTemplateData(templateData: MailTemplate) {
-        Stubegru.dom.querySelectorAsInput("#mail_template_id").value = templateData.id;
-        Stubegru.dom.querySelectorAsInput("#mail_template_title").value = templateData.titel;
-        Stubegru.dom.querySelectorAsInput("#mail_template_subject").value = templateData.betreff;
+        document.querySelector<HTMLInputElement>("#mail_template_id").value = templateData.id;
+        document.querySelector<HTMLInputElement>("#mail_template_title").value = templateData.titel;
+        document.querySelector<HTMLInputElement>("#mail_template_subject").value = templateData.betreff;
         this.richTextEditor.setData(templateData.text)
     }
 }

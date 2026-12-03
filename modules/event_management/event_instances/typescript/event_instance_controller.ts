@@ -104,7 +104,7 @@ class EventInstanceController {
 
 
     static registerEditButtons() {
-        let editBtnList = document.querySelectorAll(".event-instance-edit-button");
+        let editBtnList = document.querySelectorAll<HTMLElement>(".event-instance-edit-button");
         editBtnList.forEach(btn => {
             btn.addEventListener("click", () => {
                 let eventInstanceId = btn.getAttribute("data-event-instance-id");
@@ -114,7 +114,7 @@ class EventInstanceController {
     }
 
     static registerDeleteButtons() {
-        let deleteBtnList = document.querySelectorAll(".event-instance-delete-button");
+        let deleteBtnList = document.querySelectorAll<HTMLElement>(".event-instance-delete-button");
         deleteBtnList.forEach(btn => {
             btn.addEventListener("click", () => {
                 let eventInstanceId = btn.getAttribute("data-event-instance-id");

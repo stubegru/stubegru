@@ -5,7 +5,7 @@ export default class StubegruToggle {
         Stubegru.dom.loadCss("components/stubegru_toggle/stubegru_toggle.css");
     }
     constructor(selector) {
-        let elem = Stubegru.dom.querySelectorAsInput(selector);
+        let elem = document.querySelector(selector);
         this.elem = elem;
         if (elem.dataset.initialized) {
             console.warn(`Checkbox with selector ${selector} is already initialized.`);

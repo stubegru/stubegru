@@ -111,7 +111,7 @@ class EventTypeController {
 
 
     static registerEditButtons() {
-        let editBtnList = document.querySelectorAll(".event-type-edit-button");
+        let editBtnList = document.querySelectorAll<HTMLElement>(".event-type-edit-button");
         editBtnList.forEach(btn => {
             btn.addEventListener("click", () => {
                 let eventTypeId = btn.getAttribute("data-event-type-id");
@@ -121,7 +121,7 @@ class EventTypeController {
     }
 
     static registerPlusButtons() {
-        let plusBtnList = document.querySelectorAll(".event-type-plus-button");
+        let plusBtnList = document.querySelectorAll<HTMLElement>(".event-type-plus-button");
         plusBtnList.forEach(btn => {
             btn.addEventListener("click", () => {
                 let eventTypeId = btn.getAttribute("data-event-type-id");
@@ -131,7 +131,7 @@ class EventTypeController {
     }
 
     static registerDeleteButtons() {
-        let deleteBtnList = document.querySelectorAll(".event-type-delete-button");
+        let deleteBtnList = document.querySelectorAll<HTMLElement>(".event-type-delete-button");
         deleteBtnList.forEach(btn => {
             btn.addEventListener("click", () => {
                 let eventTypeId = btn.getAttribute("data-event-type-id");

@@ -101,9 +101,9 @@ export default class Alert {
                         ${options.text}
                     </div>`;
 
-        Stubegru.dom.querySelector("#stubegruToastsContainer").insertAdjacentHTML("beforeend", html);
+        document.querySelector("#stubegruToastsContainer").insertAdjacentHTML("beforeend", html);
         Stubegru.dom.slideDown(`#${toastId}`);
-        setTimeout(() => Stubegru.dom.querySelector(`#${toastId}`).remove(), Alert.TOAST_LIVETIME);
+        setTimeout(() => document.querySelector(`#${toastId}`).remove(), Alert.TOAST_LIVETIME);
     }
 
 }

@@ -80,7 +80,7 @@ export default class DailyNewsController {
 
     async showDailyNewsModalForCreate() {
         try {
-            Stubegru.dom.querySelectorAsInput("#daily_news_id").value = "new";
+            document.querySelector<HTMLInputElement>("#daily_news_id").value = "new";
             DailyNewsModule.view.modal.show();
         }
         catch (error) { Alert.alertError(error); }

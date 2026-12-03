@@ -1,9 +1,8 @@
-import Stubegru from '../../../components/stubegru_core/logic/stubegru.js';
 import TelephoneNoteModule from "./telephone_note_module.js";
 export default class TelephoneNoteView {
     form;
     constructor() {
-        this.form = Stubegru.dom.querySelector('#telephone_note_form');
+        this.form = document.querySelector('#telephone_note_form');
         this.form.addEventListener("submit", (event) => {
             event.preventDefault();
             TelephoneNoteModule.controller.handleSendTelephoneNote();
@@ -15,13 +14,13 @@ export default class TelephoneNoteView {
     };
     getFormData() {
         return {
-            name: Stubegru.dom.querySelectorAsInput("#telephone_note_form_name").value,
-            studentId: Stubegru.dom.querySelectorAsInput("#telephone_note_form_student_id").value,
-            phone: Stubegru.dom.querySelectorAsInput("#telephone_note_form_phone").value,
-            mail: Stubegru.dom.querySelectorAsInput("#telephone_note_form_mail").value,
-            note: Stubegru.dom.querySelectorAsInput("#telephone_note_form_note").value,
-            recipient: Stubegru.dom.querySelectorAsInput("#telephone_note_form_recipients").value,
-            issue: Stubegru.dom.querySelectorAsInput("#telephone_note_form_issue").value
+            name: document.querySelector("#telephone_note_form_name").value,
+            studentId: document.querySelector("#telephone_note_form_student_id").value,
+            phone: document.querySelector("#telephone_note_form_phone").value,
+            mail: document.querySelector("#telephone_note_form_mail").value,
+            note: document.querySelector("#telephone_note_form_note").value,
+            recipient: document.querySelector("#telephone_note_form_recipients").value,
+            issue: document.querySelector("#telephone_note_form_issue").value
         };
     }
     setRecipientsList(userList) {
@@ -29,6 +28,6 @@ export default class TelephoneNoteView {
         for (const user of userList) {
             html += `<option value="${user.mail}">${user.name}</option>`;
         }
-        Stubegru.dom.querySelector("#telephone_note_form_recipients").innerHTML = html;
+        document.querySelector("#telephone_note_form_recipients").innerHTML = html;
     }
 }

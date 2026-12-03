@@ -13,7 +13,7 @@ class EventTypeView {
 
         //insert userLists
         const allUsersList = await EventTypeController.stubegru.modules.userUtils.getUserByPermission("EVENT_MGMT_ASSIGNEE");
-        document.querySelectorAll(`#eventTypeModalForm select[data-user="all"]`).forEach((elem: HTMLSelectElement) => {
+        document.querySelectorAll<HTMLElement>(`#eventTypeModalForm select[data-user="all"]`).forEach((elem: HTMLSelectElement) => {
             for (const user of allUsersList) {
                 elem.add(new Option(user.name, user.id));
             }
@@ -106,7 +106,7 @@ class EventTypeView {
     }
 
     static setCheckboxValues(selector: string, values: string[]) {
-        let checkBoxList = document.querySelectorAll(selector) as NodeListOf<HTMLInputElement>;
+        let checkBoxList = document.querySelectorAll<HTMLElement>(selector) as NodeListOf<HTMLInputElement>;
 
         for (const checkboxElem of checkBoxList) {
             checkboxElem.checked = (values.indexOf(checkboxElem.getAttribute("value")) != -1);
@@ -121,7 +121,7 @@ class EventTypeView {
 
         //generate list of multi-select's names
         let multipleNamesList = [];
-        let elementList = document.querySelectorAll(`#eventTypeModalForm select[multiple]`);
+        let elementList = document.querySelectorAll<HTMLElement>(`#eventTypeModalForm select[multiple]`);
         elementList.forEach(e => multipleNamesList.push(e.getAttribute("name")));
 
         //add special multiple keys
@@ -151,7 +151,7 @@ class EventTypeView {
     static resetModalForm() {
         let form = document.getElementById("eventTypeModalForm") as HTMLFormElement;
         form.reset();
-        document.querySelectorAll(`#eventTypeModalForm input[type='checkbox'][data-toggle='toggle']`).forEach(elem => { elem.dispatchEvent(new Event("change")); }); //trigger change event on toggles to update state
+        document.querySelectorAll<HTMLElement>(`#eventTypeModalForm input[type='checkbox'][data-toggle='toggle']`).forEach(elem => { elem.dispatchEvent(new Event("change")); }); //trigger change event on toggles to update state
         EventTypeController.editMode = undefined;
         EventTypeController.currentEventTypeId = undefined;
     }

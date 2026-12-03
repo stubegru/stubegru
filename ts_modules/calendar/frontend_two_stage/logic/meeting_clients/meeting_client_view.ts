@@ -10,7 +10,7 @@ export default class MeetingClientView {
     assignFeedbackModal: AssignFeedbackModal;
 
     init() {
-        Stubegru.dom.querySelectorAll(".meeting-client").forEach(elem => Stubegru.dom.addEventListener(elem, "change", () => CalendarModule.meetingView.setUnsavedChanges(true)));
+        document.querySelectorAll<HTMLElement>(".meeting-client").forEach(elem => Stubegru.dom.addEventListener(elem, "change", () => CalendarModule.meetingView.setUnsavedChanges(true)));
         this.assignFeedbackModal = new AssignFeedbackModal();
         Stubegru.dom.addEventListener("#meeting_assign_update_mail_button", "click", this.enableClientMailUpdateForm);
         Stubegru.dom.addEventListener("#meeting_assign_update_mail_cancel_button", "click", () => this.enableClientMailUpdateForm(false));
@@ -19,16 +19,16 @@ export default class MeetingClientView {
     resetClientForm = () => {
         this.enableClientMailUpdateForm(false);
         this.enableClientForm(true);
-        (Stubegru.dom.querySelector("#meeting_client_data_form") as HTMLFormElement).reset();
+        (document.querySelector("#meeting_client_data_form") as HTMLFormElement).reset();
     }
 
     enableClientForm(isEnabled) {
-        Stubegru.dom.querySelectorAll('.meeting-client').forEach(elem => (elem as HTMLFormElement).disabled = !isEnabled);
+        document.querySelectorAll<HTMLElement>('.meeting-client').forEach(elem => (elem as HTMLFormElement).disabled = !isEnabled);
     }
 
     enableClientMailUpdateForm(isEnabled = true) {
-        Stubegru.dom.querySelectorAsInput('#meeting_client_mail').disabled = !isEnabled;
-        if (isEnabled) { Stubegru.dom.querySelectorAsInput('#meeting_client_mail').focus(); }
+        document.querySelector<HTMLInputElement>('#meeting_client_mail').disabled = !isEnabled;
+        if (isEnabled) { document.querySelector<HTMLInputElement>('#meeting_client_mail').focus(); }
         Stubegru.dom.slideToState("#meeting_assign_update_mail_submit_button", isEnabled);
         Stubegru.dom.slideToState("#meeting_assign_update_mail_cancel_button", isEnabled);
         Stubegru.dom.setVisibility("#meeting_assign_update_mail_button", !isEnabled);
@@ -108,28 +108,28 @@ export default class MeetingClientView {
     }
 
     getUpdateMailAddress() {
-        return Stubegru.dom.querySelectorAsInput("#meeting_client_mail").value;
+        return document.querySelector<HTMLInputElement>("#meeting_client_mail").value;
     }
 
     getClientData() {
         let clientData = {} as MeetingClient;
-        clientData.name = Stubegru.dom.querySelectorAsInput("#meeting_client_name").value;
-        clientData.mail = Stubegru.dom.querySelectorAsInput("#meeting_client_mail").value;
-        clientData.phone = Stubegru.dom.querySelectorAsInput("#meeting_client_phone").value;
-        clientData.formular = Stubegru.dom.querySelectorAsInput("#meeting_client_survey").value;
-        clientData.description = Stubegru.dom.querySelectorAsInput("#meeting_client_issue").value;
-        clientData.channel = Stubegru.dom.querySelectorAsInput("#meeting_client_channel").value;
+        clientData.name = document.querySelector<HTMLInputElement>("#meeting_client_name").value;
+        clientData.mail = document.querySelector<HTMLInputElement>("#meeting_client_mail").value;
+        clientData.phone = document.querySelector<HTMLInputElement>("#meeting_client_phone").value;
+        clientData.formular = document.querySelector<HTMLInputElement>("#meeting_client_survey").value;
+        clientData.description = document.querySelector<HTMLInputElement>("#meeting_client_issue").value;
+        clientData.channel = document.querySelector<HTMLInputElement>("#meeting_client_channel").value;
         return clientData;
     }
 
     setClientData = (client: MeetingClient) => {
         this.initClientChannelDropdown(client.channel);
-        Stubegru.dom.querySelectorAsInput('#meeting_client_name').value = client.name;
-        Stubegru.dom.querySelectorAsInput('#meeting_client_mail').value = client.mail;
-        Stubegru.dom.querySelectorAsInput('#meeting_client_issue').value = client.description;
-        Stubegru.dom.querySelectorAsInput('#meeting_client_survey').value = client.formular;
-        Stubegru.dom.querySelectorAsInput('#meeting_client_channel').value = client.channel;
-        Stubegru.dom.querySelectorAsInput('#meeting_client_phone').value = this.prettyPrintPhoneNumber(client.phone);
+        document.querySelector<HTMLInputElement>('#meeting_client_name').value = client.name;
+        document.querySelector<HTMLInputElement>('#meeting_client_mail').value = client.mail;
+        document.querySelector<HTMLInputElement>('#meeting_client_issue').value = client.description;
+        document.querySelector<HTMLInputElement>('#meeting_client_survey').value = client.formular;
+        document.querySelector<HTMLInputElement>('#meeting_client_channel').value = client.channel;
+        document.querySelector<HTMLInputElement>('#meeting_client_phone').value = this.prettyPrintPhoneNumber(client.phone);
     }
 
     prettyPrintPhoneNumber(phone: string) {
@@ -157,6 +157,6 @@ export default class MeetingClientView {
         for (let channelId of channelOptions) {
             html += `<option value="${channelId}">${names[channelId]}</option>`;
         }
-        Stubegru.dom.querySelector("#meeting_client_channel").innerHTML = html;
+        document.querySelector("#meeting_client_channel").innerHTML = html;
     }
 }

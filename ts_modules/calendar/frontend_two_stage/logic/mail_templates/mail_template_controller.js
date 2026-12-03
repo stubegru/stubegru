@@ -1,5 +1,4 @@
 import Alert from "../../../../../components/alert/alert.js";
-import Stubegru from "../../../../../components/stubegru_core/logic/stubegru.js";
 import CalendarModule from "../calendar_module.js";
 export default class MailTemplateController {
     mailTemplateList;
@@ -30,7 +29,7 @@ export default class MailTemplateController {
     }
     async showMailTemplateFormForUpdate() {
         try {
-            const templateId = Stubegru.dom.querySelectorAsInput("#meeting_detail_mail_template").value;
+            const templateId = document.querySelector("#meeting_detail_mail_template").value;
             if (templateId == null || templateId == "") {
                 Alert.alert({
                     title: "Mailvorlage bearbeiten:",
@@ -51,7 +50,7 @@ export default class MailTemplateController {
     async showMailTemplateFormForCreate() {
         try {
             CalendarModule.mailTemplateView.resetTemplateForm();
-            Stubegru.dom.querySelectorAsInput("#mail_template_id").value = "new";
+            document.querySelector("#mail_template_id").value = "new";
             CalendarModule.mailTemplateView.setTemplateFormVisible(true);
         }
         catch (error) {
@@ -61,7 +60,7 @@ export default class MailTemplateController {
     async saveMailTemplate(event) {
         try {
             event.preventDefault();
-            let templateId = Stubegru.dom.querySelectorAsInput("#mail_template_id").value;
+            let templateId = document.querySelector("#mail_template_id").value;
             let templateData = CalendarModule.mailTemplateView.getTemplateData();
             let resp;
             if (templateId == "new") {
@@ -82,8 +81,8 @@ export default class MailTemplateController {
             CalendarModule.mailTemplateView.resetTemplateForm();
             CalendarModule.mailTemplateView.setTemplateFormVisible(false);
             //auto-select previously edited/created template
-            Stubegru.dom.querySelectorAsInput("#meeting_detail_mail_template").value = templateId;
-            Stubegru.dom.querySelector("#meeting_detail_mail_template").dispatchEvent(new Event("change"));
+            document.querySelector("#meeting_detail_mail_template").value = templateId;
+            document.querySelector("#meeting_detail_mail_template").dispatchEvent(new Event("change"));
         }
         catch (error) {
             Alert.alertError(error);
@@ -104,7 +103,7 @@ export default class MailTemplateController {
             if (confirmResp != true) {
                 return;
             }
-            let templateId = Stubegru.dom.querySelectorAsInput("#mail_template_id").value;
+            let templateId = document.querySelector("#mail_template_id").value;
             if (templateId != "new") {
                 let resp = await CalendarModule.mailTemplateService.delete(templateId);
                 Alert.alertResp(resp, "Mailvorlage Löschen");

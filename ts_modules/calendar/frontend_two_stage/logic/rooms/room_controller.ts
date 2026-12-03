@@ -38,7 +38,7 @@ export default class RoomController {
 
     async showRoomFormForUpdate() {
         try {
-            const roomId = Stubegru.dom.querySelectorAsInput("#meeting_detail_room").value;
+            const roomId = document.querySelector<HTMLInputElement>("#meeting_detail_room").value;
 
             if (roomId == null || roomId == "") {
                 Alert.alert({
@@ -61,7 +61,7 @@ export default class RoomController {
     async showRoomFormForCreate() {
         try {
             CalendarModule.roomView.resetRoomForm();
-            Stubegru.dom.querySelectorAsInput("#raum_id").value = "new";
+            document.querySelector<HTMLInputElement>("#raum_id").value = "new";
             CalendarModule.roomView.setRoomFormVisible(true);
         } catch (error) {
             Alert.alertError(error);
@@ -72,7 +72,7 @@ export default class RoomController {
     async saveRoom(event: Event) {
         try {
             event.preventDefault();
-            let roomId = Stubegru.dom.querySelectorAsInput("#raum_id").value;
+            let roomId = document.querySelector<HTMLInputElement>("#raum_id").value;
             const roomData = CalendarModule.roomView.getRoomData();
             let resp: StubegruHttpResponse;
 
@@ -95,8 +95,8 @@ export default class RoomController {
             CalendarModule.roomView.setRoomFormVisible(false);
 
             //auto-select previously edited/created room
-            Stubegru.dom.querySelectorAsInput("#meeting_detail_room").value = roomId;
-            Stubegru.dom.querySelector("#meeting_detail_room").dispatchEvent(new Event("change"));
+            document.querySelector<HTMLInputElement>("#meeting_detail_room").value = roomId;
+            document.querySelector("#meeting_detail_room").dispatchEvent(new Event("change"));
         } catch (error) {
             Alert.alertError(error);
         }
@@ -117,7 +117,7 @@ export default class RoomController {
         try {
             let confirmResp = await Alert.deleteConfirm("Raum löschen", "Soll dieser Raum wirklich gelöscht werden?");
             if (confirmResp != true) { return; }
-            let roomId = Stubegru.dom.querySelectorAsInput("#raum_id").value;
+            let roomId = document.querySelector<HTMLInputElement>("#raum_id").value;
             if (roomId != "new") {
                 let resp = await CalendarModule.roomService.delete(roomId);
 

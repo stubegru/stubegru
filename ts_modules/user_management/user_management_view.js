@@ -5,13 +5,13 @@ import UserManagementModule from './user_management_module.js';
 export default class UserManagementView {
     table;
     modal;
-    modalForm = Stubegru.dom.querySelector("#user_management_modal_form");
+    modalForm = document.querySelector("#user_management_modal_form");
     async init() {
         this.modal = new Modal('#user_management_modal');
         //Reset monitoring form if the modal is closed
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
         this.modal.addEventListener("hide.bs.modal", UserManagementModule.controller.refreshUserList);
-        Stubegru.dom.querySelector('#user_management_modal_form_role').addEventListener('change', this.onRoleSelect);
+        document.querySelector('#user_management_modal_form_role').addEventListener('change', this.onRoleSelect);
         let tableColumns = {
             id: "Id",
             name: "Name",
@@ -20,8 +20,8 @@ export default class UserManagementView {
             roleText: "Rolle",
             actionButton: "",
         };
-        let searchInput = Stubegru.dom.querySelectorAsInput("#user_management_filter_input");
-        let searchInputClear = Stubegru.dom.querySelectorAsInput("#user_management_filter_clear_button");
+        let searchInput = document.querySelector("#user_management_filter_input");
+        let searchInputClear = document.querySelector("#user_management_filter_clear_button");
         this.table = new TableSortable("#user_management_table", tableColumns, searchInput, searchInputClear, 10, this.registerListItemButtons);
         Stubegru.dom.addEventListener("#user_management_create_user_button", "click", UserManagementModule.controller.showUserModalForCreate);
         Stubegru.dom.addEventListener("#user_management_modal_form_password_change_button", "click", () => this.showPasswordField(true));
@@ -32,7 +32,7 @@ export default class UserManagementView {
         for (const role of presets) {
             html += `<option value="${role.id}" title="${role.description}">${role.name}</option>`;
         }
-        Stubegru.dom.querySelector("#user_management_modal_form_role").innerHTML = html;
+        document.querySelector("#user_management_modal_form_role").innerHTML = html;
     }
     async updateListView(userList) {
         let tableDataList = [];
@@ -49,14 +49,14 @@ export default class UserManagementView {
             tableDataList.push(user);
         }
         this.table.update(tableDataList, "id"); //button events are registered by table's onUpdate function
-        Stubegru.dom.querySelectorAsInput("#user_management_filter_input").value = "";
+        document.querySelector("#user_management_filter_input").value = "";
     }
     registerListItemButtons() {
-        Stubegru.dom.querySelectorAll(".user-management-edit-btn").forEach(elem => {
+        document.querySelectorAll(".user-management-edit-btn").forEach(elem => {
             const userId = elem.getAttribute("data-user-id");
             Stubegru.dom.addEventListener(elem, "click", () => UserManagementModule.controller.showUserModalForUpdate(userId));
         });
-        Stubegru.dom.querySelectorAll(".user-management-delete-btn").forEach(elem => {
+        document.querySelectorAll(".user-management-delete-btn").forEach(elem => {
             const userId = elem.getAttribute("data-user-id");
             Stubegru.dom.addEventListener(elem, "click", () => UserManagementModule.controller.handleUserDelete(userId));
         });
@@ -72,23 +72,23 @@ export default class UserManagementView {
      * Sets form data AND generates PermissionToggles
      */
     setModalFormData(userData) {
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_name").value = userData.name;
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_mail").value = userData.mail;
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_account").value = userData.account;
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_role").value = userData.role;
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_password").value = ""; //Password field is set to empty value
+        document.querySelector("#user_management_modal_form_name").value = userData.name;
+        document.querySelector("#user_management_modal_form_mail").value = userData.mail;
+        document.querySelector("#user_management_modal_form_account").value = userData.account;
+        document.querySelector("#user_management_modal_form_role").value = userData.role;
+        document.querySelector("#user_management_modal_form_password").value = ""; //Password field is set to empty value
         this.showPasswordField(false);
         this.generatePermissionToggles(userData.permissions);
     }
     getModalFormData() {
         let userData = {};
-        userData.name = Stubegru.dom.querySelectorAsInput("#user_management_modal_form_name").value;
-        userData.mail = Stubegru.dom.querySelectorAsInput("#user_management_modal_form_mail").value;
-        userData.account = Stubegru.dom.querySelectorAsInput("#user_management_modal_form_account").value;
-        userData.role = Stubegru.dom.querySelectorAsInput("#user_management_modal_form_role").value;
+        userData.name = document.querySelector("#user_management_modal_form_name").value;
+        userData.mail = document.querySelector("#user_management_modal_form_mail").value;
+        userData.account = document.querySelector("#user_management_modal_form_account").value;
+        userData.role = document.querySelector("#user_management_modal_form_role").value;
         //Nur wenn in das Passwort Input etwas eingetragen wurde, wird das Passwort geändert und als Hash in der DB gespeichert
-        if (Stubegru.dom.querySelectorAsInput("#user_management_modal_form_password").value != "") {
-            userData.password = Stubegru.dom.querySelectorAsInput("#user_management_modal_form_password").value;
+        if (document.querySelector("#user_management_modal_form_password").value != "") {
+            userData.password = document.querySelector("#user_management_modal_form_password").value;
             userData.pwdChanged = true;
         }
         else {
@@ -97,18 +97,18 @@ export default class UserManagementView {
         }
         //Permissions
         userData.permissions = [];
-        Stubegru.dom.querySelectorAll('.user-management-permission-toggle:checked').forEach((elem) => {
+        document.querySelectorAll('.user-management-permission-toggle:checked').forEach((elem) => {
             userData.permissions.push(elem.getAttribute("data-permission-id"));
         });
         return userData;
     }
     resetModalForm = () => {
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_name").value = "";
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_mail").value = "";
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_account").value = "";
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_role").value = "";
-        Stubegru.dom.querySelectorAsInput("#user_management_modal_form_password").value = "";
-        Stubegru.dom.querySelector("#user_management_modal_form_permission_container").innerHTML = "";
+        document.querySelector("#user_management_modal_form_name").value = "";
+        document.querySelector("#user_management_modal_form_mail").value = "";
+        document.querySelector("#user_management_modal_form_account").value = "";
+        document.querySelector("#user_management_modal_form_role").value = "";
+        document.querySelector("#user_management_modal_form_password").value = "";
+        document.querySelector("#user_management_modal_form_permission_container").innerHTML = "";
         this.showPasswordField(true);
     };
     showPasswordField(isVisible) {
@@ -116,7 +116,7 @@ export default class UserManagementView {
         Stubegru.dom.setVisibility("#user_management_modal_form_password_change_button", !isVisible);
     }
     async generatePermissionToggles(userPermissions) {
-        Stubegru.dom.querySelector("#user_management_modal_form_permission_container").innerHTML = ""; //Clear container
+        document.querySelector("#user_management_modal_form_permission_container").innerHTML = ""; //Clear container
         let html = "";
         for (let perm of UserManagementModule.controller.allPermissions) {
             let isChecked = "";
@@ -138,13 +138,13 @@ export default class UserManagementView {
                         </div>
                     </div>`;
         }
-        Stubegru.dom.querySelector("#user_management_modal_form_permission_container").innerHTML = html;
+        document.querySelector("#user_management_modal_form_permission_container").innerHTML = html;
         //@ts-expect-error
         $(`.user-management-permission-toggle`).bootstrapToggle();
     }
     //Wird aufgerufen, wenn die Rolle im Modal Dropdown geändert wird um default Berechtigungen zu setzen
     onRoleSelect() {
-        const roleId = Stubegru.dom.querySelectorAsInput("#user_management_modal_form_role").value;
+        const roleId = document.querySelector("#user_management_modal_form_role").value;
         const roleProps = UserManagementModule.controller.getRoleData(roleId);
         if (roleProps == undefined) {
             console.error(`Selected role has id ${roleId}. But this role has no presets.`);

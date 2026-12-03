@@ -72,7 +72,7 @@ export default class AbsenceController {
 
     async showAbsenceModalForCreate() {
         try {
-            Stubegru.dom.querySelectorAsInput("#absence_modal_form_id").value = "new";
+            document.querySelector<HTMLInputElement>("#absence_modal_form_id").value = "new";
             AbsenceModule.view.modal.show();
         }
         catch (error) { Alert.alertError(error); }

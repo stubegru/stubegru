@@ -10,7 +10,7 @@ export default class Toggle {
     //@ts-expect-error
     setState(state: boolean) { $(this.selector).bootstrapToggle(state ? "on" : "off"); }
 
-    getState() { return Stubegru.dom.querySelectorAsInput(this.selector).checked }
+    getState() { return document.querySelector<HTMLInputElement>(this.selector).checked }
 
     addEventListener(eventId: string, callback: Function) {
         //@ts-expect-error

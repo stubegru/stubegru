@@ -159,7 +159,7 @@ class EventPortfolio {
     static onChangeFilter() {
         let filter: PortfolioFilter = { rules: [] };
         //Select all inputs with filter values
-        document.querySelectorAll(".portfolio-filter-input").forEach((elem: HTMLSelectElement) => {
+        document.querySelectorAll<HTMLElement>(".portfolio-filter-input").forEach((elem: HTMLSelectElement) => {
             //read multi-select values
             const inputName = elem.name;
             const selectedOptions = elem.querySelectorAll('option:checked');
@@ -182,12 +182,12 @@ class EventPortfolio {
         EventPortfolio.mode = mode;
 
         if (mode == PortfolioMode.EXTERNAL) {
-            document.querySelectorAll(".portfolio-internal").forEach((elem: HTMLElement) => elem.style.display = "none");
-            document.querySelectorAll(".portfolio-external").forEach((elem: HTMLElement) => elem.style.removeProperty("display"));
+            document.querySelectorAll<HTMLElement>(".portfolio-internal").forEach((elem: HTMLElement) => elem.style.display = "none");
+            document.querySelectorAll<HTMLElement>(".portfolio-external").forEach((elem: HTMLElement) => elem.style.removeProperty("display"));
         }
         if (mode == PortfolioMode.INTERNAL) {
-            document.querySelectorAll(".portfolio-external").forEach((elem: HTMLElement) => elem.style.display = "none");
-            document.querySelectorAll(".portfolio-internal").forEach((elem: HTMLElement) => elem.style.removeProperty("display"));
+            document.querySelectorAll<HTMLElement>(".portfolio-external").forEach((elem: HTMLElement) => elem.style.display = "none");
+            document.querySelectorAll<HTMLElement>(".portfolio-internal").forEach((elem: HTMLElement) => elem.style.removeProperty("display"));
         }
 
         //Fetch EventTypes and render them
@@ -202,13 +202,13 @@ class EventPortfolio {
         let presetValues = EventPortfolio.eventTypesConfig.modalForm.presetValues;
         for (const inputName in presetValues) {
             const optionsList = presetValues[inputName];
-            document.querySelectorAll(`.portfolio-filter-input[name='${inputName}']`).forEach((elem: HTMLSelectElement) => {
+            document.querySelectorAll<HTMLElement>(`.portfolio-filter-input[name='${inputName}']`).forEach((elem: HTMLSelectElement) => {
                 optionsList.forEach(option => elem.add(new Option(option.name, option.value)));
             })
         }
 
         //Add eventListener for filter inputs
-        document.querySelectorAll(".portfolio-filter-input").forEach((elem: HTMLSelectElement) => {
+        document.querySelectorAll<HTMLElement>(".portfolio-filter-input").forEach((elem: HTMLSelectElement) => {
             elem.addEventListener("change", EventPortfolio.onChangeFilter);
         })
 

@@ -13,7 +13,7 @@ class EventInstanceView {
 
         //insert userLists
         const allUsersList = await EventInstanceController.stubegru.modules.userUtils.getUserByPermission("EVENT_MGMT_ASSIGNEE");
-        document.querySelectorAll(`#eventInstanceModalForm select[data-user="all"]`).forEach((elem: HTMLSelectElement) => {
+        document.querySelectorAll<HTMLElement>(`#eventInstanceModalForm select[data-user="all"]`).forEach((elem: HTMLSelectElement) => {
             for (const user of allUsersList) {
                 elem.add(new Option(user.name, user.id));
             }
@@ -151,7 +151,7 @@ class EventInstanceView {
     }
 
     static setCheckboxValues(selector: string, values: string[]) {
-        let checkBoxList = document.querySelectorAll(selector) as NodeListOf<HTMLInputElement>;
+        let checkBoxList = document.querySelectorAll<HTMLElement>(selector) as NodeListOf<HTMLInputElement>;
 
         for (const checkboxElem of checkBoxList) {
             checkboxElem.checked = (values.indexOf(checkboxElem.getAttribute("value")) != -1);
@@ -166,7 +166,7 @@ class EventInstanceView {
 
         //generate list of multi-select's names
         let multipleNamesList = [];
-        let elementList = document.querySelectorAll(`#eventInstanceModalForm select[multiple]`);
+        let elementList = document.querySelectorAll<HTMLElement>(`#eventInstanceModalForm select[multiple]`);
         elementList.forEach(e => multipleNamesList.push(e.getAttribute("name")));
 
         //add special multiple keys
@@ -196,7 +196,7 @@ class EventInstanceView {
     static async resetModalForm() {
         let form = document.getElementById("eventInstanceModalForm") as HTMLFormElement;
         form.reset();
-        document.querySelectorAll(`#eventInstanceModalForm input[type='checkbox'][data-toggle='toggle']`).forEach(elem => { elem.dispatchEvent(new Event("change")); }); //trigger change event on toggles to update state
+        document.querySelectorAll<HTMLElement>(`#eventInstanceModalForm input[type='checkbox'][data-toggle='toggle']`).forEach(elem => { elem.dispatchEvent(new Event("change")); }); //trigger change event on toggles to update state
         EventInstanceController.editMode = undefined;
         EventInstanceController.currentEventInstanceId = undefined;
         await EventInstanceView.refreshEventTypeSelect();

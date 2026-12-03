@@ -22,7 +22,7 @@ export default class CalendarSearch {
 
     //Arrow function to keep "this"
     doSearch = async () => {
-        Stubegru.dom.querySelector("#calendar_search_info").innerHTML = ""; //Clear alert
+        document.querySelector("#calendar_search_info").innerHTML = ""; //Clear alert
 
         let query = this.getQuery();
         if (!query || query.length < 1) {
@@ -52,8 +52,8 @@ export default class CalendarSearch {
                         <td>${meeting.start.substring(0, 5)}</td>
                     </tr>`;
         }
-        Stubegru.dom.querySelector("#calendar_search_result_table").innerHTML = html;
-        Stubegru.dom.querySelectorAll(".calendar-search-result-button").forEach(elem => Stubegru.dom.addEventListener(elem, "click", function () {
+        document.querySelector("#calendar_search_result_table").innerHTML = html;
+        document.querySelectorAll<HTMLElement>(".calendar-search-result-button").forEach(elem => Stubegru.dom.addEventListener(elem, "click", function () {
             let meetingId = elem.getAttribute("data-meeting-id");
             CalendarModule.meetingClientController.openAssignedMeeting(meetingId);
         }));
@@ -66,15 +66,15 @@ export default class CalendarSearch {
                         Es wurden leider keine passenden Ergebnisse zur Suchanfrage "${this.getQuery()}" gefunden<br>
                         Zum Suchen bitte den Namen eines Kunde eingeben...
                     </div>`;
-        Stubegru.dom.querySelector("#calendar_search_info").innerHTML = html;
+        document.querySelector("#calendar_search_info").innerHTML = html;
     }
 
     setQuery(query: string) {
-        Stubegru.dom.querySelectorAsInput("#calendar_search_input").value = query;
+        document.querySelector<HTMLInputElement>("#calendar_search_input").value = query;
     }
 
     getQuery() {
-        return Stubegru.dom.querySelectorAsInput("#calendar_search_input").value;
+        return document.querySelector<HTMLInputElement>("#calendar_search_input").value;
     }
 
     setResultVisible(isVisible) {

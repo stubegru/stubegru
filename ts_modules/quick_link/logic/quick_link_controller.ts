@@ -71,7 +71,7 @@ export default class QuickLinkController {
 
     async showQuickLinkModalForCreate() {
         try {
-            Stubegru.dom.querySelectorAsInput("#quick_link_modal_form_id").value = "new";
+            document.querySelector<HTMLInputElement>("#quick_link_modal_form_id").value = "new";
             QuickLinkModule.view.modal.show();
         }
         catch (error) { Alert.alertError(error); }

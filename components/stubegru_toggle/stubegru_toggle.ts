@@ -9,7 +9,7 @@ export default class StubegruToggle {
     }
 
     constructor(selector: string) {
-        let elem = Stubegru.dom.querySelectorAsInput(selector);
+        let elem = document.querySelector<HTMLInputElement>(selector);
         this.elem = elem;
 
         if (elem.dataset.initialized) {

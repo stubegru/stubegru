@@ -36,8 +36,8 @@ export default class MeetingView {
     setUnsavedChanges(hasUnsavedChanges: boolean) {
         CalendarModule.state.unsavedChanges = hasUnsavedChanges;
         hasUnsavedChanges ?
-            Stubegru.dom.querySelector("#calendar_modal_changes_info").innerHTML = `<i class="fas fa-circle" style="color: #d9534f"></i> Ungesicherte Änderungen` :
-            Stubegru.dom.querySelector("#calendar_modal_changes_info").innerHTML = `<i class="fas fa-circle" style="color: #5cb85c"></i> Alle Änderungen gespeichert`;
+            document.querySelector("#calendar_modal_changes_info").innerHTML = `<i class="fas fa-circle" style="color: #d9534f"></i> Ungesicherte Änderungen` :
+            document.querySelector("#calendar_modal_changes_info").innerHTML = `<i class="fas fa-circle" style="color: #5cb85c"></i> Alle Änderungen gespeichert`;
     }
 
     /**
@@ -53,7 +53,7 @@ export default class MeetingView {
      * @param {string} title 
      */
     setModalTitle(title) {
-        Stubegru.dom.querySelector("#meeting_detail_view_title").innerHTML = title;
+        document.querySelector("#meeting_detail_view_title").innerHTML = title;
     }
 
     /**
@@ -78,7 +78,7 @@ export default class MeetingView {
      */
     setInfoAlert(text?: string) {
         Stubegru.dom.setVisibility("#meeting_modal_info_alert", text && text.length > 0);
-        Stubegru.dom.querySelector("#meeting_modal_info_alert").innerHTML = `<i class="fas fa-info-circle"></i> ${text}`;
+        document.querySelector("#meeting_modal_info_alert").innerHTML = `<i class="fas fa-info-circle"></i> ${text}`;
     }
 
 
@@ -90,22 +90,22 @@ export default class MeetingView {
     * Reset all inputs in the Calendar meeting detail form
     */
     resetMeetingDetailForm = async () => {
-        (Stubegru.dom.querySelector('#calendar_meeting_detail_form') as HTMLFormElement).reset();
+        (document.querySelector('#calendar_meeting_detail_form') as HTMLFormElement).reset();
     }
 
     enableDetailMeetingForm(isEnabled) {
-        Stubegru.dom.querySelectorAll('.meeting-details').forEach(elem => (elem as HTMLInputElement).disabled = !isEnabled);
+        document.querySelectorAll<HTMLElement>('.meeting-details').forEach(elem => (elem as HTMLInputElement).disabled = !isEnabled);
     }
 
 
 
     setMeetingDetailData(meeting: SelfServiceMeeting) {
-        Stubegru.dom.querySelectorAsInput('#meeting_detail_date').value = meeting.date;
-        Stubegru.dom.querySelectorAsInput('#meeting_detail_start').value = meeting.start;
-        Stubegru.dom.querySelectorAsInput('#meeting_detail_end').value = meeting.end;
-        Stubegru.dom.querySelectorAsInput('#meeting_detail_title').value = meeting.title;
-        Stubegru.dom.querySelectorAsInput('#meeting_detail_owner').value = meeting.owner;
-        Stubegru.dom.querySelectorAsInput('#meeting_detail_channel').value = MeetingView.channelDescriptions[meeting.channel];
+        document.querySelector<HTMLInputElement>('#meeting_detail_date').value = meeting.date;
+        document.querySelector<HTMLInputElement>('#meeting_detail_start').value = meeting.start;
+        document.querySelector<HTMLInputElement>('#meeting_detail_end').value = meeting.end;
+        document.querySelector<HTMLInputElement>('#meeting_detail_title').value = meeting.title;
+        document.querySelector<HTMLInputElement>('#meeting_detail_owner').value = meeting.owner;
+        document.querySelector<HTMLInputElement>('#meeting_detail_channel').value = MeetingView.channelDescriptions[meeting.channel];
     }
 
     async showBlockError() {

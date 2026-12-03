@@ -26,8 +26,8 @@ export default class DailyNewsView {
         this.onlyCurrentToggle = new StubegruToggle("#daily_news_only_current_toggle");
         this.onlyCurrentToggle.onChange(this.updateShowCurrentState);
 
-        Stubegru.dom.querySelector("#daily_news_create_button").addEventListener("click", DailyNewsModule.controller.showDailyNewsModalForCreate);
-        Stubegru.dom.querySelector("#daily_news_modal_form").addEventListener("submit", (event) => {
+        document.querySelector("#daily_news_create_button").addEventListener("click", DailyNewsModule.controller.showDailyNewsModalForCreate);
+        document.querySelector("#daily_news_modal_form").addEventListener("submit", (event) => {
             event.preventDefault();
             DailyNewsModule.controller.saveDailyNews();
         });
@@ -40,12 +40,12 @@ export default class DailyNewsView {
     }
 
     resetModalForm = (setToggle = true) => {
-        Stubegru.dom.querySelectorAsInput('#daily_news_title').value = "";
+        document.querySelector<HTMLInputElement>('#daily_news_title').value = "";
         this.richTextEditor.setData("");
         var d = new Date();
-        Stubegru.dom.querySelectorAsInput('#daily_news_start').value = Stubegru.utils.formatDate(d, "YYYY-MM-DD");
+        document.querySelector<HTMLInputElement>('#daily_news_start').value = Stubegru.utils.formatDate(d, "YYYY-MM-DD");
         d = new Date(d.getTime() + 1000 * 60 * 60 * 24 * 7); //Add 7 days
-        Stubegru.dom.querySelectorAsInput('#daily_news_end').value = Stubegru.utils.formatDate(d, "YYYY-MM-DD");
+        document.querySelector<HTMLInputElement>('#daily_news_end').value = Stubegru.utils.formatDate(d, "YYYY-MM-DD");
         if (setToggle) { //Toggle must not be set on initial form reset (toggle lib is buggy...)
             this.priorityToggle.setState(false);
         }
@@ -54,21 +54,21 @@ export default class DailyNewsView {
     toggleMessageView() {
         let showOnlyCurrent = DailyNewsModule.state.showOnlyCurrentMessages;
         if (showOnlyCurrent) {
-            Stubegru.dom.querySelector("#toggleMessageButton").innerHTML = `<i class="fas fa-eye"></i>&nbsp; Alle anzeigen`;
+            document.querySelector("#toggleMessageButton").innerHTML = `<i class="fas fa-eye"></i>&nbsp; Alle anzeigen`;
             Stubegru.dom.slideDown("#future_message_container");
             showOnlyCurrent = false;
         } else {
-            Stubegru.dom.querySelector("#toggleMessageButton").innerHTML = `<i class="fas fa-eye-slash"></i>&nbsp; Nur aktuelle anzeigen`;
+            document.querySelector("#toggleMessageButton").innerHTML = `<i class="fas fa-eye-slash"></i>&nbsp; Nur aktuelle anzeigen`;
             Stubegru.dom.slideUp("#future_message_container");
             showOnlyCurrent = true;
         }
     }
 
     setFormData = (dailyNews: DailyNewsObject) => {
-        Stubegru.dom.querySelectorAsInput("#daily_news_id").value = dailyNews.id;
-        Stubegru.dom.querySelectorAsInput("#daily_news_title").value = dailyNews.titel;
-        Stubegru.dom.querySelectorAsInput("#daily_news_start").value = dailyNews.beginn;
-        Stubegru.dom.querySelectorAsInput("#daily_news_end").value = dailyNews.ende;
+        document.querySelector<HTMLInputElement>("#daily_news_id").value = dailyNews.id;
+        document.querySelector<HTMLInputElement>("#daily_news_title").value = dailyNews.titel;
+        document.querySelector<HTMLInputElement>("#daily_news_start").value = dailyNews.beginn;
+        document.querySelector<HTMLInputElement>("#daily_news_end").value = dailyNews.ende;
         this.priorityToggle.setState(dailyNews.prioritaet == 1);
         this.richTextEditor.setData(dailyNews.inhalt);
     }
@@ -128,22 +128,22 @@ export default class DailyNewsView {
             </div>`;
         }
 
-        Stubegru.dom.querySelector("#daily_news_item_container_present").innerHTML = html.present;
-        Stubegru.dom.querySelector("#daily_news_item_container_future").innerHTML = html.future;
+        document.querySelector("#daily_news_item_container_present").innerHTML = html.present;
+        document.querySelector("#daily_news_item_container_future").innerHTML = html.future;
         UserUtils.updateAdminElements();
         this.registerButtonEvents();
     }
 
     registerButtonEvents() {
-        Stubegru.dom.querySelectorAll(".daily-news-delete-button").forEach(elem => {
+        document.querySelectorAll<HTMLElement>(".daily-news-delete-button").forEach(elem => {
             const dailyNewsId = elem.getAttribute("data-daily-news-id");
             elem.addEventListener("click", () => DailyNewsModule.controller.deleteDailyNews(dailyNewsId));
         });
-        Stubegru.dom.querySelectorAll(".daily-news-edit-button").forEach(elem => {
+        document.querySelectorAll<HTMLElement>(".daily-news-edit-button").forEach(elem => {
             const dailyNewsId = elem.getAttribute("data-daily-news-id");
             elem.addEventListener("click", () => DailyNewsModule.controller.showDailyNewsModalForUpdate(dailyNewsId));
         });
-        Stubegru.dom.querySelectorAll(".daily-news-to-wiki-button").forEach(elem => {
+        document.querySelectorAll<HTMLElement>(".daily-news-to-wiki-button").forEach(elem => {
             const dailyNewsId = elem.getAttribute("data-daily-news-id");
             elem.addEventListener("click", () => DailyNewsModule.controller.moveDailyNewsToWiki(dailyNewsId));
         });
@@ -151,11 +151,11 @@ export default class DailyNewsView {
 
     getFormData = (): DailyNewsObject => {
         return {
-            id: Stubegru.dom.querySelectorAsInput('#daily_news_id').value,
-            titel: Stubegru.dom.querySelectorAsInput('#daily_news_title').value,
+            id: document.querySelector<HTMLInputElement>('#daily_news_id').value,
+            titel: document.querySelector<HTMLInputElement>('#daily_news_title').value,
             inhalt: DailyNewsModule.view.richTextEditor.getData(),
-            beginn: Stubegru.dom.querySelectorAsInput('#daily_news_start').value,
-            ende: Stubegru.dom.querySelectorAsInput('#daily_news_end').value,
+            beginn: document.querySelector<HTMLInputElement>('#daily_news_start').value,
+            ende: document.querySelector<HTMLInputElement>('#daily_news_end').value,
             prioritaet: this.priorityToggle.getState() ? 1 : 0,
         }
     }

@@ -35,10 +35,10 @@ export default class UserUtils {
         return writePermission.access;
     }
     static updateAdminElements() {
-        Stubegru.dom.querySelectorAll(`.permission-required`).forEach(elem => elem.classList.add("stubegru-hidden")); //Hide all
+        document.querySelectorAll(`.permission-required`).forEach(elem => elem.classList.add("stubegru-hidden")); //Hide all
         for (let perm of UserUtils.currentUser.permissionRequests) {
             if (perm.access) {
-                Stubegru.dom.querySelectorAll(`.permission-${perm.name}`).forEach(elem => elem.classList.remove("stubegru-hidden")); //Show all elements with present
+                document.querySelectorAll(`.permission-${perm.name}`).forEach(elem => elem.classList.remove("stubegru-hidden")); //Show all elements with present
             }
         }
     }

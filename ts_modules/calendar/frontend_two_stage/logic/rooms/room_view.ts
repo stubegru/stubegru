@@ -6,7 +6,7 @@ import { Room } from "./room_service.js";
 export default class RoomView {
 
     init() {
-        Stubegru.dom.querySelectorAll(".meeting-room-input").forEach(elem => Stubegru.dom.addEventListener(elem, "change", () => CalendarModule.meetingView.setUnsavedChanges(true)));
+        document.querySelectorAll<HTMLElement>(".meeting-room-input").forEach(elem => Stubegru.dom.addEventListener(elem, "change", () => CalendarModule.meetingView.setUnsavedChanges(true)));
         this.initRoomEditButtons();
     }
 
@@ -19,7 +19,7 @@ export default class RoomView {
     }
 
     resetRoomForm() {
-        let form = Stubegru.dom.querySelector("#meeting_detail_room_form") as HTMLFormElement;
+        let form = document.querySelector("#meeting_detail_room_form") as HTMLFormElement;
         form.reset();
     }
 
@@ -32,7 +32,7 @@ export default class RoomView {
             const optionString = `<option value='${room.id}'>${room.titel}</option>`
             ownId == room.besitzer ? selectHtml += optionString : postHtml += optionString; //Add own entries at top
         }
-        Stubegru.dom.querySelector("#meeting_detail_room").innerHTML = selectHtml + postHtml;
+        document.querySelector("#meeting_detail_room").innerHTML = selectHtml + postHtml;
     }
 
     setRoomFormVisible(isVisible: boolean) {
@@ -40,34 +40,34 @@ export default class RoomView {
     }
 
     setRoomData(roomData: Room) {
-        Stubegru.dom.querySelectorAsInput("#raum_id").value = roomData.id;
-        Stubegru.dom.querySelectorAsInput("#raum_kanal").value = roomData.kanal;
-        Stubegru.dom.querySelectorAsInput("#raum_titel").value = roomData.titel;
-        Stubegru.dom.querySelectorAsInput("#raum_nr").value = roomData.raumnummer;
-        Stubegru.dom.querySelectorAsInput("#raum_etage").value = roomData.etage;
-        Stubegru.dom.querySelectorAsInput("#raum_strasse").value = roomData.strasse;
-        Stubegru.dom.querySelectorAsInput("#raum_hausnr").value = roomData.hausnummer;
-        Stubegru.dom.querySelectorAsInput("#raum_plz").value = roomData.plz;
-        Stubegru.dom.querySelectorAsInput("#raum_ort").value = roomData.ort;
-        Stubegru.dom.querySelectorAsInput("#raum_link").value = roomData.link;
-        Stubegru.dom.querySelectorAsInput("#raum_passwort").value = roomData.passwort;
-        Stubegru.dom.querySelectorAsInput("#raum_telefon").value = roomData.telefon;
+        document.querySelector<HTMLInputElement>("#raum_id").value = roomData.id;
+        document.querySelector<HTMLInputElement>("#raum_kanal").value = roomData.kanal;
+        document.querySelector<HTMLInputElement>("#raum_titel").value = roomData.titel;
+        document.querySelector<HTMLInputElement>("#raum_nr").value = roomData.raumnummer;
+        document.querySelector<HTMLInputElement>("#raum_etage").value = roomData.etage;
+        document.querySelector<HTMLInputElement>("#raum_strasse").value = roomData.strasse;
+        document.querySelector<HTMLInputElement>("#raum_hausnr").value = roomData.hausnummer;
+        document.querySelector<HTMLInputElement>("#raum_plz").value = roomData.plz;
+        document.querySelector<HTMLInputElement>("#raum_ort").value = roomData.ort;
+        document.querySelector<HTMLInputElement>("#raum_link").value = roomData.link;
+        document.querySelector<HTMLInputElement>("#raum_passwort").value = roomData.passwort;
+        document.querySelector<HTMLInputElement>("#raum_telefon").value = roomData.telefon;
     }
 
     getRoomData() {
         let roomData = {} as Room;
-        roomData.id = Stubegru.dom.querySelectorAsInput("#raum_id").value;
-        roomData.kanal = Stubegru.dom.querySelectorAsInput("#raum_kanal").value;
-        roomData.titel = Stubegru.dom.querySelectorAsInput("#raum_titel").value;
-        roomData.raumnummer = Stubegru.dom.querySelectorAsInput("#raum_nr").value;
-        roomData.etage = Stubegru.dom.querySelectorAsInput("#raum_etage").value;
-        roomData.strasse = Stubegru.dom.querySelectorAsInput("#raum_strasse").value;
-        roomData.hausnummer = Stubegru.dom.querySelectorAsInput("#raum_hausnr").value;
-        roomData.plz = Stubegru.dom.querySelectorAsInput("#raum_plz").value;
-        roomData.ort = Stubegru.dom.querySelectorAsInput("#raum_ort").value;
-        roomData.link = Stubegru.dom.querySelectorAsInput("#raum_link").value;
-        roomData.passwort = Stubegru.dom.querySelectorAsInput("#raum_passwort").value;
-        roomData.telefon = Stubegru.dom.querySelectorAsInput("#raum_telefon").value;
+        roomData.id = document.querySelector<HTMLInputElement>("#raum_id").value;
+        roomData.kanal = document.querySelector<HTMLInputElement>("#raum_kanal").value;
+        roomData.titel = document.querySelector<HTMLInputElement>("#raum_titel").value;
+        roomData.raumnummer = document.querySelector<HTMLInputElement>("#raum_nr").value;
+        roomData.etage = document.querySelector<HTMLInputElement>("#raum_etage").value;
+        roomData.strasse = document.querySelector<HTMLInputElement>("#raum_strasse").value;
+        roomData.hausnummer = document.querySelector<HTMLInputElement>("#raum_hausnr").value;
+        roomData.plz = document.querySelector<HTMLInputElement>("#raum_plz").value;
+        roomData.ort = document.querySelector<HTMLInputElement>("#raum_ort").value;
+        roomData.link = document.querySelector<HTMLInputElement>("#raum_link").value;
+        roomData.passwort = document.querySelector<HTMLInputElement>("#raum_passwort").value;
+        roomData.telefon = document.querySelector<HTMLInputElement>("#raum_telefon").value;
         return roomData;
     }
 

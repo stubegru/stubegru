@@ -6,7 +6,7 @@ import SpamFilterModule from "./module.js";
 export default class SpamFilterView {
     table;
     modal;
-    modalForm = Stubegru.dom.querySelector("#spam_filter_modal_form");
+    modalForm = document.querySelector("#spam_filter_modal_form");
     constructor() {
         this.modal = new Modal('#spam_filter_modal');
         //Reset monitoring form if the modal is closed
@@ -23,8 +23,8 @@ export default class SpamFilterView {
             expires: "Ablaufdatum",
             actionButton: "",
         };
-        let searchInput = Stubegru.dom.querySelectorAsInput("#spam_filter_filter_input");
-        let searchInputClear = Stubegru.dom.querySelectorAsInput("#spam_filter_filter_clear_button");
+        let searchInput = document.querySelector("#spam_filter_filter_input");
+        let searchInputClear = document.querySelector("#spam_filter_filter_clear_button");
         this.table = new TableSortable("#spam_filter_table", tableColumns, searchInput, searchInputClear, 10, this.registerListItemButtons);
         Stubegru.dom.addEventListener("#spam_filter_create_button", "click", SpamFilterModule.controller.showSpamFilterModalForCreate);
         this.updateInfoText();
@@ -47,15 +47,15 @@ export default class SpamFilterView {
             tableDataList.push(spamFilter);
         }
         this.table.update(tableDataList, "id"); //button events are registered by table's onUpdate function
-        Stubegru.dom.querySelectorAsInput("#spam_filter_filter_input").value = "";
+        document.querySelector("#spam_filter_filter_input").value = "";
     }
     registerListItemButtons() {
         UserUtils.updateAdminElements();
-        Stubegru.dom.querySelectorAll(".spam-filter-edit-btn").forEach(elem => {
+        document.querySelectorAll(".spam-filter-edit-btn").forEach(elem => {
             const spamfilterId = elem.getAttribute("data-spam-filter-id");
             Stubegru.dom.addEventListener(elem, "click", () => SpamFilterModule.controller.showSpamFilterModalForUpdate(spamfilterId));
         });
-        Stubegru.dom.querySelectorAll(".spam-filter-delete-btn").forEach(elem => {
+        document.querySelectorAll(".spam-filter-delete-btn").forEach(elem => {
             const spamfilterId = elem.getAttribute("data-spam-filter-id");
             Stubegru.dom.addEventListener(elem, "click", () => SpamFilterModule.controller.handleSpamFilterDelete(spamfilterId));
         });
@@ -71,42 +71,42 @@ export default class SpamFilterView {
      * Sets form data
      */
     setModalFormData(spamfilterData) {
-        Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_name").value = spamfilterData.name;
-        Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_mail").value = spamfilterData.mail;
-        Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_ip").value = spamfilterData.ip;
-        Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_reason").value = spamfilterData.reason;
-        Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_type").value = spamfilterData.type;
-        Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_expires").value = spamfilterData.expires;
-        Stubegru.dom.querySelector("#spam_filter_modal_form_created").innerHTML = Stubegru.utils.formatDate(spamfilterData.created, "DD.MM.YYYY hh:mm");
+        document.querySelector("#spam_filter_modal_form_name").value = spamfilterData.name;
+        document.querySelector("#spam_filter_modal_form_mail").value = spamfilterData.mail;
+        document.querySelector("#spam_filter_modal_form_ip").value = spamfilterData.ip;
+        document.querySelector("#spam_filter_modal_form_reason").value = spamfilterData.reason;
+        document.querySelector("#spam_filter_modal_form_type").value = spamfilterData.type;
+        document.querySelector("#spam_filter_modal_form_expires").value = spamfilterData.expires;
+        document.querySelector("#spam_filter_modal_form_created").innerHTML = Stubegru.utils.formatDate(spamfilterData.created, "DD.MM.YYYY hh:mm");
         this.showInitiator(spamfilterData); // Show initiator user-name, or other value
     }
     async showInitiator(spamfilterData) {
         if (!isNaN(Number(spamfilterData.initiator))) {
             let userList = await UserUtils.getAllUsers();
             const user = userList[spamfilterData.initiator];
-            Stubegru.dom.querySelector("#spam_filter_modal_form_initiator").innerHTML = user ? user.name : "Unknown user";
+            document.querySelector("#spam_filter_modal_form_initiator").innerHTML = user ? user.name : "Unknown user";
         }
         else {
-            Stubegru.dom.querySelector("#spam_filter_modal_form_initiator").innerHTML = spamfilterData.initiator;
+            document.querySelector("#spam_filter_modal_form_initiator").innerHTML = spamfilterData.initiator;
         }
     }
     getModalFormData() {
         let spamfilterData = {};
-        spamfilterData.name = Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_name").value;
-        spamfilterData.mail = Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_mail").value;
-        spamfilterData.reason = Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_reason").value;
-        spamfilterData.type = Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_type").value;
-        spamfilterData.ip = Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_ip").value;
-        spamfilterData.expires = Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_expires").value;
+        spamfilterData.name = document.querySelector("#spam_filter_modal_form_name").value;
+        spamfilterData.mail = document.querySelector("#spam_filter_modal_form_mail").value;
+        spamfilterData.reason = document.querySelector("#spam_filter_modal_form_reason").value;
+        spamfilterData.type = document.querySelector("#spam_filter_modal_form_type").value;
+        spamfilterData.ip = document.querySelector("#spam_filter_modal_form_ip").value;
+        spamfilterData.expires = document.querySelector("#spam_filter_modal_form_expires").value;
         return spamfilterData;
     }
     /**
      * Checks if the type-corresponding filter property (mail or ip) is set in the modal form
      */
     checkForRequiredFilterAttribute() {
-        let type = Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_type").value;
-        let mail = Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_mail").value;
-        let ip = Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_ip").value;
+        let type = document.querySelector("#spam_filter_modal_form_type").value;
+        let mail = document.querySelector("#spam_filter_modal_form_mail").value;
+        let ip = document.querySelector("#spam_filter_modal_form_ip").value;
         if (type == "mail") {
             if (mail == undefined || mail == "") {
                 throw new Error("Um einen Spamfilter vom Typ 'mail' zu erstellen muss eine Mailadresse angegeben werden.");
@@ -128,11 +128,11 @@ export default class SpamFilterView {
     }
     resetModalForm = () => {
         this.modalForm.reset();
-        Stubegru.dom.querySelectorAsInput("#spam_filter_modal_form_created").innerHTML = Stubegru.utils.formatDate(new Date(), "DD.MM.YYYY");
+        document.querySelector("#spam_filter_modal_form_created").innerHTML = Stubegru.utils.formatDate(new Date(), "DD.MM.YYYY");
     };
     updateInfoText() {
         const config = Stubegru.constants.CUSTOM_CONFIG;
-        Stubegru.dom.querySelector("#spam_filter_info_text").innerHTML = `
+        document.querySelector("#spam_filter_info_text").innerHTML = `
         <i class="fas fa-info-circle"></i>
         Personen für die ein Spam Filter eingetragen ist können <b>keine Termine im Self-Service</b> buchen. Spam Filter können hier manuell erstellt, angepasst oder entfernt werden.<br>
         Bucht eine Person viele Termine in kurzer Zeit, wird für sie automatisch ein Spam Filter erstellt:<br>
