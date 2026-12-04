@@ -359,7 +359,7 @@ export default class AbsenceView {
                     </td>
                     <td>
                         <button class='absence-delete-button btn btn-danger permission-ABSENCE_WRITE permission-required' data-absence-id='${a.id}'>
-                            <i class='fa fa-times'></i>
+                            <i class='far fa-trash-alt'></i>
                         </button>
                     </td>
                 </tr>`;

@@ -68,7 +68,7 @@ export default class QuickLinkView {
                     </td>
                     <td>
                             <button class="btn btn-danger quick-link-delete-button permission-QUICK_LINK_WRITE permission-required" data-quick-link-id="${l.id}">
-                                <i class="fas fa-times"></i>&nbsp; Löschen
+                                <i class="far fa-trash-alt"></i>&nbsp; Löschen
                             </button>
                     </td>
                 </tr>

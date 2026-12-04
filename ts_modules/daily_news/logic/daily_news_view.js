@@ -94,7 +94,7 @@ export default class DailyNewsView {
                                     <i class="fas fa-pencil-alt"></i>&nbsp; Bearbeiten
                                 </button>
                                 <button class="btn btn-danger daily-news-delete-button mx-2 permission-DAILY_NEWS_WRITE permission-required" data-daily-news-id="${currentNews.id}">
-                                    <i class="fas fa-times"></i>&nbsp; Löschen
+                                    <i class="far fa-trash-alt"></i>&nbsp; Löschen
                                 </button>
                             </div>
                         </div>
