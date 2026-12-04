@@ -1,16 +1,16 @@
-import { Modal } from '../../components/bootstrap/v3/ts_wrapper.js';
-import Stubegru from '../../components/stubegru_core/logic/stubegru.js';
-import { TableSortable } from '../../components/table-sortable/ts_wrapper.js';
+import { Modal } from '../../../components/bootstrap/v3/ts_wrapper.js';
+import Stubegru from '../../../components/stubegru_core/logic/stubegru.js';
+import StubegruToggle from '../../../components/stubegru_toggle/stubegru_toggle.js';
+import { TableSortable } from '../../../components/table-sortable/ts_wrapper.js';
 import UserManagementModule from './user_management_module.js';
 export default class UserManagementView {
     table;
     modal;
     modalForm = document.querySelector("#user_management_modal_form");
+    permissionToggles = {};
     async init() {
         this.modal = new Modal('#user_management_modal');
-        //Reset monitoring form if the modal is closed
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
-        this.modal.addEventListener("hide.bs.modal", UserManagementModule.controller.refreshUserList);
         document.querySelector('#user_management_modal_form_role').addEventListener('change', this.onRoleSelect);
         let tableColumns = {
             id: "Id",
@@ -34,11 +34,11 @@ export default class UserManagementView {
         }
         document.querySelector("#user_management_modal_form_role").innerHTML = html;
     }
-    async updateListView(userList) {
+    async renderListView(userList) {
         let tableDataList = [];
         for (let userId in userList) {
             let user = userList[userId];
-            let editBtn = `<button type="button" class="btn btn-primary btn-sm user-management-edit-btn" data-user-id="${user.id}">
+            let editBtn = `<button type="button" class="btn btn-default btn-sm user-management-edit-btn" data-user-id="${user.id}">
                                 <i class="fas fa-pencil-alt"></i>&nbsp; Bearbeiten
                            </button>`;
             let deleteBtn = `&nbsp;<button class="btn btn-danger btn-sm user-management-delete-btn" type="button" data-user-id="${user.id}">
@@ -97,17 +97,15 @@ export default class UserManagementView {
         }
         //Permissions
         userData.permissions = [];
-        document.querySelectorAll('.user-management-permission-toggle:checked').forEach((elem) => {
-            userData.permissions.push(elem.getAttribute("data-permission-id"));
-        });
+        for (const permId in this.permissionToggles) {
+            if (this.permissionToggles[permId].getState()) {
+                userData.permissions.push(permId);
+            }
+        }
         return userData;
     }
     resetModalForm = () => {
-        document.querySelector("#user_management_modal_form_name").value = "";
-        document.querySelector("#user_management_modal_form_mail").value = "";
-        document.querySelector("#user_management_modal_form_account").value = "";
-        document.querySelector("#user_management_modal_form_role").value = "";
-        document.querySelector("#user_management_modal_form_password").value = "";
+        this.modalForm.reset();
         document.querySelector("#user_management_modal_form_permission_container").innerHTML = "";
         this.showPasswordField(true);
     };
@@ -116,31 +114,30 @@ export default class UserManagementView {
         Stubegru.dom.setVisibility("#user_management_modal_form_password_change_button", !isVisible);
     }
     async generatePermissionToggles(userPermissions) {
-        document.querySelector("#user_management_modal_form_permission_container").innerHTML = ""; //Clear container
-        let html = "";
-        for (let perm of UserManagementModule.controller.allPermissions) {
-            let isChecked = "";
-            for (let userPerm of userPermissions) {
-                if (userPerm.id == perm.id) {
-                    isChecked = "checked";
-                }
-            }
-            html += `<hr style="margin:3px;">
-                    <div class="row">
-                        <div class="col-xs-2">
-                            <input type="checkbox" data-toggle="toggle" class="user-management-permission-toggle" data-on="Ja" data-off="Nein" data-width="70px" data-permission-id="${perm.id}" id="user_management_permission_toggle_${perm.id}" ${isChecked}>
-                        </div>
-                        <div class="col-xs-3">
-                            <b>${perm.id}</b>
-                        </div>
-                        <div class="col-xs-7">
-                            ${perm.description}
-                        </div>
-                    </div>`;
+        const permContainer = document.querySelector("#user_management_modal_form_permission_container");
+        permContainer.innerHTML = "";
+        this.permissionToggles = {};
+        const allPermissions = UserManagementModule.controller.allPermissions;
+        for (let perm of allPermissions) {
+            permContainer.insertAdjacentHTML('beforeend', `
+                <hr style="margin:3px;">
+                <div class="row">
+                    <div class="col-xs-2">
+                        <input type="checkbox" id="user_management_permission_toggle_${perm.id}"
+                        data-width="70px" data-on-style="primary" data-off-style="default">
+                    </div>
+                    <div class="col-xs-3">
+                        <b>${perm.id}</b>
+                    </div>
+                    <div class="col-xs-7">
+                        ${perm.description}
+                    </div>
+                </div>`);
+            const toggle = new StubegruToggle(`#user_management_permission_toggle_${perm.id}`);
+            const isChecked = userPermissions.some(userPerm => userPerm.id == perm.id);
+            toggle.setState(isChecked);
+            this.permissionToggles[perm.id] = toggle;
         }
-        document.querySelector("#user_management_modal_form_permission_container").innerHTML = html;
-        //@ts-expect-error
-        $(`.user-management-permission-toggle`).bootstrapToggle();
     }
     //Wird aufgerufen, wenn die Rolle im Modal Dropdown geändert wird um default Berechtigungen zu setzen
     onRoleSelect() {
@@ -150,13 +147,15 @@ export default class UserManagementView {
             console.error(`Selected role has id ${roleId}. But this role has no presets.`);
             return;
         }
-        //@ts-expect-error 
-        $(`.user-management-permission-toggle`).bootstrapToggle('off'); //Set all toggles to off
-        //Enable all toggles where user have permission
+        //First disable all
+        for (const permId in this.permissionToggles) {
+            const toggle = this.permissionToggles[permId];
+            toggle.setState(false);
+        }
+        //Then enable all toggles where user have permission
         let rolePermissions = roleProps.permission;
         for (const permId of rolePermissions) {
-            //@ts-expect-error
-            $(`#user_management_permission_toggle_${permId}`).bootstrapToggle('on');
+            this.permissionToggles[permId].setState(true);
         }
     }
 }

@@ -77,7 +77,12 @@ export default class StubegruDom {
         }
     };
     show(selector) {
-        document.querySelector(selector).classList.remove("stubegru-hidden");
+        const elem = document.querySelector(selector);
+        elem.classList.remove("stubegru-hidden");
+        elem.removeAttribute("hidden");
+        if (window.getComputedStyle(elem).display === "none") {
+            elem.style.removeProperty("display");
+        }
     }
     hide(selector) {
         document.querySelector(selector).classList.add("stubegru-hidden");

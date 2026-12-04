@@ -1,7 +1,7 @@
 <?php
 $BASE_PATH = getenv("BASE_PATH");
 require_once "$BASE_PATH/utils/auth_and_database.php";
-require_once "$BASE_PATH/ts_modules/user_management/update_user_helper.php";
+require_once "$BASE_PATH/ts_modules/user_management/backend/update_user_helper.php";
 permissionRequest("USER_WRITE");
 
 $id = $_POST["id"];

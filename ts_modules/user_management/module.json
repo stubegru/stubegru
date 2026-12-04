@@ -13,10 +13,10 @@
         "nonBlocking": []
     },
     "html": [
-        "module.html"
+        "user_management.html"
     ],
     "js": [
-        "user_management_module.js"
+        "logic/user_management_module.js"
     ],
     "css": []
 }

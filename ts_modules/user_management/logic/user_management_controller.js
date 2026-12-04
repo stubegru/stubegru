@@ -1,4 +1,5 @@
-import Alert from "../../components/alert/alert.js";
+import Alert from "../../../components/alert/alert.js";
+import Stubegru from "../../../components/stubegru_core/logic/stubegru.js";
 import UserManagementModule from "./user_management_module.js";
 export default class UserManagementController {
     rolePresets;
@@ -15,7 +16,7 @@ export default class UserManagementController {
     async refreshUserList() {
         try {
             let userList = await UserManagementModule.service.getAllUser();
-            UserManagementModule.view.updateListView(userList);
+            UserManagementModule.view.renderListView(userList);
         }
         catch (error) {
             Alert.alertError(error);
@@ -23,25 +24,35 @@ export default class UserManagementController {
     }
     async handleUserEdit(userId) {
         try {
+            Stubegru.utils.showButtonSpinner("#user_management_modal_form_submit_button");
             let userData = UserManagementModule.view.getModalFormData();
             userData.id = userId;
             const resp = await UserManagementModule.service.updateUser(userData);
             Alert.alertResp(resp, "Nutzerdaten speichern");
-            UserManagementModule.view.modal.hide(); //refresh user list via hide event
+            await this.refreshUserList();
+            UserManagementModule.view.modal.hide();
         }
         catch (error) {
             Alert.alertError(error);
+        }
+        finally {
+            Stubegru.utils.removeButtonSpinner("#user_management_modal_form_submit_button");
         }
     }
     async handleUserCreate() {
         try {
+            Stubegru.utils.showButtonSpinner("#user_management_modal_form_submit_button");
             let userData = UserManagementModule.view.getModalFormData();
             const resp = await UserManagementModule.service.createUser(userData);
             Alert.alertResp(resp, "Neuen Nutzeraccount erstellen");
-            UserManagementModule.view.modal.hide(); //refresh user list via hide event
+            await this.refreshUserList();
+            UserManagementModule.view.modal.hide();
         }
         catch (error) {
             Alert.alertError(error);
+        }
+        finally {
+            Stubegru.utils.removeButtonSpinner("#user_management_modal_form_submit_button");
         }
     }
     async handleUserDelete(userId) {

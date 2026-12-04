@@ -1,4 +1,4 @@
-import { StubegruUser } from "../../components/user_utils/user_utils.js";
+import { StubegruUser } from "../../../components/user_utils/user_utils.js";
 import UserManagementController from "./user_management_controller.js";
 import UserManagementService from "./user_management_service.js";
 import UserManagementView from "./user_management_view.js";
