@@ -140,7 +140,7 @@ export default class UserManagementView {
         }
     }
     //Wird aufgerufen, wenn die Rolle im Modal Dropdown geändert wird um default Berechtigungen zu setzen
-    onRoleSelect() {
+    onRoleSelect = () => {
         const roleId = document.querySelector("#user_management_modal_form_role").value;
         const roleProps = UserManagementModule.controller.getRoleData(roleId);
         if (roleProps == undefined) {
@@ -157,5 +157,5 @@ export default class UserManagementView {
         for (const permId of rolePermissions) {
             this.permissionToggles[permId].setState(true);
         }
-    }
+    };
 }
