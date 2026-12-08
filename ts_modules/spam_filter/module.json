@@ -10,10 +10,10 @@
         "backend": []
     },
     "html": [
-        "module.html"
+        "spam_filter.html"
     ],
     "js": [
-        "frontend/module.js"
+        "logic/spam_filter_module.js"
     ],
     "css": [],
     "cronjob": [

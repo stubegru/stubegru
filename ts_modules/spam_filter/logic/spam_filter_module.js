@@ -1,6 +1,6 @@
-import SpamFilterController from "./controller.js";
-import SpamFilterService from "./service.js";
-import SpamFilterView from "./view.js";
+import SpamFilterController from "./spam_filter_controller.js";
+import SpamFilterService from "./spam_filter_service.js";
+import SpamFilterView from "./spam_filter_view.js";
 class SpamFilterModule {
     static state = {};
     static service;

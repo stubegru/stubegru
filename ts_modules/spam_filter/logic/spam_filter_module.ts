@@ -1,6 +1,6 @@
-import SpamFilterController from "./controller.js";
-import SpamFilterService from "./service.js";
-import SpamFilterView from "./view.js";
+import SpamFilterController from "./spam_filter_controller.js";
+import SpamFilterService from "./spam_filter_service.js";
+import SpamFilterView from "./spam_filter_view.js";
 
 export default class SpamFilterModule {
 
@@ -22,7 +22,21 @@ export default class SpamFilterModule {
 SpamFilterModule.init();
 
 
+export interface SpamFilter {
+    id: string,
+    name: string;
+    mail: string;
+    created: string;
+    reason: string;
+    type: string;
+    ip: string;
+    expires: string;
+    initiator: string;
+}
 
+export interface SpamFilterListItem extends SpamFilter {
+    actionButton: string;
+}
 
 
 

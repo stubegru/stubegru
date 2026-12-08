@@ -10,17 +10,17 @@
             <div class="panel-body">
 
                 <div class="row">
+                     <div class="col-md-6">
+                        <button type="button" class="btn btn-success permission-SPAM_FILTER_WRITE permission-required" id="spam_filter_create_button">
+                            <i class="fas fa-plus"></i>&nbsp; Neue Filterregel
+                        </button>
+                    </div>
                     <div class="col-md-6">
                         <div class="input-group">
                             <span class="input-group-addon" id="spam_filter_search_addon"><i class="fas fa-filter"></i>&nbsp;Filtern:</span>
                             <input type="text" class="form-control" placeholder="Name, Mail, Typ,..." aria-describedby="spam_filter_search_addon" id="spam_filter_filter_input">
                             <span class="input-group-addon" style="cursor: pointer;" title="Clear filter" id="spam_filter_filter_clear_button"><i class="fas fa-times"></i></span>
                         </div>
-                    </div>
-                    <div class="col-md-6">
-                        <button type="button" class="btn btn-info pull-right permission-SPAM_FILTER_WRITE permission-required" id="spam_filter_create_button">
-                            <i class="fas fa-plus"></i>&nbsp; Neue Filterregel
-                        </button>
                     </div>
                 </div>
 
@@ -114,11 +114,12 @@
                 </div>
                 <div class="modal-footer">
                     <span class="pull-left" id="spam_filter_modal_footer_info">Erstellt am: <b id="spam_filter_modal_form_created"></b> von <b id="spam_filter_modal_form_initiator"></b></span>
+                    
                     <button type="button" class="btn btn-default" data-dismiss="modal">
                         <i class="fas fa-times"></i> Abbrechen
                     </button>
-                    <button type="submit" class="btn btn-success">
-                        <i class="far fa-save"></i> Spamfilter Speichern
+                    <button id="spam_filter_modal_submit_button" type="submit" class="btn btn-primary">
+                        <i class="far fa-save"></i> Speichern
                     </button>
                 </div>
             </form>
