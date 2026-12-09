@@ -29,7 +29,7 @@ export default class SpamFilterController {
         }
     }
 
-    handleModalSubmitButton = async (event:SubmitEvent) => {
+    handleModalSubmitButton = async (event: SubmitEvent) => {
         try {
             event.preventDefault();
             Stubegru.utils.showButtonSpinner("#spam_filter_modal_submit_button");
@@ -42,8 +42,8 @@ export default class SpamFilterController {
                 resp = await SpamFilterModule.service.createSpamFilter(spamfilterData);
             }
             if (modal.mode == "update") {
-                spamfilterData.id = modal.recordId;
-                resp = await SpamFilterModule.service.updateSpamFilter(spamfilterData);
+                let updateData = { ...spamfilterData, id: modal.recordId };
+                resp = await SpamFilterModule.service.updateSpamFilter(updateData);
             }
 
             Alert.alertResp(resp, "Spam Filter");

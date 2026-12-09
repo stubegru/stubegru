@@ -84,14 +84,14 @@ export default class SpamFilterView {
         }
     }
     getModalFormData() {
-        let spamfilterData = {};
-        spamfilterData.name = document.querySelector("#spam_filter_modal_form_name").value;
-        spamfilterData.mail = document.querySelector("#spam_filter_modal_form_mail").value;
-        spamfilterData.reason = document.querySelector("#spam_filter_modal_form_reason").value;
-        spamfilterData.type = document.querySelector("#spam_filter_modal_form_type").value;
-        spamfilterData.ip = document.querySelector("#spam_filter_modal_form_ip").value;
-        spamfilterData.expires = document.querySelector("#spam_filter_modal_form_expires").value;
-        return spamfilterData;
+        return {
+            name: document.querySelector("#spam_filter_modal_form_name").value,
+            mail: document.querySelector("#spam_filter_modal_form_mail").value,
+            reason: document.querySelector("#spam_filter_modal_form_reason").value,
+            type: document.querySelector("#spam_filter_modal_form_type").value,
+            ip: document.querySelector("#spam_filter_modal_form_ip").value,
+            expires: document.querySelector("#spam_filter_modal_form_expires").value,
+        };
     }
     /**
      * Checks if the type-corresponding filter property (mail or ip) is set in the modal form

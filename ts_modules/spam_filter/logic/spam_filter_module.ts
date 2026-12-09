@@ -23,15 +23,15 @@ SpamFilterModule.init();
 
 
 export interface SpamFilter {
-    id: string,
+    id: string;
     name: string;
     mail: string;
-    created: string;
     reason: string;
     type: string;
     ip: string;
     expires: string;
-    initiator: string;
+    created?: string;
+    initiator?: string;
 }
 
 export interface SpamFilterListItem extends SpamFilter {

@@ -108,15 +108,15 @@ export default class SpamFilterView {
         }
     }
 
-    getModalFormData(): SpamFilter {
-        let spamfilterData = {} as SpamFilter;
-        spamfilterData.name = document.querySelector<HTMLInputElement>("#spam_filter_modal_form_name").value;
-        spamfilterData.mail = document.querySelector<HTMLInputElement>("#spam_filter_modal_form_mail").value;
-        spamfilterData.reason = document.querySelector<HTMLInputElement>("#spam_filter_modal_form_reason").value;
-        spamfilterData.type = document.querySelector<HTMLInputElement>("#spam_filter_modal_form_type").value;
-        spamfilterData.ip = document.querySelector<HTMLInputElement>("#spam_filter_modal_form_ip").value;
-        spamfilterData.expires = document.querySelector<HTMLInputElement>("#spam_filter_modal_form_expires").value;
-        return spamfilterData;
+    getModalFormData(): Omit<SpamFilter, "id"> {
+        return {
+            name: document.querySelector<HTMLInputElement>("#spam_filter_modal_form_name").value,
+            mail: document.querySelector<HTMLInputElement>("#spam_filter_modal_form_mail").value,
+            reason: document.querySelector<HTMLInputElement>("#spam_filter_modal_form_reason").value,
+            type: document.querySelector<HTMLInputElement>("#spam_filter_modal_form_type").value,
+            ip: document.querySelector<HTMLInputElement>("#spam_filter_modal_form_ip").value,
+            expires: document.querySelector<HTMLInputElement>("#spam_filter_modal_form_expires").value,
+        }
     }
 
     /**
