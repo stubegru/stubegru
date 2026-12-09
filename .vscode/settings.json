@@ -3,5 +3,6 @@
         "**/*.js": {
             "when": "$(basename).ts"
         }
-    }
+    },
+    "js/ts.preferences.importModuleSpecifierEnding": "js",
 }
