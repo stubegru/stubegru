@@ -1,6 +1,6 @@
 import Stubegru from "../../../components/stubegru_core/logic/stubegru.js";
 import { StubegruHttpResponse } from "../../../components/stubegru_core/logic/stubegru_fetch.js";
-import { SpamFilter } from "./model.js";
+import { SpamFilter } from "./spam_filter_module.js";
 
 export default class SpamFilterService {
 

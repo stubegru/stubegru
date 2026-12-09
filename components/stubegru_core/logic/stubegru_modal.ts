@@ -1,21 +1,31 @@
-import { Modal } from "../../bootstrap/v3/ts_wrapper";
+import { Modal } from "../../bootstrap/v3/ts_wrapper.js";
 
 export default class StubegruModal extends Modal {
 
     mode: ModalMode;
     recordId: string;
 
-    show(): void;
-    show(mode: ModalMode, recordId?: string): void;
-    show(mode?: ModalMode, recordId?: string): void {
-        if (mode) {
-            this.mode = mode;
-            this.recordId = recordId;
-        }
-        super.show();
+    constructor(selector: string) {
+        super(selector);
+        this.addEventListener("hidden.bs.modal", this.resetState);
+    }
+
+    showWithState(mode: ModalMode, recordId?: string) {
+        this.setState(mode, recordId);
+        this.show();
+    }
+
+    setState(mode: ModalMode, recordId?: string) {
+        this.mode = mode;
+        this.recordId = recordId;
+    }
+
+    resetState = () => {
+        this.mode = undefined;
+        this.recordId = undefined;
     }
 
 
 }
 
-export type ModalMode = "create" | "update" | "delete";
+export type ModalMode = "create" | "update";

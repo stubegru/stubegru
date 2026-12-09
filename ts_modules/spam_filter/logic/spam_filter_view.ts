@@ -1,21 +1,21 @@
-import { Modal } from "../../../components/bootstrap/v3/ts_wrapper.js";
 import Stubegru from "../../../components/stubegru_core/logic/stubegru.js";
+import StubegruModal from "../../../components/stubegru_core/logic/stubegru_modal.js";
 import { TableSortable } from "../../../components/table-sortable/ts_wrapper.js";
 import UserUtils from "../../../components/user_utils/user_utils.js";
-import { SpamFilter, SpamFilterListItem } from "./model.js";
-import SpamFilterModule from "./spam_filter_module.js";
+import SpamFilterModule, { SpamFilter, SpamFilterListItem } from "./spam_filter_module.js";
 
 export default class SpamFilterView {
 
     table: TableSortable;
-    modal: Modal;
+    modal: StubegruModal;
     modalForm: HTMLFormElement;
 
     constructor() {
 
         this.modalForm = document.querySelector<HTMLFormElement>("#spam_filter_modal_form");
+        this.modalForm.addEventListener("submit", SpamFilterModule.controller.handleModalSubmitButton);
 
-        this.modal = new Modal('#spam_filter_modal');
+        this.modal = new StubegruModal('#spam_filter_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
 
         let tableColumns = {
@@ -79,14 +79,6 @@ export default class SpamFilterView {
         document.querySelectorAll<HTMLElement>(".spam-filter-delete-btn").forEach(elem => {
             const spamfilterId = elem.getAttribute("data-spam-filter-id") as string;
             Stubegru.dom.addEventListener(elem, "click", () => SpamFilterModule.controller.handleSpamFilterDelete(spamfilterId));
-        });
-    }
-
-    setModalSubmitEvent(callback: Function) {
-        Stubegru.dom.removeEventListener(this.modalForm, "submit");
-        Stubegru.dom.addEventListener(this.modalForm, "submit", (event) => {
-            event.preventDefault();
-            callback();
         });
     }
 

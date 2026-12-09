@@ -17,41 +17,6 @@ export default class SpamFilterController {
         }
     }
 
-    async handleSpamFilterUpdate(spamfilterId: string) {
-        try {
-            Stubegru.utils.showButtonSpinner("#spam_filter_modal_submit_button");
-            SpamFilterModule.view.checkForRequiredFilterAttribute()
-            let spamfilterData = SpamFilterModule.view.getModalFormData();
-            spamfilterData.id = spamfilterId;
-            const resp = await SpamFilterModule.service.updateSpamFilter(spamfilterData);
-            Alert.alertResp(resp, "Spam Filter");
-            await this.refreshSpamFilterList();
-            SpamFilterModule.view.modal.hide();
-        } catch (error) {
-            Alert.alertError(error);
-        } finally {
-            Stubegru.utils.removeButtonSpinner("#spam_filter_modal_submit_button");
-        }
-
-    }
-
-    async handleSpamFilterCreate() {
-        try {
-            Stubegru.utils.showButtonSpinner("#spam_filter_modal_submit_button");
-            SpamFilterModule.view.checkForRequiredFilterAttribute()
-            let spamfilterData = SpamFilterModule.view.getModalFormData();
-            const resp = await SpamFilterModule.service.createSpamFilter(spamfilterData);
-            Alert.alertResp(resp, "Spam Filter");
-            await this.refreshSpamFilterList();
-            SpamFilterModule.view.modal.hide();
-        } catch (error) {
-            Alert.alertError(error);
-        } finally {
-            Stubegru.utils.removeButtonSpinner("#spam_filter_modal_submit_button");
-        }
-
-    }
-
     async handleSpamFilterDelete(spamfilterId: string) {
         try {
             let confirmResp = await Alert.confirmDelete("Spam Filter löschen", "Möchtest du diesen Filter wirklich löschen?");
@@ -64,15 +29,39 @@ export default class SpamFilterController {
         }
     }
 
+    handleModalSubmitButton = async (event:SubmitEvent) => {
+        try {
+            event.preventDefault();
+            Stubegru.utils.showButtonSpinner("#spam_filter_modal_submit_button");
+            let resp;
+            const modal = SpamFilterModule.view.modal;
+            SpamFilterModule.view.checkForRequiredFilterAttribute()
+            let spamfilterData = SpamFilterModule.view.getModalFormData();
+
+            if (modal.mode == "create") {
+                resp = await SpamFilterModule.service.createSpamFilter(spamfilterData);
+            }
+            if (modal.mode == "update") {
+                spamfilterData.id = modal.recordId;
+                resp = await SpamFilterModule.service.updateSpamFilter(spamfilterData);
+            }
+
+            Alert.alertResp(resp, "Spam Filter");
+            await this.refreshSpamFilterList();
+            SpamFilterModule.view.modal.hide();
+        } catch (error) {
+            Alert.alertError(error);
+        } finally {
+            Stubegru.utils.removeButtonSpinner("#spam_filter_modal_submit_button");
+        }
+    }
+
     async showSpamFilterModalForUpdate(spamfilterId: string) {
         try {
             const spamfilterData = await SpamFilterModule.service.getSpamFilter(spamfilterId);
             SpamFilterModule.view.setModalFormData(spamfilterData);
-            SpamFilterModule.view.setModalSubmitEvent(() => {
-                SpamFilterModule.controller.handleSpamFilterUpdate(spamfilterId);
-            });
             SpamFilterModule.view.setFooterInfoVisibility(true);
-            SpamFilterModule.view.modal.show();
+            SpamFilterModule.view.modal.showWithState("update", spamfilterId);
         } catch (error) {
             Alert.alertError(error);
         }
@@ -80,11 +69,8 @@ export default class SpamFilterController {
 
     async showSpamFilterModalForCreate() {
         try {
-            SpamFilterModule.view.setModalSubmitEvent(() => {
-                SpamFilterModule.controller.handleSpamFilterCreate();
-            });
             SpamFilterModule.view.setFooterInfoVisibility(false);
-            SpamFilterModule.view.modal.show();
+            SpamFilterModule.view.modal.showWithState("create");
         } catch (error) {
             Alert.alertError(error);
         }
