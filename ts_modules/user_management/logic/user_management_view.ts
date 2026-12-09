@@ -1,5 +1,5 @@
-import { Modal } from '../../../components/bootstrap/v3/ts_wrapper.js';
 import Stubegru from '../../../components/stubegru_core/logic/stubegru.js';
+import StubegruModal from '../../../components/stubegru_core/logic/stubegru_modal.js';
 import StubegruToggle from '../../../components/stubegru_toggle/stubegru_toggle.js';
 import { TableSortable } from '../../../components/table-sortable/ts_wrapper.js';
 import { Permission } from '../../../components/user_utils/permission_request.js';
@@ -11,14 +11,17 @@ import UserManagementModule, { UserListItem, UserManagementDataForUpdate, UserRo
 export default class UserManagementView {
 
     table: TableSortable;
-    modal: Modal;
-    modalForm: HTMLFormElement = document.querySelector("#user_management_modal_form") as HTMLFormElement;
+    modal: StubegruModal;
+    modalForm: HTMLFormElement;
     permissionToggles: Record<string, StubegruToggle> = {}
 
     async init() {
 
-        this.modal = new Modal('#user_management_modal');
+        this.modal = new StubegruModal('#user_management_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
+
+        this.modalForm = document.querySelector<HTMLFormElement>("#user_management_modal_form");
+        this.modalForm.addEventListener("submit", UserManagementModule.controller.handleModalSubmitButton);
 
         document.querySelector('#user_management_modal_form_role').addEventListener('change', this.onRoleSelect);
 
@@ -83,15 +86,6 @@ export default class UserManagementView {
             Stubegru.dom.addEventListener(elem, "click", () => UserManagementModule.controller.handleUserDelete(userId));
         });
     }
-
-    setModalSubmitEvent(callback: Function) {
-        Stubegru.dom.removeEventListener(this.modalForm, "submit");
-        Stubegru.dom.addEventListener(this.modalForm, "submit", (event) => {
-            event.preventDefault();
-            callback();
-        });
-    }
-
 
     /**
      * Sets form data AND generates PermissionToggles

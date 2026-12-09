@@ -22,12 +22,20 @@ export default class UserManagementController {
             Alert.alertError(error);
         }
     }
-    async handleUserEdit(userId) {
+    handleModalSubmitButton = async (event) => {
         try {
+            event.preventDefault();
             Stubegru.utils.showButtonSpinner("#user_management_modal_form_submit_button");
+            let resp;
+            const modal = UserManagementModule.view.modal;
             let userData = UserManagementModule.view.getModalFormData();
-            userData.id = userId;
-            const resp = await UserManagementModule.service.updateUser(userData);
+            if (modal.mode == "create") {
+                resp = await UserManagementModule.service.createUser(userData);
+            }
+            if (modal.mode == "update") {
+                userData.id = modal.recordId;
+                resp = await UserManagementModule.service.updateUser(userData);
+            }
             Alert.alertResp(resp, "Nutzerdaten speichern");
             await this.refreshUserList();
             UserManagementModule.view.modal.hide();
@@ -38,23 +46,7 @@ export default class UserManagementController {
         finally {
             Stubegru.utils.removeButtonSpinner("#user_management_modal_form_submit_button");
         }
-    }
-    async handleUserCreate() {
-        try {
-            Stubegru.utils.showButtonSpinner("#user_management_modal_form_submit_button");
-            let userData = UserManagementModule.view.getModalFormData();
-            const resp = await UserManagementModule.service.createUser(userData);
-            Alert.alertResp(resp, "Neuen Nutzeraccount erstellen");
-            await this.refreshUserList();
-            UserManagementModule.view.modal.hide();
-        }
-        catch (error) {
-            Alert.alertError(error);
-        }
-        finally {
-            Stubegru.utils.removeButtonSpinner("#user_management_modal_form_submit_button");
-        }
-    }
+    };
     async handleUserDelete(userId) {
         try {
             let confirmResp = await Alert.confirmDelete("Nutzeraccount löschen", "Soll der Nutzeraccount wirklich gelöscht werden?");
@@ -73,10 +65,7 @@ export default class UserManagementController {
         try {
             const userData = await UserManagementModule.service.getUser(userId);
             UserManagementModule.view.setModalFormData(userData);
-            UserManagementModule.view.setModalSubmitEvent(() => {
-                UserManagementModule.controller.handleUserEdit(userId);
-            });
-            UserManagementModule.view.modal.show();
+            UserManagementModule.view.modal.showWithState("update", userId);
         }
         catch (error) {
             Alert.alertError(error);
@@ -84,11 +73,8 @@ export default class UserManagementController {
     }
     async showUserModalForCreate() {
         try {
-            UserManagementModule.view.setModalSubmitEvent(() => {
-                UserManagementModule.controller.handleUserCreate();
-            });
             UserManagementModule.view.generatePermissionToggles([]);
-            UserManagementModule.view.modal.show();
+            UserManagementModule.view.modal.showWithState("create");
         }
         catch (error) {
             Alert.alertError(error);
