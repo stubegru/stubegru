@@ -3,25 +3,34 @@ import Stubegru from "../../../components/stubegru_core/logic/stubegru.js";
 import QuickLinkModule from "./quick_link_module.js";
 export default class QuickLinkController {
     async init() {
-        await this.refreshListView();
+        await this.refreshQuickLinkList();
     }
-    async refreshListView() {
+    async refreshQuickLinkList() {
         try {
-            let list = await QuickLinkModule.service.getAll();
+            let list = await QuickLinkModule.service.getAllQuickLink();
             await QuickLinkModule.view.renderListView(list);
         }
         catch (error) {
             Alert.alertError(error);
         }
     }
-    async handleCreateQuickLink() {
+    handleModalSubmitButton = async (event) => {
         try {
+            event.preventDefault();
             Stubegru.utils.showButtonSpinner("#quick_link_modal_submit_button");
-            let data = QuickLinkModule.view.getFormData();
-            let resp = await QuickLinkModule.service.create(data);
+            let resp;
+            const modal = QuickLinkModule.view.modal;
+            let quickLinkData = QuickLinkModule.view.getModalFormData();
+            if (modal.mode == "create") {
+                resp = await QuickLinkModule.service.createQuickLink(quickLinkData);
+            }
+            if (modal.mode == "update") {
+                let updateData = { ...quickLinkData, id: modal.recordId };
+                resp = await QuickLinkModule.service.updateQuickLink(updateData);
+            }
+            Alert.alertResp(resp, "Quicklink");
+            await this.refreshQuickLinkList();
             QuickLinkModule.view.modal.hide();
-            QuickLinkModule.controller.refreshListView();
-            Alert.alertResp(resp);
         }
         catch (error) {
             Alert.alertError(error);
@@ -29,31 +38,15 @@ export default class QuickLinkController {
         finally {
             Stubegru.utils.removeButtonSpinner("#quick_link_modal_submit_button");
         }
-    }
-    async handleUpdateQuickLink() {
-        try {
-            Stubegru.utils.showButtonSpinner("#quick_link_modal_submit_button");
-            let data = QuickLinkModule.view.getFormData();
-            let resp = await QuickLinkModule.service.update(data);
-            QuickLinkModule.view.modal.hide();
-            QuickLinkModule.controller.refreshListView();
-            Alert.alertResp(resp);
-        }
-        catch (error) {
-            Alert.alertError(error);
-        }
-        finally {
-            Stubegru.utils.removeButtonSpinner("#quick_link_modal_submit_button");
-        }
-    }
+    };
     async handleDeleteQuickLink(quickLinkId) {
         try {
             let confirmResp = await Alert.confirmDelete("Quicklink löschen", "Soll dieser Quicklink wirklich gelöscht werden?");
             if (confirmResp != true) {
                 return;
             }
-            let resp = await QuickLinkModule.service.delete(quickLinkId);
-            QuickLinkModule.controller.refreshListView();
+            let resp = await QuickLinkModule.service.deleteQuickLink(quickLinkId);
+            QuickLinkModule.controller.refreshQuickLinkList();
             Alert.alertResp(resp);
         }
         catch (error) {
@@ -62,9 +55,9 @@ export default class QuickLinkController {
     }
     async showQuickLinkModalForUpdate(quickLinkId) {
         try {
-            let quickLink = await QuickLinkModule.service.get(quickLinkId);
-            QuickLinkModule.view.setFormData(quickLink);
-            QuickLinkModule.view.modal.show();
+            let quickLink = await QuickLinkModule.service.getQuickLink(quickLinkId);
+            QuickLinkModule.view.setModalFormData(quickLink);
+            QuickLinkModule.view.modal.showWithState("update", quickLinkId);
         }
         catch (error) {
             Alert.alertError(error);
@@ -72,8 +65,7 @@ export default class QuickLinkController {
     }
     async showQuickLinkModalForCreate() {
         try {
-            document.querySelector("#quick_link_modal_form_id").value = "new";
-            QuickLinkModule.view.modal.show();
+            QuickLinkModule.view.modal.showWithState("create");
         }
         catch (error) {
             Alert.alertError(error);

@@ -1,12 +1,12 @@
 import Stubegru from "../../../components/stubegru_core/logic/stubegru.js";
 export default class QuickLinkService {
-    async get(quickLinkId) {
+    async getQuickLink(quickLinkId) {
         return await Stubegru.fetch.getJson("ts_modules/quick_link/backend/get_quick_link.php", { id: quickLinkId });
     }
-    async getAll() {
+    async getAllQuickLink() {
         return await Stubegru.fetch.getJson("ts_modules/quick_link/backend/get_all_quick_link.php");
     }
-    async delete(quickLinkId) {
+    async deleteQuickLink(quickLinkId) {
         let resp = await Stubegru.fetch.postJson("ts_modules/quick_link/backend/delete_quick_link.php", { id: quickLinkId });
         if (resp.status == "error") {
             throw new Error(resp.message);
@@ -14,7 +14,7 @@ export default class QuickLinkService {
         ;
         return resp;
     }
-    async update(data) {
+    async updateQuickLink(data) {
         let resp = await Stubegru.fetch.postJson("ts_modules/quick_link/backend/update_quick_link.php", data);
         if (resp.status == "error") {
             throw new Error(resp.message);
@@ -22,7 +22,7 @@ export default class QuickLinkService {
         ;
         return resp;
     }
-    async create(data) {
+    async createQuickLink(data) {
         let resp = await Stubegru.fetch.postJson("ts_modules/quick_link/backend/create_quick_link.php", data);
         if (resp.status == "error") {
             throw new Error(resp.message);

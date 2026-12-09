@@ -1,51 +1,39 @@
-import { Modal } from '../../../components/bootstrap/v3/ts_wrapper.js';
-import Stubegru from '../../../components/stubegru_core/logic/stubegru.js';
+import StubegruModal from '../../../components/stubegru_core/logic/stubegru_modal.js';
 import UserUtils from '../../../components/user_utils/user_utils.js';
 import QuickLinkModule, { QuickLinkObject } from "./quick_link_module.js";
 
 
 
 export default class QuickLinkView {
-    modal: Modal;
-    form: HTMLFormElement;
+    modal: StubegruModal;
+    modalForm: HTMLFormElement;
 
     constructor() {
 
-        this.modal = new Modal('#quick_link_modal');
+        this.modal = new StubegruModal('#quick_link_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
 
         document.querySelector("#quick_link_create_button").addEventListener("click", QuickLinkModule.controller.showQuickLinkModalForCreate);
 
-        this.form = document.querySelector('#quick_link_modal_form') as HTMLFormElement;
-        this.form.addEventListener("submit", (event) => {
-            event.preventDefault();
-            const quickLinkId = document.querySelector<HTMLInputElement>("#quick_link_modal_form_id").value;
-            if (quickLinkId == "new") {
-                QuickLinkModule.controller.handleCreateQuickLink();
-            }
-            else {
-                QuickLinkModule.controller.handleUpdateQuickLink();
-            }
-        });
+        this.modalForm = document.querySelector<HTMLFormElement>('#quick_link_modal_form');
+        this.modalForm.addEventListener("submit", QuickLinkModule.controller.handleModalSubmitButton);
 
         this.resetModalForm();
     }
 
 
     resetModalForm = () => {
-        this.form.reset();
+        this.modalForm.reset();
     }
 
 
-    setFormData(quickLink: QuickLinkObject) {
-        document.querySelector<HTMLInputElement>("#quick_link_modal_form_id").value = quickLink.id;
+    setModalFormData(quickLink: QuickLinkObject) {
         document.querySelector<HTMLInputElement>("#quick_link_modal_form_title").value = quickLink.title;
         document.querySelector<HTMLInputElement>("#quick_link_modal_form_url").value = quickLink.url;
     }
 
-    getFormData(): QuickLinkObject {
+    getModalFormData(): Omit<QuickLinkObject,"id"> {
         return {
-            id: document.querySelector<HTMLInputElement>('#quick_link_modal_form_id').value,
             title: document.querySelector<HTMLInputElement>('#quick_link_modal_form_title').value,
             url: document.querySelector<HTMLInputElement>('#quick_link_modal_form_url').value,
         }
