@@ -4,10 +4,7 @@ import DailyNewsView from "./daily_news_view.js";
 
 export default class DailyNewsModule {
 
-    static state = {
-        showOnlyCurrentMessages: false
-    };
-    static dailyNewsList: DailyNewsObject[]; 
+    static state = {};
 
     static service: DailyNewsService;
     static controller: DailyNewsController;
@@ -26,18 +23,17 @@ export default class DailyNewsModule {
 await DailyNewsModule.init();
 
 
-
 export interface DailyNewsObject {
     id: string;
-    inhalt: string;
-    titel: string;
-    prioritaet: number;
-    erfasser?: string;
-    erfassungsdatum?: string;
-    beginn: string;
-    ende: string;
-  }
-  
+    title: string;
+    message: string;
+    priority: boolean;
+    start: string;
+    end: string;
+    creationUser?: string;
+    creationDate?: string;
+}
+
 
 
 

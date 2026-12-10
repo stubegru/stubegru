@@ -6,52 +6,53 @@ import DailyNewsModule from "./daily_news_module.js";
 
 export default class DailyNewsController {
     async init() {
-        await this.refreshListView();
-    }
-
-    getDailyNews(dailyNewsId: string) {
-        return DailyNewsModule.dailyNewsList.find(elem => (elem.id == dailyNewsId));
+        await this.refreshDailyNewsList();
     }
 
     async refreshDailyNewsList() {
         try {
-            let list = await DailyNewsModule.service.getAll();
-            DailyNewsModule.dailyNewsList = list;
-            return list;
+            let dailyNewsList = await DailyNewsModule.service.getAllDailyNews();
+            DailyNewsModule.view.renderListView(dailyNewsList);
         } catch (error) {
             Alert.alertError(error);
         }
     }
 
 
-    async refreshListView() {
+    handleDailyNewsModalSubmit = async (event: SubmitEvent) => {
         try {
-            let list = await this.refreshDailyNewsList();
-            await DailyNewsModule.view.renderListView(list);
-        } catch (error) {
-            Alert.alertError(error);
-        }
-    }
+            event.preventDefault();
+            Stubegru.utils.showButtonSpinner("#daily_news_modal_submit_button");
+            let resp;
+            const modal = DailyNewsModule.view.modal;
+            let dailyNewsData = DailyNewsModule.view.getModalFormData();
 
-    async saveDailyNews() {
-        let resp;
-        try {
-            let data = DailyNewsModule.view.getFormData();
-            resp = await DailyNewsModule.service.update(data) as StubegruHttpResponse;
+            if (modal.mode == "create") {
+                resp = await DailyNewsModule.service.createDailyNews(dailyNewsData);
+            }
+            if (modal.mode == "update") {
+                let updateData = { ...dailyNewsData, id: modal.recordId };
+                resp = await DailyNewsModule.service.updateDailyNews(updateData);
+            }
+
+            Alert.alertResp(resp, "Tagesaktuelle Infos");
+            await this.refreshDailyNewsList();
             DailyNewsModule.view.modal.hide();
-            DailyNewsModule.controller.refreshListView();
-            Alert.alertResp(resp);
+        } catch (error) {
+            Alert.alertError(error);
+        } finally {
+            Stubegru.utils.removeButtonSpinner("#daily_news_modal_submit_button");
         }
-        catch (error) { Alert.alertError(error); }
     }
 
-    async deleteDailyNews(dailyNewsId) {
+
+    async handleDailyNewsDelete(dailyNewsId) {
         let resp;
         try {
             let confirmResp = await Alert.confirmDelete("Nachricht löschen", "Soll die Nachricht wirklich gelöscht werden?");
             if (confirmResp != true) { return; }
-            resp = await DailyNewsModule.service.delete(dailyNewsId) as StubegruHttpResponse;
-            DailyNewsModule.controller.refreshListView();
+            resp = await DailyNewsModule.service.deleteDailyNews(dailyNewsId) as StubegruHttpResponse;
+            DailyNewsModule.controller.refreshDailyNewsList();
             Alert.alertResp(resp);
         }
         catch (error) { Alert.alertError(error); }
@@ -63,8 +64,8 @@ export default class DailyNewsController {
             const text = "Soll diese Tagesaktuelle Info wirklich in einen Wiki Artikel umgewandelt werden? Die Tagesaktuelle Info wird dadurch gelöscht.";
             let confirmResp = await Alert.confirm("In Wiki Artikel umwandeln?", text, "warning", "Umwandeln");
             if (confirmResp != true) { return; }
-            resp = await DailyNewsModule.service.moveToWiki(dailyNewsId) as StubegruHttpResponse;
-            await DailyNewsModule.controller.refreshListView();
+            resp = await DailyNewsModule.service.moveDailyNewsToWiki(dailyNewsId) as StubegruHttpResponse;
+            await DailyNewsModule.controller.refreshDailyNewsList();
             setTimeout(() => Alert.alertResp(resp), 500); //Set Timeout so wait until the last alert is closed //CLEAN_CODE: Make pretty with promises (needs Sweetalert v2)
         }
         catch (error) { setTimeout(() => Alert.alertError(error), 500); } //CLEAN_CODE: Make pretty with promises (needs Sweetalert v2)
@@ -72,17 +73,16 @@ export default class DailyNewsController {
 
     async showDailyNewsModalForUpdate(dailyNewsId: string) {
         try {
-            DailyNewsModule.view.modal.show();
-            let dailyNews = this.getDailyNews(dailyNewsId);
-            DailyNewsModule.view.setFormData(dailyNews);
+            let dailyNews = await DailyNewsModule.service.getDailyNews(dailyNewsId);
+            DailyNewsModule.view.setModalFormData(dailyNews);
+            DailyNewsModule.view.modal.showWithState("update", dailyNewsId);
         }
         catch (error) { Alert.alertError(error); }
     }
 
     async showDailyNewsModalForCreate() {
         try {
-            document.querySelector<HTMLInputElement>("#daily_news_id").value = "new";
-            DailyNewsModule.view.modal.show();
+            DailyNewsModule.view.modal.showWithState("create");
         }
         catch (error) { Alert.alertError(error); }
     }
