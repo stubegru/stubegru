@@ -29,7 +29,7 @@ export default class SpamFilterController {
         }
     }
 
-    handleModalSubmitButton = async (event: SubmitEvent) => {
+    handleSpamFilterModalSubmit = async (event: SubmitEvent) => {
         try {
             event.preventDefault();
             Stubegru.utils.showButtonSpinner("#spam_filter_modal_submit_button");

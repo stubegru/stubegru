@@ -14,7 +14,7 @@ export default class QuickLinkController {
             Alert.alertError(error);
         }
     }
-    handleModalSubmitButton = async (event) => {
+    handleQuickLinkModalSubmit = async (event) => {
         try {
             event.preventDefault();
             Stubegru.utils.showButtonSpinner("#quick_link_modal_submit_button");

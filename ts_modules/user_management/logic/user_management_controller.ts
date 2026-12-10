@@ -29,10 +29,10 @@ export default class UserManagementController {
         }
     }
 
-    handleModalSubmitButton = async (event: SubmitEvent) => {
+    handleUserManagementModalSubmit = async (event: SubmitEvent) => {
         try {
             event.preventDefault();
-            Stubegru.utils.showButtonSpinner("#user_management_modal_form_submit_button");
+            Stubegru.utils.showButtonSpinner("#user_management_modal_submit_button");
             let resp;
             const modal = UserManagementModule.view.modal;
             let userData = UserManagementModule.view.getModalFormData();
@@ -51,7 +51,7 @@ export default class UserManagementController {
         } catch (error) {
             Alert.alertError(error);
         } finally {
-            Stubegru.utils.removeButtonSpinner("#user_management_modal_form_submit_button");
+            Stubegru.utils.removeButtonSpinner("#user_management_modal_submit_button");
         }
     }
 

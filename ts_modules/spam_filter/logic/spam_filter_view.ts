@@ -13,7 +13,7 @@ export default class SpamFilterView {
     constructor() {
 
         this.modalForm = document.querySelector<HTMLFormElement>("#spam_filter_modal_form");
-        this.modalForm.addEventListener("submit", SpamFilterModule.controller.handleModalSubmitButton);
+        this.modalForm.addEventListener("submit", SpamFilterModule.controller.handleSpamFilterModalSubmit);
 
         this.modal = new StubegruModal('#spam_filter_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);

@@ -9,7 +9,7 @@ export default class QuickLinkView {
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
         document.querySelector("#quick_link_create_button").addEventListener("click", QuickLinkModule.controller.showQuickLinkModalForCreate);
         this.modalForm = document.querySelector('#quick_link_modal_form');
-        this.modalForm.addEventListener("submit", QuickLinkModule.controller.handleModalSubmitButton);
+        this.modalForm.addEventListener("submit", QuickLinkModule.controller.handleQuickLinkModalSubmit);
         this.resetModalForm();
     }
     resetModalForm = () => {

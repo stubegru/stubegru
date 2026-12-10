@@ -12,7 +12,7 @@ export default class UserManagementView {
         this.modal = new StubegruModal('#user_management_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
         this.modalForm = document.querySelector("#user_management_modal_form");
-        this.modalForm.addEventListener("submit", UserManagementModule.controller.handleModalSubmitButton);
+        this.modalForm.addEventListener("submit", UserManagementModule.controller.handleUserManagementModalSubmit);
         document.querySelector('#user_management_modal_form_role').addEventListener('change', this.onRoleSelect);
         let tableColumns = {
             id: "Id",
