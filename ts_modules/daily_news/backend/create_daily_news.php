@@ -1,6 +1,4 @@
 <?php
-
-// Dieses Script speichert einen neuen Eintrag für Tagesaktuelle Infos
 $BASE_PATH = getenv("BASE_PATH");
 require_once "$BASE_PATH/utils/auth_and_database.php";
 permissionRequest("DAILY_NEWS_WRITE");

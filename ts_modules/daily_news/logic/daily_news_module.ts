@@ -30,8 +30,7 @@ export interface DailyNewsObject {
     priority: boolean;
     start: string;
     end: string;
-    creationUser?: string;
-    creationDate?: string;
+    lastEdit?: string;
 }
 
 

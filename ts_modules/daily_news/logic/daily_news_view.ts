@@ -113,7 +113,7 @@ export default class DailyNewsView {
                         <div class="row m-0">
                             <div class="col-12 d-flex justify-content-between">
                                 <small>Wird angezeigt bis: <b>${currentEnd}</b></small>
-                                <small> Zuletzt geändert: <b>${currentNews.creationDate}</b></small>
+                                <small> Zuletzt geändert: <b>${currentNews.lastEdit}</b></small>
                             </div>
                         </div>
                     </div>

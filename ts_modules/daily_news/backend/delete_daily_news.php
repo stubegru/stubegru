@@ -8,22 +8,22 @@ $INCLUDED_IN_SCRIPT = true;
 require_once "$BASE_PATH/utils/constants.php";
 
 $own_id = $_SESSION['id'];
-$id = $_POST["id"];
+$dailyNewsId = $_POST["id"];
 
-$selectStatement = $dbPdo->prepare("SELECT * FROM `Nachrichten` WHERE id = :newsId;");
-$selectStatement->bindValue(':newsId', $id);
+$selectStatement = $dbPdo->prepare("SELECT `title`, `message` FROM `daily_news` WHERE id = :newsId;");
+$selectStatement->bindValue(':newsId', $dailyNewsId);
 $selectStatement->execute();
 $row = $selectStatement->fetch(PDO::FETCH_ASSOC);
 
-$titel = $row["titel"];
-$inhalt = $row["inhalt"];
+$title = $row["title"];
+$message = $row["message"];
 
-$deleteStatement = $dbPdo->prepare("DELETE FROM Nachrichten WHERE id = :newsId;");
-$deleteStatement->bindValue(':newsId', $id);
+$deleteStatement = $dbPdo->prepare("DELETE FROM `daily_news` WHERE id = :newsId;");
+$deleteStatement->bindValue(':newsId', $dailyNewsId);
 $deleteStatement->execute();
 
 //Notification versenden
 $text = "Die Tagesaktuelle Info wurde gelöscht";
-newNotification("DAILY_NEWS", $id, $titel, $text, $own_id, "DELETE");
+newNotification("DAILY_NEWS", $dailyNewsId, $title, $text, $own_id, "DELETE");
 
-echo json_encode(array("status" => "success", "message" => "Tagesaktuelle Info '$titel' wurde gelöscht."));
+echo json_encode(array("status" => "success", "message" => "Tagesaktuelle Info '$title' wurde gelöscht."));
