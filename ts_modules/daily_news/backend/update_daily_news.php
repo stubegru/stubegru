@@ -3,8 +3,6 @@ $BASE_PATH = getenv("BASE_PATH");
 require_once "$BASE_PATH/utils/auth_and_database.php";
 permissionRequest("DAILY_NEWS_WRITE");
 require_once "$BASE_PATH/modules/notifications/notification_system.php";
-$INCLUDED_IN_SCRIPT = true;
-require_once "$BASE_PATH/utils/constants.php";
 
 $own_id = $_SESSION["id"];
 
@@ -14,6 +12,7 @@ $message = $_POST["message"];
 $start = $_POST["start"];
 $end = $_POST["end"];
 $priority = $_POST["priority"];
+$priority = ($priority == "true") ? 1 : 0; //map true/false to 1/0
 
 $updateStatement = $dbPdo->prepare("UPDATE `daily_news` SET `title`=:title, `message`=:message, `start`=:start, `end`=:end, `priority`=:priority, `lastEdit`= CURRENT_TIMESTAMP() WHERE id=:newsId;");
 $updateStatement->bindValue(':title', $title);

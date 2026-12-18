@@ -25,6 +25,6 @@
         "daily_news.css"
     ],
     "cronjob": [
-        "backend/unlink_broken_wikiwords_cronjob.php"
+        "cronjob/daily_news_cronjob.php"
     ]
 }

@@ -53,10 +53,12 @@ function autolinkWikiwords($dataId, $text, $type)
                 $updateStatement->execute();
                 break;
             case "DAILY_NEWS":
-                $updateStatement = $dbPdo->prepare("UPDATE `Nachrichten` SET `inhalt`=:text WHERE `id` = :dataId;");
+                $updateStatement = $dbPdo->prepare("UPDATE `daily_news` SET `message`=:text WHERE `id` = :dataId;");
                 $updateStatement->bindValue(':text', $text);
                 $updateStatement->bindValue(':dataId', $dataId);
                 $updateStatement->execute();
+
+                echo ">>> Found linkable wikiword in daily news with id $dataId. Update daily news with new text.<br>";
                 break;
         }
     }
@@ -126,35 +128,4 @@ function unlinkBrokenWikiwordsArticle()
     }
 
     echo "Checked all wiki articles for broken wikiwords";
-}
-
-/**
- * Prüft in allen Tagesaktuellen Infos, ob es Verlinkte Wikiwords gibt, deren Ziel nicht mehr existiert
- * In solch einem Fall wird die Verlinkung aufgehoben und das Wikiword erschient als rotes, unverlinktes Wikiword
- */
-function unlinkBrokenWikiwordsNews()
-{
-    global $dbPdo, $changesMade, $checkWikiwordLink, $regexLinkedWikiwords;
-
-    $selectStatement = $dbPdo->prepare("SELECT `id`,`inhalt`,`titel` FROM `Nachrichten`;");
-    $selectStatement->execute();
-    $resultList = $selectStatement->fetchAll(PDO::FETCH_ASSOC);
-
-    foreach ($resultList as $row) {
-        $changesMade = false;
-        $newsId = $row["id"];
-        $newsText = $row["inhalt"];
-        //echo "<b>Checking Daily News $newsHeading [$newsId] for broken Wikiwords</b><br>";
-        $newText = preg_replace_callback($regexLinkedWikiwords, $checkWikiwordLink, $newsText);
-
-        if ($changesMade) {
-            echo ">>> [$newsId] Update Daily News with new text<br>";
-            $updateStatement = $dbPdo->prepare("UPDATE `Nachrichten` SET `inhalt`=:newText WHERE `id` = :newsId;");
-            $updateStatement->bindValue(':newText', $newText);
-            $updateStatement->bindValue(':newsId', $newsId);
-            $updateStatement->execute();
-        }
-    }
-
-    echo "Checked all Daily News for broken wikiwords";
 }

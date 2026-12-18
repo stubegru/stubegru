@@ -11,7 +11,7 @@ export default class DailyNewsView {
     onlyCurrentToggle;
     priorityToggle;
     async init() {
-        this.richTextEditor = new CKEditor('daily_news_text', { height: "200px", extraPlugins: "wikiword" });
+        this.richTextEditor = new CKEditor('daily_news_modal_form_ck_editor', { height: "200px", extraPlugins: "wikiword" });
         this.modal = new StubegruModal('#daily_news_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
         this.modalForm = document.querySelector("#daily_news_modal_form");
@@ -95,7 +95,7 @@ export default class DailyNewsView {
                         <div class="row m-0">
                             <div class="col-12 d-flex justify-content-between">
                                 <small>Wird angezeigt bis: <b>${currentEnd}</b></small>
-                                <small> Zuletzt geändert: <b>${currentNews.creationDate}</b></small>
+                                <small> Zuletzt geändert: <b>${currentNews.lastEdit}</b></small>
                             </div>
                         </div>
                     </div>

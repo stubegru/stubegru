@@ -14,7 +14,7 @@ export default class DailyNewsView {
     priorityToggle: StubegruToggle;
 
     async init() {
-        this.richTextEditor = new CKEditor('daily_news_text', { height: "200px", extraPlugins: "wikiword" });
+        this.richTextEditor = new CKEditor('daily_news_modal_form_ck_editor', { height: "200px", extraPlugins: "wikiword" });
 
         this.modal = new StubegruModal('#daily_news_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
