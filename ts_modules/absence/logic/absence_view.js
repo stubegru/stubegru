@@ -1,5 +1,5 @@
-import { Modal } from '../../../components/bootstrap/v3/ts_wrapper.js';
 import Stubegru from '../../../components/stubegru_core/logic/stubegru.js';
+import StubegruModal from '../../../components/stubegru_core/logic/stubegru_modal.js';
 import StubegruToggle from '../../../components/stubegru_toggle/stubegru_toggle.js';
 import UserUtils from '../../../components/user_utils/user_utils.js';
 import AbsenceModule from "./absence_module.js";
@@ -15,7 +15,7 @@ class AbsenceView {
     startDateInput;
     static DAY_NAMES = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
     constructor() {
-        this.modal = new Modal('#absence_modal');
+        this.modal = new StubegruModal('#absence_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
         document.querySelector("#absence_create_button").addEventListener("click", AbsenceModule.controller.showAbsenceModalForCreate);
         this.recurringDayLabel = document.querySelector("#absence_modal_form_recurring_label");
@@ -44,16 +44,7 @@ class AbsenceView {
         this.recurringToggle.onChange(this.onRecurringToggleChange);
         this.notificationToggle = new StubegruToggle("#absence_modal_notification_toggle");
         this.form = document.querySelector('#absence_modal_form');
-        this.form.addEventListener("submit", (event) => {
-            event.preventDefault();
-            const absenceId = document.querySelector("#absence_modal_form_id").value;
-            if (absenceId == "new") {
-                AbsenceModule.controller.handleCreateAbsence();
-            }
-            else {
-                AbsenceModule.controller.handleUpdateAbsence();
-            }
-        });
+        this.form.addEventListener("submit", AbsenceModule.controller.handleAbsenceModalSubmit);
         this.resetModalForm();
     }
     onRecurringToggleChange(state) {
@@ -76,7 +67,7 @@ class AbsenceView {
         this.recurringDayLabel.innerHTML = "";
         Stubegru.dom.hide("#absence_modal_form_end_date_info");
     };
-    setFormData(absence) {
+    setModalFormData(absence) {
         document.querySelector("#absence_modal_form_id").value = absence.id;
         document.querySelector("#absence_modal_form_name").value = absence.name;
         document.querySelector("#absence_modal_form_description").value = absence.description;
@@ -107,7 +98,7 @@ class AbsenceView {
             this.recurringRhythmSelect.dispatchEvent(new Event("change"));
         }
     }
-    getFormData() {
+    getModalFormData() {
         const isWholeDay = this.wholeDayToggle.getState();
         let startString, endString;
         const startDate = document.querySelector("#absence_modal_form_start_date").value;

@@ -7,45 +7,41 @@ import AbsenceModule from "./absence_module.js";
 export default class AbsenceController {
 
     async init() {
-        await this.refreshListView();
-        setInterval(this.refreshListView, 1000 * 60 * 15); //Refresh view every 15 minutes
+        await this.refreshAbsenceList();
+        setInterval(this.refreshAbsenceList, 1000 * 60 * 15); //Refresh view every 15 minutes
     }
 
-    async refreshListView() {
+    async refreshAbsenceList() {
         try {
-            let list = await AbsenceModule.service.getAll();
+            let list = await AbsenceModule.service.getAllAbsence();
             await AbsenceModule.view.renderListView(list);
         } catch (error) {
             Alert.alertError(error);
         }
     }
 
-    async handleCreateAbsence() {
+    handleAbsenceModalSubmit = async (event: SubmitEvent) => {
         try {
+            event.preventDefault();
             Stubegru.utils.showButtonSpinner("#absence_modal_submit_button");
-            let data = AbsenceModule.view.getFormData();
-            let resp = await AbsenceModule.service.create(data) as StubegruHttpResponse;
-            AbsenceModule.view.modal.hide();
-            AbsenceModule.controller.refreshListView();
-            Alert.alertResp(resp);
-        }
-        catch (error) { Alert.alertError(error); }
-        finally {
-            Stubegru.utils.removeButtonSpinner("#absence_modal_submit_button");
-        }
-    }
+            let resp;
+            const modal = AbsenceModule.view.modal;
+            let absenceData = AbsenceModule.view.getModalFormData();
 
-    async handleUpdateAbsence() {
-        try {
-            Stubegru.utils.showButtonSpinner("#absence_modal_submit_button");
-            let data = AbsenceModule.view.getFormData();
-            let resp = await AbsenceModule.service.update(data) as StubegruHttpResponse;
+            if (modal.mode == "create") {
+                resp = await AbsenceModule.service.createAbsence(absenceData);
+            }
+            if (modal.mode == "update") {
+                let updateData = { ...absenceData, id: modal.recordId };
+                resp = await AbsenceModule.service.updateAbsence(updateData);
+            }
+
+            Alert.alertResp(resp, "Tagesaktuelle Infos");
+            await this.refreshAbsenceList();
             AbsenceModule.view.modal.hide();
-            AbsenceModule.controller.refreshListView();
-            Alert.alertResp(resp);
-        }
-        catch (error) { Alert.alertError(error); }
-        finally {
+        } catch (error) {
+            Alert.alertError(error);
+        } finally {
             Stubegru.utils.removeButtonSpinner("#absence_modal_submit_button");
         }
     }
@@ -54,8 +50,8 @@ export default class AbsenceController {
         try {
             let confirmResp = await Alert.confirmDelete("Abwesenheit löschen", "Soll diese Abwesenheit wirklich gelöscht werden?");
             if (confirmResp != true) { return; }
-            let resp = await AbsenceModule.service.delete(absenceId) as StubegruHttpResponse;
-            AbsenceModule.controller.refreshListView();
+            let resp = await AbsenceModule.service.deleteAbsence(absenceId) as StubegruHttpResponse;
+            AbsenceModule.controller.refreshAbsenceList();
             Alert.alertResp(resp);
         }
         catch (error) { Alert.alertError(error); }
@@ -63,17 +59,16 @@ export default class AbsenceController {
 
     async showAbsenceModalForUpdate(absenceId: string) {
         try {
-            let absence = await AbsenceModule.service.get(absenceId);
-            AbsenceModule.view.setFormData(absence);
-            AbsenceModule.view.modal.show();
+            let absence = await AbsenceModule.service.getAbsence(absenceId);
+            AbsenceModule.view.setModalFormData(absence);
+            AbsenceModule.view.modal.showForUpdate( absenceId);
         }
         catch (error) { Alert.alertError(error); }
     }
 
     async showAbsenceModalForCreate() {
         try {
-            document.querySelector<HTMLInputElement>("#absence_modal_form_id").value = "new";
-            AbsenceModule.view.modal.show();
+            AbsenceModule.view.modal.showForCreate();
         }
         catch (error) { Alert.alertError(error); }
     }

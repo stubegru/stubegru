@@ -1,5 +1,5 @@
-import { Modal } from '../../../components/bootstrap/v3/ts_wrapper.js';
 import Stubegru from '../../../components/stubegru_core/logic/stubegru.js';
+import StubegruModal from '../../../components/stubegru_core/logic/stubegru_modal.js';
 import StubegruToggle from '../../../components/stubegru_toggle/stubegru_toggle.js';
 import UserUtils from '../../../components/user_utils/user_utils.js';
 import AbsenceModule, { AbsenceEpochString, AbsenceObject, AbsenceObjectWithDisplayStrings, AbsenceObjectWithNtf, AbsenceRecurringString, AbsenceTableId } from "./absence_module.js";
@@ -7,7 +7,7 @@ import AbsenceModule, { AbsenceEpochString, AbsenceObject, AbsenceObjectWithDisp
 
 
 export default class AbsenceView {
-    modal: Modal;
+    modal: StubegruModal;
     form: HTMLFormElement;
 
     viewFutureToggle: StubegruToggle;
@@ -24,7 +24,7 @@ export default class AbsenceView {
 
     constructor() {
 
-        this.modal = new Modal('#absence_modal');
+        this.modal = new StubegruModal('#absence_modal');
         this.modal.addEventListener("hide.bs.modal", this.resetModalForm);
 
         document.querySelector("#absence_create_button").addEventListener("click", AbsenceModule.controller.showAbsenceModalForCreate);
@@ -58,16 +58,7 @@ export default class AbsenceView {
         this.notificationToggle = new StubegruToggle("#absence_modal_notification_toggle");
 
         this.form = document.querySelector('#absence_modal_form') as HTMLFormElement;
-        this.form.addEventListener("submit", (event) => {
-            event.preventDefault();
-            const absenceId = document.querySelector<HTMLInputElement>("#absence_modal_form_id").value;
-            if (absenceId == "new") {
-                AbsenceModule.controller.handleCreateAbsence();
-            }
-            else {
-                AbsenceModule.controller.handleUpdateAbsence();
-            }
-        });
+        this.form.addEventListener("submit", AbsenceModule.controller.handleAbsenceModalSubmit);
 
         this.resetModalForm();
     }
@@ -97,7 +88,7 @@ export default class AbsenceView {
     }
 
 
-    setFormData(absence: AbsenceObject) {
+    setModalFormData(absence: AbsenceObject) {
         document.querySelector<HTMLInputElement>("#absence_modal_form_id").value = absence.id;
         document.querySelector<HTMLInputElement>("#absence_modal_form_name").value = absence.name;
         document.querySelector<HTMLInputElement>("#absence_modal_form_description").value = absence.description;
@@ -135,7 +126,7 @@ export default class AbsenceView {
 
     }
 
-    getFormData(): AbsenceObjectWithNtf {
+    getModalFormData(): AbsenceObjectWithNtf {
         const isWholeDay = this.wholeDayToggle.getState();
 
         let startString, endString;
