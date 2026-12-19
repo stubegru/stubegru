@@ -2,13 +2,17 @@
 $BASE_PATH = getenv("BASE_PATH");
 require_once "$BASE_PATH/modules/cronjob/block_webserver_calls.php";
 require_once "$BASE_PATH/modules/wiki/show_article/wikiword_helper.php";
+$INCLUDED_IN_SCRIPT = true;
+require_once "$BASE_PATH/utils/constants.php";
 
 
 //Lösche alle abgelaufenen Nachrichten (Aufräumen)
-$deleteStatement = $dbPdo->prepare("DELETE FROM `daily_news` WHERE `end` < CURRENT_DATE();");
+$keepDays = $constants["CUSTOM_CONFIG"]["dailyNewsKeepAfterExpiredDays"] ?? 14; //Keep for 14 days if not configured
+$deleteStatement = $dbPdo->prepare("DELETE FROM `daily_news` WHERE `end` < DATE_SUB(CURRENT_DATE(), INTERVAL :keepDays DAY);");
+$deleteStatement->bindValue(':keepDays', $keepDays, PDO::PARAM_INT);
 $deleteStatement->execute();
 $deletedRows = $deleteStatement->rowCount();
-echo "[Daily news cronjob] (1/2) Deleted $deletedRows expired daily news <br>";
+echo "[Daily news cronjob] (1/2) Deleted $deletedRows expired daily news. (Keep them in archive mode for $keepDays days)<br>";
 
 
 
