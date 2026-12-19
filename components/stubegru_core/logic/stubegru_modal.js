@@ -6,6 +6,12 @@ export default class StubegruModal extends Modal {
         super(selector);
         this.addEventListener("hidden.bs.modal", this.resetState);
     }
+    showForUpdate(recordId) {
+        this.showWithState("update", recordId);
+    }
+    showForCreate() {
+        this.showWithState("create");
+    }
     showWithState(mode, recordId) {
         this.setState(mode, recordId);
         this.show();

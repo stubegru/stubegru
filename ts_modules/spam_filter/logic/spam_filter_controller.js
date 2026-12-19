@@ -59,7 +59,7 @@ export default class SpamFilterController {
             const spamfilterData = await SpamFilterModule.service.getSpamFilter(spamfilterId);
             SpamFilterModule.view.setModalFormData(spamfilterData);
             SpamFilterModule.view.setFooterInfoVisibility(true);
-            SpamFilterModule.view.modal.showWithState("update", spamfilterId);
+            SpamFilterModule.view.modal.showForUpdate(spamfilterId);
         }
         catch (error) {
             Alert.alertError(error);
@@ -68,7 +68,7 @@ export default class SpamFilterController {
     async showSpamFilterModalForCreate() {
         try {
             SpamFilterModule.view.setFooterInfoVisibility(false);
-            SpamFilterModule.view.modal.showWithState("create");
+            SpamFilterModule.view.modal.showForCreate();
         }
         catch (error) {
             Alert.alertError(error);

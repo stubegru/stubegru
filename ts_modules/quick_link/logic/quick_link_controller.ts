@@ -60,14 +60,14 @@ export default class QuickLinkController {
         try {
             let quickLink = await QuickLinkModule.service.getQuickLink(quickLinkId);
             QuickLinkModule.view.setModalFormData(quickLink);
-            QuickLinkModule.view.modal.showWithState("update",quickLinkId);
+            QuickLinkModule.view.modal.showForUpdate(quickLinkId);
         }
         catch (error) { Alert.alertError(error); }
     }
 
     async showQuickLinkModalForCreate() {
         try {
-            QuickLinkModule.view.modal.showWithState("create");
+            QuickLinkModule.view.modal.showForCreate();
         }
         catch (error) { Alert.alertError(error); }
     }

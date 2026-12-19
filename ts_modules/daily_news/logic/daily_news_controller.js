@@ -74,7 +74,7 @@ export default class DailyNewsController {
         try {
             let dailyNews = await DailyNewsModule.service.getDailyNews(dailyNewsId);
             DailyNewsModule.view.setModalFormData(dailyNews);
-            DailyNewsModule.view.modal.showWithState("update", dailyNewsId);
+            DailyNewsModule.view.modal.showForUpdate(dailyNewsId);
         }
         catch (error) {
             Alert.alertError(error);
@@ -82,7 +82,7 @@ export default class DailyNewsController {
     }
     async showDailyNewsModalForCreate() {
         try {
-            DailyNewsModule.view.modal.showWithState("create");
+            DailyNewsModule.view.modal.showForCreate();
         }
         catch (error) {
             Alert.alertError(error);

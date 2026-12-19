@@ -65,7 +65,7 @@ export default class UserManagementController {
         try {
             const userData = await UserManagementModule.service.getUser(userId);
             UserManagementModule.view.setModalFormData(userData);
-            UserManagementModule.view.modal.showWithState("update", userId);
+            UserManagementModule.view.modal.showForUpdate(userId);
         }
         catch (error) {
             Alert.alertError(error);
@@ -74,7 +74,7 @@ export default class UserManagementController {
     async showUserModalForCreate() {
         try {
             UserManagementModule.view.generatePermissionToggles([]);
-            UserManagementModule.view.modal.showWithState("create");
+            UserManagementModule.view.modal.showForCreate();
         }
         catch (error) {
             Alert.alertError(error);
