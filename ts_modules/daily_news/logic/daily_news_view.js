@@ -54,8 +54,12 @@ export default class DailyNewsView {
         let html = { present: "", future: "" };
         for (let currentNews of dailyNewsList) {
             let priorityClass = currentNews.priority ? "daily-news-important" : "";
-            let container = new Date(currentNews.start).getTime() > new Date().getTime() ? "future" : "present";
             let currentEnd = Stubegru.utils.formatDate(currentNews.end, "DD.MM.YYYY");
+            const isStartInFuture = new Date(currentNews.start).getTime() > new Date().getTime();
+            const isEndInPast = new Date(currentNews.end).getTime() < new Date().getTime();
+            let container = (isStartInFuture || isEndInPast) ? "future" : "present";
+            const badgeText = isStartInFuture ? "Zukünftig" : "Abgelaufen";
+            const badge = `<span class="badge"><i class="fas fa-clock"></i> ${badgeText}</span>`;
             //@ts-expect-error
             const textWithRenderedWikiwords = await stubegru.modules.wiki.wikiUtils.handleWikiWords(currentNews.message); //TODO: refactor handle WIKIWORDS!!!
             html[container] += `
@@ -64,6 +68,7 @@ export default class DailyNewsView {
                     <a href="#daily_news_collapse_${currentNews.id}" data-toggle="collapse" class="stubegru-module-title">
                         <div class="row m-0">
                             <div class="col-sm-10 ${priorityClass}">
+                                ${container == "future" ? badge : ""}
                                 <b>${currentNews.title}</b>
                             </div>
                             <div class="col-sm-2 d-flex justify-content-end">
