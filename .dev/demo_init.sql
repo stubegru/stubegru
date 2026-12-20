@@ -3,7 +3,7 @@
 
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION; 
+START TRANSACTION;
 SET time_zone = "+00:00";
 --
 -- Daten für Tabelle `absence`
@@ -14,14 +14,38 @@ INSERT INTO `absence` (`id`, `name`, `description`, `start`, `end`, `recurring`,
 (3, 'Martina Meeting', 'Dienstrunde', '2020-01-01 07:00:00', '2020-01-01 17:00:00', 'daily', 0),
 (4, 'Marcel Mittwoch', 'Homeoffice', '2022-09-07 00:00:00', '2030-12-31 00:00:00', 'weekly', 1);
 
+--
+-- Daten für Tabelle `Beratene`
+--
+
+INSERT INTO `Beratene` (`id`, `name`, `gender`, `mail`, `phone`, `channel`, `formular`, `description`, `dateId`) VALUES
+(1, 'Stefan Stolz', NULL, 'stefan.stolz@example.com', '1234', 'personally', 1, 'Möchte Informationen zum Studiengangswechsel Musik auf Lehramt', 5);
+
+--
+-- Daten für Tabelle `cronjob_mails`
+--
+
+INSERT INTO `cronjob_mails` (`id`, `date`, `recipient`, `subject`, `body`, `attachmentName`, `attachmentContent`, `type`, `reference`) VALUES
+(1, '2026-12-25', 'stefan.stolz@example.com', 'Stubegru.org | Umfrage zu Ihrer Erfahrung', '<meta name=\"subject\" content=\"Stubegru.org | Umfrage zu Ihrer Erfahrung\">\n\n\nGuten Tag,\n<br><br>\nWir möchten Sie bitten sich einen kurzen Moment Zeit zu nehmen und uns ein paar Fragen zu unserer Leistung zu beantworten. Damit helfen Sie uns unseren Service zu verbessern.\n<br><br>\nKlicken Sie hierzu bitte auf den untenstehenden Link um den Fragebogen aufzurufen.\n<h4><a href=\'https://stubegru.org/demo/?view=evaluation&uniqueKey=d15620dca747a67610bcfa5882e07c82\'>Hier geht es zum Fragebogen</a></h4>\n<br><br>\nHerzlichen Dank für Ihre Unterstützung und alles Gute!', '', '', 'evaluationSurvey', 'd15620dca747a67610bcfa5882e07c82'),
+(2, CURRENT_DATE(), 'stefan.stolz@example.com', 'Erinnerung: Testvorlage für Mails', 'Dies ist eine Testmail. Folgende Varibalen können benutzt werden:<br />\nDemo Termin 23.12.2026 10:00 Stefan Stolz 1234 Theodor Test dummy@example.com personally 123 1 Teststraße 12 12345 Stadthausen www.example.com/roomlink secret 123456789', 'event.ics', 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//stubegru.org/NONSGML Stubegru Calendar Module//EN\r\nBEGIN:VTIMEZONE\r\nTZID:Europe/Berlin\r\nBEGIN:DAYLIGHT\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nTZNAME:CEST\r\nDTSTART:19700329T020000\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nTZNAME:CET\r\nDTSTART:19701025T030000\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:STUBEGRU-stubegru-public-demo-5\r\nDTSTART:20261223T090000Z\r\nDTEND:20261223T100000Z\r\nSUMMARY:Demo Termin\r\nDESCRIPTION:Ihr Termin am 23.12.2026 um 10:00 Uhr bei Theodor Test statt.\r\nDTSTAMP:20261220T112645Z\r\nCREATED:20261220T112645Z\r\nLAST-MODIFIED:20261220T112645Z\r\nSTATUS:CONFIRMED\r\nLOCATION:Persönliches Gespräch in Raum 123\r\nSEQUENCE:0\r\nEND:VEVENT\r\nEND:VCALENDAR', 'meetingReminder', '5');
 
 --
 -- Daten für Tabelle `daily_news`
 --
 
 INSERT INTO `daily_news` (`id`, `title`, `message`, `priority`, `start`, `end`, `lastEdit`) VALUES
-(1, 'Stubegru ist so toll!', 'Stubegru ist ein Softwarepaket für eure <strong>Beratungsstelle</strong>.<br />\nEs gibt manchmal Tage, an denen verliert man den Überblick. Emails, Kalender, Webseiten, das Telefon klingelt und der nächste Kunde steht schon in der Tür...<br />\n<br />\nStubegru hilft euch den Überblick zu behalten. Es funktioniert in jedem Webbrowser ohne Installation, sogar im Home Office. Auf einen Blick haben alle die wichtigsten Informationen parat und die Details sind nur ein Klick entfernt: Tagesaktuelle Informationen, langfristige Regelungen und Prozessbeschreibungen, Abwesenheiten und gebuchte Beratungstermine. Alles in einem System.',  0, '2020-01-01', '2030-12-31', '2026-12-20'),
-(2,'Wichtige Änderung (hier klicken für Details)', 'Diese Nachricht ist besonders wichtig und wird deshalb in <span style=\"color:#e74c3c\">rot</span> und an oberster Stelle angezeigt!',  1, '2020-01-01', '2030-12-31', '2026-12-20');
+(1, 'Stubegru ist so toll!', 'Stubegru ist ein Softwarepaket für eure <strong>Beratungsstelle</strong>.<br />\nEs gibt manchmal Tage, an denen verliert man den Überblick. Emails, Kalender, Webseiten, das Telefon klingelt und der nächste Kunde steht schon in der Tür...<br />\n<br />\nStubegru hilft euch den Überblick zu behalten. Es funktioniert in jedem Webbrowser ohne Installation, sogar im Home Office. Auf einen Blick haben alle die wichtigsten Informationen parat und die Details sind nur ein Klick entfernt: Tagesaktuelle Informationen, langfristige Regelungen und Prozessbeschreibungen, Abwesenheiten und gebuchte Beratungstermine. Alles in einem System.', 0, '2020-01-01', '2030-12-31', '2026-12-20 00:00:00'),
+(2, 'Wichtige Änderung (hier klicken für Details)', 'Diese Nachricht ist besonders wichtig und wird deshalb in <span style=\"color:#e74c3c\">rot</span> und an oberster Stelle angezeigt!', 1, '2020-01-01', '2030-12-31', '2026-12-20 00:00:00'),
+(3, 'Regelungen für das WIntersemester 20230/31', 'Ja das ist noch lange hin...', 0, '2030-04-01', '2030-12-31', '2026-12-20 11:23:08');
+
+--
+-- Daten für Tabelle `mail_log`
+--
+
+INSERT INTO `mail_log` (`id`, `timestamp`, `recipient`, `subject`, `attachmentName`, `status`, `initiator`, `mailMethod`) VALUES
+(1, CURRENT_TIMESTAMP(), 'stefan.stolz@example.com', 'Testvorlage für Mails', '', 'OK', 1, 'nomail'),
+(2, CURRENT_TIMESTAMP(), 'theodor.test@example.com', 'Stubegru.org - Termin vergeben', '', 'OK', 1, 'nomail');
+
 
 --
 -- Daten für Tabelle `notification_emitter`
@@ -71,9 +95,9 @@ INSERT INTO `notification_type_user` (`userId`, `notificationType`, `online`, `m
 --
 
 INSERT INTO `Nutzer` (`id`, `name`, `mail`, `account`, `role`, `erfassungsdatum`, `erfasser`, `passwort`) VALUES
-(1, 'Theodor Test', 'dummy@example.com', 'test', 3, '', '', '$2y$10$fLgGmGWibrtZjtvc3rst7ujFZGuQvEdox53wv5bWItxKKEQd3j/Da'),
-(2, 'Hedwig Hiwi', 'nobody@example.com', 'hiwi', 1, '17.10.2023', '1', '$2y$10$N1TkGUT89EulLY/ez7.YtuEbCC/qbrdAun0UxtlkMZFrmzBCyF5mq'),
-(3, 'Bernd Berater', 'nobody@exampe.com', 'bernd', 2, '17.10.2023', '1', '$2y$10$0qCxOUykHe6f3WeXu71yWes6aNrz45Mv9ozFPIt0v4jDhEvG1i8pi');
+(1, 'Theodor Test', 'theodor.test@example.com', 'test', 3, '', '', '$2y$10$fLgGmGWibrtZjtvc3rst7ujFZGuQvEdox53wv5bWItxKKEQd3j/Da'),
+(2, 'Hedwig Hiwi', 'hedwig.hiwi@example.com', 'hiwi', 1, '17.10.2023', '1', '$2y$10$N1TkGUT89EulLY/ez7.YtuEbCC/qbrdAun0UxtlkMZFrmzBCyF5mq'),
+(3, 'Bernd Berater', 'bernd.berater@example.com', 'bernd', 2, '17.10.2023', '1', '$2y$10$0qCxOUykHe6f3WeXu71yWes6aNrz45Mv9ozFPIt0v4jDhEvG1i8pi');
 
 --
 -- Daten für Tabelle `permissions`
@@ -148,7 +172,6 @@ INSERT INTO `permission_requests` (`name`, `permissionId`) VALUES
 ('WIKI_READ', 'user'),
 ('WIKI_WRITE', 'wiki_autor');
 
-
 --
 -- Daten für Tabelle `quicklinks`
 --
@@ -200,6 +223,13 @@ INSERT INTO `role_presets` (`roleId`, `type`, `subjectId`) VALUES
 (3, 'permission', 'monitoring'),
 (3, 'permission', 'telefonnotiz'),
 (3, 'permission', 'wiki_autor');
+
+--
+-- Daten für Tabelle `spam_filter`
+--
+
+INSERT INTO `spam_filter` (`id`, `name`, `reason`, `type`, `ip`, `mail`, `created`, `expires`, `initiator`) VALUES
+(1, 'Berta Bot', 'Bucht jeden Tag fünf Termine', 'mail', '', 'berta.bot@example.com', '2026-12-20 11:25:00', '2030-12-31', '1');
 
 --
 -- Daten für Tabelle `survey_answers`
@@ -285,6 +315,13 @@ INSERT INTO `survey_answer_options` (`id`, `questionId`, `title`, `text`, `value
 (63, 5, 'Nein', '', 'Nein', 'hide:beratungstermin|show:nichtstattgefunden');
 
 --
+-- Daten für Tabelle `survey_keys`
+--
+
+INSERT INTO `survey_keys` (`id`, `surveyId`, `uniqueKey`) VALUES
+(1, 1, 'd15620dca747a67610bcfa5882e07c82');
+
+--
 -- Daten für Tabelle `survey_questions`
 --
 
@@ -336,10 +373,10 @@ INSERT INTO `Templates` (`id`, `titel`, `text`, `letzteaenderung`, `ersteller`, 
 -- Daten für Tabelle `wiki_artikel`
 --
 
-INSERT INTO `wiki_artikel` (`id`, `heading`, `text`, `lastChanged`, `reminderDate`, `reminderText`, `showInSidebar`) VALUES
-(1, 'Was ist Stubegru?', 'Stubegru ist ein Softwarepaket für eure Beratungsstelle.<br />\nEs gibt manchmal Tage, an denen verliert man den Überblick. Emails, Kalender, Webseiten, das Telefon klingelt und der nächste Kunde steht schon in der Tür...<br />\n<br />\nStubegru hilft euch den Überblick zu behalten. Es funktioniert in jedem Webbrowser ohne Installation, sogar im Home Office. Auf einen Blick haben alle die wichtigsten Informationen parat und die Details sind nur ein Klick entfernt: Tagesaktuelle Informationen, langfristige Regelungen und Prozessbeschreibungen, Abwesenheiten und gebuchte Beratungstermine. Alles in einem System.', '2019-12-31 23:00:00', '0000-00-00', '', 0),
-(2, 'Inhaltsverzeichnis', 'Dies ist die Wiki Sidebar<br />\nSie kann wie ein Wiki Artikel editiert werden.<br />\nZum bearbeiten der Sidebar [wikiword|2|hier klicken]<br />\n<br />\nWichtige Themen:\n<ul>\n	<li>[wikiword|1|Was ist Stubegru]</li>\n</ul>\n', '2019-12-31 23:00:00', '0000-00-00', '', 1),
-(3, 'Formatierung in Wiki Artikeln', 'In Wiki Artikeln kannst du natürlich auch wunderschöne Fomratierungen benutzen.<br />\nDu kannst Text in <strong>Fett</strong> oder <em>Kursiv</em> dartellen.<br />\nOder sogar in <em><strong>fett und kursiv</strong></em>.<br />\nDu kannst Text sogar <u>unterstreichen</u>.<br />\nOder auch <u><strong>fett und unterstrichen</strong></u>.<br />\nOder <u><em><strong>kursiv und fett und unterstrichen</strong></em></u>.<br />\nOder…&nbsp;Okay ich glaube das Prinzip ist klar geworden, oder…?\n<h1>Listen</h1>\nEs gibt auch Listen, damit kannst du wichtige Dinge aufzählen:\n\n<ul>\n	<li><strong><span style=\"color:#c0392b\"><span style=\"font-family:Comic Sans MS,cursive\">Müll rausbringen</span></span></strong></li>\n	<li><strong><span style=\"color:#c0392b\"><span style=\"font-family:Comic Sans MS,cursive\">Klo putzen</span></span></strong></li>\n	<li><strong><span style=\"color:#c0392b\"><span style=\"font-family:Comic Sans MS,cursive\">Wasserkocher entkalken</span></span></strong></li>\n</ul>\nOkay, lass uns lieber über schönere Dinge sprechen. Alles wird schöner wenn es eine Nummer hat:\n\n<ol>\n	<li><span style=\"font-family:Courier New,Courier,monospace\"><span style=\"color:#16a085\">Pizza essen</span></span></li>\n	<li><span style=\"font-family:Courier New,Courier,monospace\"><span style=\"color:#16a085\">Kaffee trinken</span></span></li>\n	<li><span style=\"font-family:Courier New,Courier,monospace\"><span style=\"color:#16a085\">Auf dem Sofa chillen</span></span></li>\n	<li><span style=\"font-family:Courier New,Courier,monospace\"><span style=\"color:#16a085\">Jetzt solltest du aber wirklich mal den Müll rausbringen!</span></span></li>\n</ol>\nDu kannst auch <a href=\"https://stubegru.org\">Links benutzen</a> oder [wikiword|1|Wikiwords] erstellen, damit kannst du ganz einfach auf andere Artikel in diesem Wiki verweisen.<br />\n&nbsp;\n<div class=\"sachbearbeiter\">\n<p>Warum nicht mal etwas farbig hervorheben? So wird das Leben <span style=\"color:#ecf0f1\"><span style=\"background-color:#8e44ad\">bunter</span></span> und der Leser wieder munter :-)</p>\n</div>\n', '2023-10-17 09:15:48', '0000-00-00', '', 0);
+INSERT INTO `wiki_artikel` (`id`, `heading`, `text`, `lastChanged`, `reminderDate`, `reminderText`, `showInSidebar`, `visited`) VALUES
+(1, 'Was ist Stubegru?', 'Stubegru ist ein Softwarepaket für eure Beratungsstelle.<br />\nEs gibt manchmal Tage, an denen verliert man den Überblick. Emails, Kalender, Webseiten, das Telefon klingelt und der nächste Kunde steht schon in der Tür...<br />\n<br />\nStubegru hilft euch den Überblick zu behalten. Es funktioniert in jedem Webbrowser ohne Installation, sogar im Home Office. Auf einen Blick haben alle die wichtigsten Informationen parat und die Details sind nur ein Klick entfernt: Tagesaktuelle Informationen, langfristige Regelungen und Prozessbeschreibungen, Abwesenheiten und gebuchte Beratungstermine. Alles in einem System.', '2019-12-31 23:00:00', '0000-00-00', '', 0, 1),
+(2, 'Inhaltsverzeichnis', 'Dies ist die Wiki Sidebar<br />\nSie kann wie ein Wiki Artikel editiert werden.<br />\nZum bearbeiten der Sidebar [wikiword|2|hier klicken]<br />\n<br />\nWichtige Themen:\n<ul>\n	<li>[wikiword|1|Was ist Stubegru]</li>\n</ul>\n', '2019-12-31 23:00:00', '0000-00-00', '', 1, 0),
+(3, 'Formatierung in Wiki Artikeln', 'In Wiki Artikeln kannst du natürlich auch wunderschöne Fomratierungen benutzen.<br />\nDu kannst Text in <strong>Fett</strong> oder <em>Kursiv</em> dartellen.<br />\nOder sogar in <em><strong>fett und kursiv</strong></em>.<br />\nDu kannst Text sogar <u>unterstreichen</u>.<br />\nOder auch <u><strong>fett und unterstrichen</strong></u>.<br />\nOder <u><em><strong>kursiv und fett und unterstrichen</strong></em></u>.<br />\nOder…&nbsp;Okay ich glaube das Prinzip ist klar geworden, oder…?\n<h1>Listen</h1>\nEs gibt auch Listen, damit kannst du wichtige Dinge aufzählen:\n\n<ul>\n	<li><strong><span style=\"color:#c0392b\"><span style=\"font-family:Comic Sans MS,cursive\">Müll rausbringen</span></span></strong></li>\n	<li><strong><span style=\"color:#c0392b\"><span style=\"font-family:Comic Sans MS,cursive\">Klo putzen</span></span></strong></li>\n	<li><strong><span style=\"color:#c0392b\"><span style=\"font-family:Comic Sans MS,cursive\">Wasserkocher entkalken</span></span></strong></li>\n</ul>\nOkay, lass uns lieber über schönere Dinge sprechen. Alles wird schöner wenn es eine Nummer hat:\n\n<ol>\n	<li><span style=\"font-family:Courier New,Courier,monospace\"><span style=\"color:#16a085\">Pizza essen</span></span></li>\n	<li><span style=\"font-family:Courier New,Courier,monospace\"><span style=\"color:#16a085\">Kaffee trinken</span></span></li>\n	<li><span style=\"font-family:Courier New,Courier,monospace\"><span style=\"color:#16a085\">Auf dem Sofa chillen</span></span></li>\n	<li><span style=\"font-family:Courier New,Courier,monospace\"><span style=\"color:#16a085\">Jetzt solltest du aber wirklich mal den Müll rausbringen!</span></span></li>\n</ol>\nDu kannst auch <a href=\"https://stubegru.org\">Links benutzen</a> oder [wikiword|1|Wikiwords] erstellen, damit kannst du ganz einfach auf andere Artikel in diesem Wiki verweisen.<br />\n&nbsp;\n<div class=\"sachbearbeiter\">\n<p>Warum nicht mal etwas farbig hervorheben? So wird das Leben <span style=\"color:#ecf0f1\"><span style=\"background-color:#8e44ad\">bunter</span></span> und der Leser wieder munter :-)</p>\n</div>\n', '2023-10-17 09:15:48', '0000-00-00', '', 0, 0);
 
 --
 -- Daten für Tabelle `wiki_link_artikel_tags`
@@ -355,6 +392,13 @@ INSERT INTO `wiki_link_artikel_tags` (`artikelId`, `tagId`) VALUES
 INSERT INTO `wiki_link_favoriten` (`nutzerId`, `artikelId`) VALUES
 (1, 1),
 (1, 2);
+
+--
+-- Daten für Tabelle `wiki_link_gelesen`
+--
+
+INSERT INTO `wiki_link_gelesen` (`nutzerId`, `artikelId`) VALUES
+(1, 1);
 
 --
 -- Daten für Tabelle `wiki_tags`
