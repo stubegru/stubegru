@@ -1,7 +1,7 @@
 .gitignore
 .git-ftp-ignore
 .git-ftp-include
-.dev/*
+.dev/tools/*
 CITATION.cff
 README.md
 **/*.ts
