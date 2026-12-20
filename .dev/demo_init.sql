@@ -6,22 +6,22 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 --
--- Daten für Tabelle `Abwesenheiten`
+-- Daten für Tabelle `absence`
 --
 
-INSERT INTO `Abwesenheiten` (`id`, `name`, `description`, `start`, `end`, `recurring`, `wholeDay`) VALUES
+INSERT INTO `absence` (`id`, `name`, `description`, `start`, `end`, `recurring`, `wholeDay`) VALUES
 (2, 'Karl Krank', 'Reha', '2020-01-01 00:00:00', '2030-12-31 00:00:00', '', 1),
 (3, 'Martina Meeting', 'Dienstrunde', '2020-01-01 07:00:00', '2020-01-01 17:00:00', 'daily', 0),
 (4, 'Marcel Mittwoch', 'Homeoffice', '2022-09-07 00:00:00', '2030-12-31 00:00:00', 'weekly', 1);
 
 
 --
--- Daten für Tabelle `Nachrichten`
+-- Daten für Tabelle `daily_news`
 --
 
-INSERT INTO `Nachrichten` (`id`, `inhalt`, `titel`, `prioritaet`, `erfasser`, `erfassungsdatum`, `beginn`, `ende`) VALUES
-(1, 'Stubegru ist ein Softwarepaket für eure <strong>Beratungsstelle</strong>.<br />\nEs gibt manchmal Tage, an denen verliert man den Überblick. Emails, Kalender, Webseiten, das Telefon klingelt und der nächste Kunde steht schon in der Tür...<br />\n<br />\nStubegru hilft euch den Überblick zu behalten. Es funktioniert in jedem Webbrowser ohne Installation, sogar im Home Office. Auf einen Blick haben alle die wichtigsten Informationen parat und die Details sind nur ein Klick entfernt: Tagesaktuelle Informationen, langfristige Regelungen und Prozessbeschreibungen, Abwesenheiten und gebuchte Beratungstermine. Alles in einem System.', 'Stubegru ist so toll!', 0, '1', '07.09.2022', '2020-01-01', '2030-12-31'),
-(2, 'Diese Nachricht ist besonders wichtig und wird deshalb in <span style=\"color:#e74c3c\">rot</span> und an oberster Stelle angezeigt!', 'Wichtige Änderung (hier klicken für Details)', 1, '1', '29.10.2022', '2020-01-01', '2030-12-31');
+INSERT INTO `daily_news` (`id`, `title`, `message`, `priority`, `start`, `end`, `lastEdit`) VALUES
+(1, 'Stubegru ist so toll!', 'Stubegru ist ein Softwarepaket für eure <strong>Beratungsstelle</strong>.<br />\nEs gibt manchmal Tage, an denen verliert man den Überblick. Emails, Kalender, Webseiten, das Telefon klingelt und der nächste Kunde steht schon in der Tür...<br />\n<br />\nStubegru hilft euch den Überblick zu behalten. Es funktioniert in jedem Webbrowser ohne Installation, sogar im Home Office. Auf einen Blick haben alle die wichtigsten Informationen parat und die Details sind nur ein Klick entfernt: Tagesaktuelle Informationen, langfristige Regelungen und Prozessbeschreibungen, Abwesenheiten und gebuchte Beratungstermine. Alles in einem System.',  0, '2020-01-01', '2030-12-31', '2026-12-20'),
+(2,'Wichtige Änderung (hier klicken für Details)', 'Diese Nachricht ist besonders wichtig und wird deshalb in <span style=\"color:#e74c3c\">rot</span> und an oberster Stelle angezeigt!',  1, '2020-01-01', '2030-12-31', '2026-12-20');
 
 --
 -- Daten für Tabelle `notification_emitter`
@@ -111,11 +111,19 @@ INSERT INTO `permission_requests` (`name`, `permissionId`) VALUES
 ('ABSENCE_READ', 'user'),
 ('ABSENCE_WRITE', 'admin'),
 ('ASSIGN_DATE', 'beratung'),
+('CALENDAR_SELF_SERVICE', 'anybody'),
 ('DAILY_NEWS_READ', 'user'),
 ('DAILY_NEWS_WRITE', 'admin'),
 ('DEFAULT_VIEW_ACCESS', 'user'),
 ('EVALUATION_READ', 'admin'),
 ('EVALUATION_WRITE', 'anybody'),
+('EVENT_INSTANCE_READ', 'beratung'),
+('EVENT_INSTANCE_WRITE', 'beratung'),
+('EVENT_MGMT_ASSIGNEE', 'beratung'),
+('EVENT_TYPE_READ', 'beratung'),
+('EVENT_TYPE_WRITE', 'beratung'),
+('EXECUTE_CRONJOB', 'admin'),
+('MAIL_LOG', 'admin'),
 ('MEETING_ADVISOR', 'beratung'),
 ('MEETINGS_READ', 'user'),
 ('MEETINGS_WRITE', 'beratung'),
@@ -123,37 +131,29 @@ INSERT INTO `permission_requests` (`name`, `permissionId`) VALUES
 ('MONITORING_WRITE', 'monitoring'),
 ('MOVE_TO_WIKI', 'admin'),
 ('MOVE_TO_WIKI', 'wiki_autor'),
+('QUICK_LINK_READ', 'user'),
+('QUICK_LINK_WRITE', 'beratung'),
 ('QUICKLINK_READ', 'user'),
 ('QUICKLINK_WRITE', 'admin'),
 ('RECEIVE_TELEPHONE_NOTE', 'telefonnotiz'),
 ('REMOVE_ASSIGNMENT', 'beratung'),
 ('SEND_TELEPHONE_NOTE', 'user'),
+('SPAM_FILTER_READ', 'user'),
+('SPAM_FILTER_WRITE', 'beratung'),
 ('USER_READ', 'user'),
 ('USER_WRITE', 'admin'),
 ('VIEW_ACCESS_EVALUATION', 'anybody'),
 ('VIEW_ACCESS_LOGIN', 'anybody'),
-('EVENT_TYPE_WRITE', 'beratung'),
-('EVENT_TYPE_READ', 'beratung'),
-('EVENT_INSTANCE_READ', 'beratung'),
-('EVENT_INSTANCE_WRITE', 'beratung'),
-('EVENT_MGMT_ASSIGNEE', 'beratung'),
 ('VIEW_ACCESS_PORTFOLIO', 'anybody'),
-('CALENDAR_SELF_SERVICE', 'anybody'),
 ('WIKI_READ', 'user'),
-('MAIL_LOG', 'admin'),
-('EXECUTE_CRONJOB', 'admin'),
-('WIKI_WRITE', 'wiki_autor'),
-('QUICK_LINK_READ', 'user'),
-('QUICK_LINK_WRITE', 'admin'),
-('SPAM_FILTER_READ', 'beratung'),
-('SPAM_FILTER_WRITE', 'beratung');
+('WIKI_WRITE', 'wiki_autor');
 
 
 --
--- Daten für Tabelle `Quicklinks`
+-- Daten für Tabelle `quicklinks`
 --
 
-INSERT INTO `Quicklinks` (`id`, `text`, `link`) VALUES
+INSERT INTO `quicklinks` (`id`, `title`, `url`) VALUES
 (1, 'Stubegru Website', 'https://stubegru.org/'),
 (2, 'Stubgeru auf Gtihub', 'https://github.com/stubegru/stubegru');
 
