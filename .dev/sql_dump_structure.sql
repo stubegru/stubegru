@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Erstellungszeit: 14. Jan 2026 um 10:52
--- Server-Version: 12.1.2-MariaDB
--- PHP-Version: 8.5.1
+-- Erstellungszeit: 20. Dez 2026 um 11:51
+-- Server-Version: 12.3.2-MariaDB
+-- PHP-Version: 8.5.9
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -17,10 +17,10 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Tabellenstruktur für Tabelle `Abwesenheiten`
+-- Tabellenstruktur für Tabelle `absence`
 --
 
-CREATE TABLE `Abwesenheiten` (
+CREATE TABLE `absence` (
   `id` int(11) NOT NULL,
   `name` varchar(100) NOT NULL,
   `description` text NOT NULL,
@@ -64,6 +64,22 @@ CREATE TABLE `cronjob_mails` (
   `attachmentContent` text NOT NULL,
   `type` varchar(300) NOT NULL,
   `reference` varchar(300) NOT NULL COMMENT 'field for referencing related datasets'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Tabellenstruktur für Tabelle `daily_news`
+--
+
+CREATE TABLE `daily_news` (
+  `id` int(11) NOT NULL,
+  `title` mediumtext NOT NULL,
+  `message` longtext NOT NULL,
+  `priority` tinyint(1) NOT NULL,
+  `start` date NOT NULL,
+  `end` date NOT NULL,
+  `lastEdit` timestamp NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -121,23 +137,6 @@ CREATE TABLE `meeting_blocks` (
   `meetingId` int(11) NOT NULL,
   `userId` int(11) NOT NULL,
   `timestamp` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Tabellenstruktur für Tabelle `Nachrichten`
---
-
-CREATE TABLE `Nachrichten` (
-  `id` int(11) NOT NULL,
-  `inhalt` longtext NOT NULL,
-  `titel` mediumtext NOT NULL,
-  `prioritaet` tinyint(1) NOT NULL,
-  `erfasser` mediumtext NOT NULL,
-  `erfassungsdatum` mediumtext NOT NULL,
-  `beginn` date NOT NULL,
-  `ende` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -522,9 +521,9 @@ CREATE TABLE `wiki_tags` (
 --
 
 --
--- Indizes für die Tabelle `Abwesenheiten`
+-- Indizes für die Tabelle `absence`
 --
-ALTER TABLE `Abwesenheiten`
+ALTER TABLE `absence`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -537,6 +536,12 @@ ALTER TABLE `Beratene`
 -- Indizes für die Tabelle `cronjob_mails`
 --
 ALTER TABLE `cronjob_mails`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indizes für die Tabelle `daily_news`
+--
+ALTER TABLE `daily_news`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -562,12 +567,6 @@ ALTER TABLE `mail_log`
 --
 ALTER TABLE `meeting_blocks`
   ADD PRIMARY KEY (`meetingId`);
-
---
--- Indizes für die Tabelle `Nachrichten`
---
-ALTER TABLE `Nachrichten`
-  ADD PRIMARY KEY (`id`);
 
 --
 -- Indizes für die Tabelle `notifications`
@@ -738,9 +737,9 @@ ALTER TABLE `wiki_tags`
 --
 
 --
--- AUTO_INCREMENT für Tabelle `Abwesenheiten`
+-- AUTO_INCREMENT für Tabelle `absence`
 --
-ALTER TABLE `Abwesenheiten`
+ALTER TABLE `absence`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
@@ -753,6 +752,12 @@ ALTER TABLE `Beratene`
 -- AUTO_INCREMENT für Tabelle `cronjob_mails`
 --
 ALTER TABLE `cronjob_mails`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT für Tabelle `daily_news`
+--
+ALTER TABLE `daily_news`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
@@ -771,12 +776,6 @@ ALTER TABLE `event_mgmt_types`
 -- AUTO_INCREMENT für Tabelle `mail_log`
 --
 ALTER TABLE `mail_log`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT für Tabelle `Nachrichten`
---
-ALTER TABLE `Nachrichten`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
