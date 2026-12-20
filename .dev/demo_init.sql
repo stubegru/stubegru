@@ -363,4 +363,18 @@ INSERT INTO `wiki_link_favoriten` (`nutzerId`, `artikelId`) VALUES
 INSERT INTO `wiki_tags` (`id`, `name`) VALUES
 (1, 'info'),
 (2, 'stubegru');
+
+
+-- Demo Termine erstellen --
+INSERT INTO `Termine` (`id`, `date`, `owner`, `ownerId`, `free`, `room`, `erfassungsdatum`, `start`, `end`, `title`, `channel`, `teilnehmer`, `template`) 
+VALUES
+(NULL, DATE_ADD(CURDATE(), INTERVAL 1 DAY), 'Theodor Test', '1', '0', '1', current_timestamp(), '10:00', '11:00', 'Demo Termin', 'all', NULL, '1'),
+(NULL, DATE_ADD(CURDATE(), INTERVAL 1 DAY), 'Theodor Test', '1', '0', '1', current_timestamp(), '12:00', '13:00', 'Demo Termin', 'all', NULL, '1'),
+(NULL, DATE_ADD(CURDATE(), INTERVAL 2 DAY), 'Theodor Test', '1', '0', '1', current_timestamp(), '10:00', '11:00', 'Demo Termin', 'all', NULL, '1'),
+(NULL, DATE_ADD(CURDATE(), INTERVAL 2 DAY), 'Theodor Test', '1', '0', '1', current_timestamp(), '12:00', '13:00', 'Demo Termin', 'all', NULL, '1'),
+(NULL, DATE_ADD(CURDATE(), INTERVAL 3 DAY), 'Theodor Test', '1', '0', '1', current_timestamp(), '10:00', '11:00', 'Demo Termin', 'all', NULL, '1'),
+(NULL, DATE_ADD(CURDATE(), INTERVAL 3 DAY), 'Theodor Test', '1', '0', '1', current_timestamp(), '12:00', '13:00', 'Demo Termin', 'all', NULL, '1');
+
+
+
 COMMIT;
