@@ -95,8 +95,9 @@ $icsAttachment = generateIcsAttachment($meetingData, $clientData, $roomData);
 // ----------- 7. Send Client's Mail ------------
 try {
     sendClientMail($meetingData, $clientData, $replaceList, $icsAttachment);
+    bookmarkClientReminderMail($meetingData, $clientData, $replaceList, $icsAttachment);
     $toReturn["clientMail"]["status"] = "success";
-    $toReturn["clientMail"]["message"] = "Eine Bestätigungsmail wurde erfolgreich an <b>" . $clientData["mail"] . "</b> versandt.";
+    $toReturn["clientMail"]["message"] = "Eine Bestätigungsmail wurde erfolgreich an <b>" . $clientData["mail"] . "</b> versandt. Zusätzlich wurde eine Erinnerungsmail für zwei Tage vor dem Termin vorbereitet.";
 } catch (Exception $e) {
     $toReturn["status"] = "warning";
     $toReturn["clientMail"]["message"] = "Es konnte keine Bestätigungsmail an <b>" . $clientData["mail"] . "</b> versandt werden.";

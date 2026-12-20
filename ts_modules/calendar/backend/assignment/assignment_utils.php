@@ -338,6 +338,32 @@ function sendClientMail($meetingData, $clientData, $replaceList, $icsAttachment)
     stubegruMail($clientData["mail"], $templateData["betreff"], $templateData["text"], $clientMailOptions);
 }
 
+function bookmarkClientReminderMail($meetingData, $clientData, $replaceList, $icsAttachment)
+{
+    global $dbPdo, $constants;
+    $daysBefore = $constants["CUSTOM_CONFIG"]["calendarReminderMailBeforeMeetingDays"] ?? 2; //Send 2 days before meeting if not configured
+
+    $templateData = generateClientMailData($meetingData, $replaceList);
+    $date = DateTime::createFromFormat('Y-m-d', $meetingData["date"]);
+    $date->modify("-" . (int) $daysBefore . " days");
+
+    $now = new DateTime();
+    if ($date < $now) {
+        return; //Dont schedule reminder mail if the sending date would be before now...
+    }
+
+    $insertStatement = $dbPdo->prepare("INSERT INTO `cronjob_mails`(`date`, `recipient`, `subject`, `body`, `attachmentName`, `attachmentContent`, `type`, `reference`) VALUES (:date, :recipient, :subject, :body, :attachmentName, :attachmentContent, :type, :reference)");
+    $insertStatement->bindValue(':date', $date->format('Y-m-d'));
+    $insertStatement->bindValue(':recipient', $clientData["mail"]);
+    $insertStatement->bindValue(':subject', "Erinnerung: " . $templateData["betreff"]);
+    $insertStatement->bindValue(':body', $templateData["text"]);
+    $insertStatement->bindValue(':attachmentName', $icsAttachment["name"]);
+    $insertStatement->bindValue(':attachmentContent', $icsAttachment["content"]);
+    $insertStatement->bindValue(':type', "meetingReminder");
+    $insertStatement->bindValue(':reference', $meetingData["id"]);
+    $insertStatement->execute();
+}
+
 function removeClientData($clientId, $meetingId)
 {
     global $dbPdo;

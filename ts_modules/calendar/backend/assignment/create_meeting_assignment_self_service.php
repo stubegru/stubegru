@@ -115,6 +115,7 @@ $toReturn["clientMail"]["address"] = $clientData["mail"];
 // ----------- 7.2 Send Client's Mail ------------
 try {
     sendClientMail($meetingData, $clientData, $replaceList, $icsAttachment);
+    bookmarkClientReminderMail($meetingData, $clientData, $replaceList, $icsAttachment);
     $toReturn["clientMail"]["status"] = "success";
     $toReturn["clientMail"]["message"] = "Eine Bestätigungsmail wurde erfolgreich an <b>" . $clientData["mail"] . "</b> versandt.";
 } catch (Exception $e) {
