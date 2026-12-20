@@ -1,9 +1,9 @@
 -- Demo SQL statements to create initial datasets
--- DONT USE THIS ON PRDUCTION SYSTEMS!!!
+-- DONT USE THIS ON PRODUCTION SYSTEMS!!!
 
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
+START TRANSACTION; 
 SET time_zone = "+00:00";
 --
 -- Daten für Tabelle `absence`
