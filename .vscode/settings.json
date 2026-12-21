@@ -1,8 +1,17 @@
 {
     "files.exclude": {
-        "**/*.js": {
-            "when": "$(basename).ts"
-        }
+        "**/*.js": true,
+        "CITATION.cff": true,
+        "LICENSE": true,
+        "package.json": true,
+        "README.md": true,
+        ".version": true,
+        ".htaccess.example": true,
+        ".git-ftp-ignore": true,
+        ".git-ftp-include": true,
+        ".gitignore": true,
+        "tsconfig.json": true,
+        ".vscode": true
     },
-    "js/ts.preferences.importModuleSpecifierEnding": "js",
+    "js/ts.preferences.importModuleSpecifierEnding": "js"
 }
