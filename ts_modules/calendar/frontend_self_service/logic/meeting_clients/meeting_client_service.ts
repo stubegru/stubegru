@@ -1,5 +1,5 @@
 import Stubegru from "../../../../../components/stubegru_core/logic/stubegru.js";
-import { StubegruHttpResponse } from "../../../../../components/stubegru_core/logic/stubegru_fetch.js";
+import { AssignClientResponse, MeetingClient, MeetingClientAssignData } from "../calendar_module.js";
 
 export default class MeetingClientService {
 
@@ -13,37 +13,3 @@ export default class MeetingClientService {
 
 }
 
-export interface AssignFeedback {
-    status: string;
-    message?: string;
-}
-
-export interface ClientMailAssignFeedback extends AssignFeedback {
-    content: string;
-    address: string;
-    ics: string;
-}
-
-export interface AssignClientResponse extends StubegruHttpResponse {
-    advisorMail: AssignFeedback;
-    assign: AssignFeedback;
-    clientData: AssignFeedback;
-    clientMail: ClientMailAssignFeedback;
-    survey: AssignFeedback;
-}
-
-export interface MeetingClientAssignData extends MeetingClient {
-    meetingId: string;
-}
-
-export interface MeetingClient {
-    id: string;
-    name: string;
-    gender: string | null;
-    mail: string;
-    phone: string;
-    channel: string;
-    formular: string;
-    description: string;
-    dateId: string;
-}

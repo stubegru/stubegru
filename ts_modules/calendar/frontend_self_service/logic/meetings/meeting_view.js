@@ -1,6 +1,6 @@
 import Alert from "../../../../../components/alert/alert.js";
-import { Modal } from "../../../../../components/bootstrap/v3/ts_wrapper.js";
 import Stubegru from "../../../../../components/stubegru_core/logic/stubegru.js";
+import StubegruModal from "../../../../../components/stubegru_core/logic/stubegru_modal.js";
 import CalendarModule from "../calendar_module.js";
 class MeetingView {
     static channelDescriptions = {
@@ -12,7 +12,7 @@ class MeetingView {
     };
     modal;
     async init() {
-        this.modal = new Modal("#meeting_detail_view_modal");
+        this.modal = new StubegruModal("#calendar_self_service_meeting_detail_view_modal");
         this.setUnsavedChanges(false);
         //ask for unsaved changes
         this.modal.addEventListener('hide.bs.modal', this.askForUnsavedChanges);
@@ -27,23 +27,12 @@ class MeetingView {
     }
     setUnsavedChanges(hasUnsavedChanges) {
         CalendarModule.state.unsavedChanges = hasUnsavedChanges;
-        hasUnsavedChanges ?
-            document.querySelector("#calendar_modal_changes_info").innerHTML = `<i class="fas fa-circle" style="color: #d9534f"></i> Ungesicherte Änderungen` :
-            document.querySelector("#calendar_modal_changes_info").innerHTML = `<i class="fas fa-circle" style="color: #5cb85c"></i> Alle Änderungen gespeichert`;
+        document.querySelector("#calendar_modal_changes_info").innerHTML = hasUnsavedChanges ?
+            `<i class="fas fa-circle" style="color: #d9534f"></i> Ungesicherte Änderungen` :
+            `<i class="fas fa-circle" style="color: #5cb85c"></i> Alle Änderungen gespeichert`;
     }
-    /**
-     * Show or hide the meeting appointment modal
-     * @param {boolean} state true to show the modal, false to hide
-     */
-    setModalVisible(state) {
-        state ? this.modal.show() : this.modal.hide();
-    }
-    /**
-     * Set the modals title, displayed in it's header
-     * @param {string} title
-     */
     setModalTitle(title) {
-        document.querySelector("#meeting_detail_view_title").innerHTML = title;
+        document.querySelector("#calendar_self_service_meeting_detail_view_title").innerHTML = title;
     }
     /**
      * Resets the meetingDetail-, client-, room- and templateForm
@@ -56,7 +45,7 @@ class MeetingView {
         this.setInfoAlert("");
         Stubegru.dom.removeEventListener(".calendar-footer-button");
         Stubegru.dom.removeEventListener(".calendar-assign-button");
-        Stubegru.dom.removeEventListener("#calendar_meeting_detail_form", "submit");
+        Stubegru.dom.removeEventListener("#calendar_self_service_meeting_detail_form", "submit");
         this.setUnsavedChanges(false);
     };
     /**
@@ -72,18 +61,18 @@ class MeetingView {
     * Reset all inputs in the Calendar meeting detail form
     */
     resetMeetingDetailForm = async () => {
-        document.querySelector('#calendar_meeting_detail_form').reset();
+        document.querySelector('#calendar_self_service_meeting_detail_form').reset();
     };
     enableDetailMeetingForm(isEnabled) {
         document.querySelectorAll('.meeting-details').forEach(elem => elem.disabled = !isEnabled);
     }
     setMeetingDetailData(meeting) {
-        document.querySelector('#meeting_detail_date').value = meeting.date;
-        document.querySelector('#meeting_detail_start').value = meeting.start;
-        document.querySelector('#meeting_detail_end').value = meeting.end;
-        document.querySelector('#meeting_detail_title').value = meeting.title;
-        document.querySelector('#meeting_detail_owner').value = meeting.owner;
-        document.querySelector('#meeting_detail_channel').value = MeetingView.channelDescriptions[meeting.channel];
+        document.querySelector('#calendar_self_service_meeting_detail_date').value = meeting.date;
+        document.querySelector('#calendar_self_service_meeting_detail_start').value = meeting.start;
+        document.querySelector('#calendar_self_service_meeting_detail_end').value = meeting.end;
+        document.querySelector('#calendar_self_service_meeting_detail_title').value = meeting.title;
+        document.querySelector('#calendar_self_service_meeting_detail_owner').value = meeting.owner;
+        document.querySelector('#calendar_self_service_meeting_detail_channel').value = MeetingView.channelDescriptions[meeting.channel];
     }
     async showBlockError() {
         await Alert.alert({

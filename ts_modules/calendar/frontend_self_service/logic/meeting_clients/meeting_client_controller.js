@@ -7,16 +7,16 @@ export default class MeetingClientController {
         let m = CalendarModule.meetingView;
         let meeting;
         try {
-            meeting = await CalendarModule.meetingService.get(meetingId);
+            meeting = await CalendarModule.meetingService.getMeeting(meetingId);
             //Check for block 
-            let resp = await CalendarModule.meetingService.isBlock(meeting.id);
+            let resp = await CalendarModule.meetingService.isMeetingBlock(meeting.id);
             if (resp.isBlocked == true) {
                 throw new Error("Meeting blocked");
             }
             //Not blocked => block now and continue
-            let resp2 = await CalendarModule.meetingService.setBlock(meeting.id, true);
+            let resp2 = await CalendarModule.meetingService.setMeetingBlock(meeting.id, true);
             CalendarModule.meetingView.modal.addEventListener('hidden.bs.modal.remove-block', () => {
-                CalendarModule.meetingService.setBlock(meeting.id, false);
+                CalendarModule.meetingService.setMeetingBlock(meeting.id, false);
                 Alert.alertSimple("Die Buchung des Termins wurde abgebrochen.");
                 CalendarModule.meetingView.modal.removeEventListener('hidden.bs.modal.remove-block');
             });
@@ -24,11 +24,11 @@ export default class MeetingClientController {
         catch (e) {
             m.showBlockError();
             await CalendarModule.meetingController.clickOnMeetingHandler(meetingId);
-            await CalendarModule.calendarView.refresh();
+            await CalendarModule.meetingController.refreshMeetingList();
             return;
         }
         await m.resetAllForms();
-        m.setModalVisible(true);
+        m.modal.show();
         m.setModalTitle("Termin buchen");
         CalendarModule.meetingClientView.setClientVisible(true);
         CalendarModule.meetingClientView.showAssignButtons(false, true, false, true);
@@ -39,26 +39,26 @@ export default class MeetingClientController {
         //Assign save button
         CalendarModule.meetingClientView.setAssignSaveButtonEvent(async () => {
             try {
-                Stubegru.utils.showButtonSpinner("#meeting_assign_save_button");
+                Stubegru.utils.showButtonSpinner("#calendar_self_service_meeting_assign_save_button");
                 const clientData = CalendarModule.meetingClientView.getClientData();
                 let resp = await CalendarModule.meetingClientService.assignClient(meetingId, clientData);
                 CalendarModule.meetingClientView.showAssignmentFeedback(resp);
-                await CalendarModule.calendarView.refresh();
+                await CalendarModule.meetingController.refreshMeetingList();
                 m.setUnsavedChanges(false);
                 CalendarModule.meetingView.modal.removeEventListener('hidden.bs.modal.remove-block');
-                m.setModalVisible(false);
+                m.modal.hide();
             }
             catch (error) {
                 Alert.alertError(error);
             }
             finally {
-                Stubegru.utils.removeButtonSpinner("#meeting_assign_save_button");
+                Stubegru.utils.removeButtonSpinner("#calendar_self_service_meeting_assign_save_button");
             }
         });
         //Assign cancel button
         CalendarModule.meetingClientView.setAssignCancelButtonEvent(async () => {
             m.setUnsavedChanges(false);
-            await CalendarModule.meetingService.setBlock(meeting.id, false);
+            await CalendarModule.meetingService.setMeetingBlock(meeting.id, false);
             CalendarModule.meetingView.modal.removeEventListener('hidden.bs.modal.remove-block');
             CalendarModule.meetingController.openFreeMeeting(meetingId);
         });

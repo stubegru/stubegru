@@ -1,6 +1,7 @@
-import Stubegru from "../../../../../components/stubegru_core/logic/stubegru.js";
-import MeetingView from "../meetings/meeting_view.js";
 import MultiselectDropdown from "../../../../../components/multi_select_dropdown/multiselect-dropdown.js";
+import Stubegru from "../../../../../components/stubegru_core/logic/stubegru.js";
+import CalendarModule from "../calendar_module.js";
+import MeetingView from "../meetings/meeting_view.js";
 class CalendarFilterView {
     calendarView;
     static channelDescriptions = {
@@ -8,19 +9,20 @@ class CalendarFilterView {
         "phone": "Telefon",
         "webmeeting": "Webmeeting",
     };
-    async init(parent, meetingList) {
+    async init(parent) {
         this.calendarView = parent;
         //Add EventListener for Title-Properties select
         Stubegru.dom.addEventListener("#calendar_view_title_properties", "change", this.calendarView.renderMeetings);
-        await this.initFilterDropdowns(meetingList);
+        await this.initFilterDropdowns();
         //Add eventListener for filter inputs
         document.querySelectorAll(".calendar-filter-input").forEach((elem) => {
-            Stubegru.dom.addEventListener(elem, "change", this.calendarView.renderMeetings);
+            Stubegru.dom.addEventListener(elem, "change", () => this.calendarView.renderMeetings());
         });
         //Init multiple selects
         MultiselectDropdown({ style: { width: "100%", padding: "5px" }, placeholder: "Alle anzeigen", selector: ".calendar-multiple-select" });
     }
-    async initFilterDropdowns(meetingList) {
+    async initFilterDropdowns() {
+        const meetingList = await CalendarModule.meetingService.getAllMeeting();
         //Channel filter
         const channelFilterElem = document.querySelector(`.calendar-filter-input[name='channel']`);
         for (let propName in CalendarFilterView.channelDescriptions) {

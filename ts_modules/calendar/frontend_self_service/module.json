@@ -13,7 +13,7 @@
         "backend": []
     },
     "html": [
-        "module.html"
+        "calendar_self_service.html"
     ],
     "js": [
         "logic/calendar_module.js"

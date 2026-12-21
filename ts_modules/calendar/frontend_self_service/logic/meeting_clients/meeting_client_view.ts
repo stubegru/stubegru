@@ -1,33 +1,32 @@
-import Alert from "../../../../../components/alert/alert.js";
 import Stubegru from "../../../../../components/stubegru_core/logic/stubegru.js";
 import CalendarModule from "../calendar_module.js";
-import { AssignClientResponse, MeetingClient } from "../meeting_clients/meeting_client_service.js";
 import MeetingView from "../meetings/meeting_view.js";
+import { AssignClientResponse, MeetingClient } from "../calendar_module.js";
 
 export default class MeetingClientView {
 
 
     init() {
-        document.querySelectorAll<HTMLElement>(".meeting-client").forEach(elem => Stubegru.dom.addEventListener(elem, "change", () => CalendarModule.meetingView.setUnsavedChanges(true)));
+        document.querySelectorAll<HTMLElement>(".calendar-self-service-meeting-client").forEach(elem => Stubegru.dom.addEventListener(elem, "change", () => CalendarModule.meetingView.setUnsavedChanges(true)));
         this.loadPrivacyText();
     }
 
     async loadPrivacyText() {
         const text = await Stubegru.fetch.getText("ts_modules/calendar/backend/get_self_service_privacy_text.php");
-        document.querySelector("#self_service_privacy_text").innerHTML = text;
+        document.querySelector("#calendar_self_service_privacy_text").innerHTML = text;
     }
 
     resetClientForm = () => {
         this.enableClientForm(true);
-        (document.querySelector("#meeting_client_data_form") as HTMLFormElement).reset();
+        (document.querySelector("#calendar_self_service_meeting_client_data_form") as HTMLFormElement).reset();
     }
 
     enableClientForm(isEnabled) {
-        document.querySelectorAll<HTMLElement>('.meeting-client').forEach(elem => (elem as HTMLFormElement).disabled = !isEnabled);
+        document.querySelectorAll<HTMLElement>('.calendar-self-service-meeting-client').forEach(elem => (elem as HTMLFormElement).disabled = !isEnabled);
     }
 
     setClientVisible(isVisible) {
-        Stubegru.dom.slideToState("#meeting_client_data_container", isVisible);
+        Stubegru.dom.slideToState("#calendar_self_service_meeting_client_data_container", isVisible);
     }
 
     /**
@@ -38,9 +37,9 @@ export default class MeetingClientView {
      * @param {boolean} cancel wether to show the cancel button
      */
     showAssignButtons(assign: boolean, save: boolean, remove: boolean, cancel: boolean) {
-        Stubegru.dom.setVisibility("#meeting_assign_assign_button", assign);
-        Stubegru.dom.setVisibility("#meeting_assign_save_button", save);
-        Stubegru.dom.setVisibility("#meeting_assign_cancel_button", cancel);
+        Stubegru.dom.setVisibility("#calendar_self_service_meeting_assign_assign_button", assign);
+        Stubegru.dom.setVisibility("#calendar_self_service_meeting_assign_save_button", save);
+        Stubegru.dom.setVisibility("#calendar_self_service_meeting_assign_cancel_button", cancel);
     }
 
     /**
@@ -51,8 +50,8 @@ export default class MeetingClientView {
   */
     setAssignSaveButtonEvent(callback: (event: SubmitEvent) => void) {
         //Set action as form submit and NOT as button click to make use of checking for required inputs etc.
-        Stubegru.dom.removeEventListener("#meeting_client_data_form");
-        Stubegru.dom.addEventListener("#meeting_client_data_form", "submit", (event) => {
+        Stubegru.dom.removeEventListener("#calendar_self_service_meeting_client_data_form");
+        Stubegru.dom.addEventListener("#calendar_self_service_meeting_client_data_form", "submit", (event) => {
             event.preventDefault();
             callback(event);
         });
@@ -64,8 +63,8 @@ export default class MeetingClientView {
      * @param {function} callback Function to be executed if the button is clicked
      */
     setAssignAssignButtonEvent(callback: (event: Event) => void) {
-        Stubegru.dom.removeEventListener("#meeting_assign_assign_button");
-        Stubegru.dom.addEventListener("#meeting_assign_assign_button", "click", callback);
+        Stubegru.dom.removeEventListener("#calendar_self_service_meeting_assign_assign_button");
+        Stubegru.dom.addEventListener("#calendar_self_service_meeting_assign_assign_button", "click", callback);
     }
 
     /**
@@ -74,8 +73,8 @@ export default class MeetingClientView {
      * @param {function} callback Function to be executed if the button is clicked
      */
     setAssignDeleteButtonEvent(callback: (event: Event) => void) {
-        Stubegru.dom.removeEventListener("#meeting_assign_delete_button");
-        Stubegru.dom.addEventListener("#meeting_assign_delete_button", "click", callback);
+        Stubegru.dom.removeEventListener("#calendar_self_service_meeting_assign_delete_button");
+        Stubegru.dom.addEventListener("#calendar_self_service_meeting_assign_delete_button", "click", callback);
     }
 
     /**
@@ -84,19 +83,19 @@ export default class MeetingClientView {
      * @param {function} callback Function to be executed if the button is clicked
      */
     setAssignCancelButtonEvent(callback: (event: Event) => void) {
-        Stubegru.dom.removeEventListener("#meeting_assign_cancel_button");
-        Stubegru.dom.addEventListener("#meeting_assign_cancel_button", "click", callback);
+        Stubegru.dom.removeEventListener("#calendar_self_service_meeting_assign_cancel_button");
+        Stubegru.dom.addEventListener("#calendar_self_service_meeting_assign_cancel_button", "click", callback);
     }
 
 
     getClientData() {
         let clientData = {} as MeetingClient;
-        clientData.name = document.querySelector<HTMLInputElement>("#meeting_client_name").value;
-        clientData.mail = document.querySelector<HTMLInputElement>("#meeting_client_mail").value;
-        clientData.phone = document.querySelector<HTMLInputElement>("#meeting_client_phone").value;
-        clientData.formular = document.querySelector<HTMLInputElement>("#meeting_client_survey").checked ? "1" : "0";
-        clientData.description = document.querySelector<HTMLInputElement>("#meeting_client_issue").value;
-        clientData.channel = document.querySelector<HTMLInputElement>("#meeting_client_channel").value;
+        clientData.name = document.querySelector<HTMLInputElement>("#calendar_self_service_meeting_client_name").value;
+        clientData.mail = document.querySelector<HTMLInputElement>("#calendar_self_service_meeting_client_mail").value;
+        clientData.phone = document.querySelector<HTMLInputElement>("#calendar_self_service_meeting_client_phone").value;
+        clientData.formular = document.querySelector<HTMLInputElement>("#calendar_self_service_meeting_client_survey").checked ? "1" : "0";
+        clientData.description = document.querySelector<HTMLInputElement>("#calendar_self_service_meeting_client_issue").value;
+        clientData.channel = document.querySelector<HTMLInputElement>("#calendar_self_service_meeting_client_channel").value;
         return clientData;
     }
 
@@ -113,7 +112,7 @@ export default class MeetingClientView {
         for (let channelId of channelOptions) {
             html += `<option value="${channelId}">${names[channelId]}</option>`;
         }
-        document.querySelector("#meeting_client_channel").innerHTML = html;
+        document.querySelector("#calendar_self_service_meeting_client_channel").innerHTML = html;
     }
 
     showAssignmentFeedback(statusObject: AssignClientResponse) {
@@ -126,10 +125,10 @@ export default class MeetingClientView {
 
 
         //No error => Hide calendar, show Feedback Container
-        Stubegru.dom.hide("#self_service_appointment_container");
-        Stubegru.dom.hide("#self_service_calendar_help");
-        Stubegru.dom.show("#self_service_feedback_container");
-        document.querySelector("#self_service_mail_template").innerHTML = statusObject.clientMail.content;
+        Stubegru.dom.hide("#calendar_self_service_appointment_container");
+        Stubegru.dom.hide("#calendar_self_service_calendar_help");
+        Stubegru.dom.show("#calendar_self_service_feedback_container");
+        document.querySelector("#calendar_self_service_mail_template").innerHTML = statusObject.clientMail.content;
 
         let mailFeedback;
         if (statusObject.clientMail.status == "success") {
@@ -146,7 +145,7 @@ export default class MeetingClientView {
             Der Termin wurde trotzdem für Sie gebucht. Alle wichtigen Infos finden Sie auch im untenstehenden Text.`;
         }
 
-        document.querySelector("#self_service_feedback_client_mail").innerHTML = mailFeedback;
+        document.querySelector("#calendar_self_service_feedback_client_mail").innerHTML = mailFeedback;
 
         // Append download link for ICS file
         const icsContent = statusObject.clientMail.ics;
@@ -158,7 +157,7 @@ export default class MeetingClientView {
             downloadLink.download = 'appointment.ics';
             downloadLink.className = 'btn btn-primary';
             downloadLink.innerHTML = '<i class="fas fa-download"></i> Termin als Kalenderdatei (.ics) herunterladen';
-            document.querySelector("#self_service_feedback_alert").appendChild(downloadLink);
+            document.querySelector("#calendar_self_service_feedback_alert").appendChild(downloadLink);
         }
 
         // Scroll to top of the page to ensure feedback is visible

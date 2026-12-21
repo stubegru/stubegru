@@ -1,9 +1,8 @@
+import MultiselectDropdown from "../../../../../components/multi_select_dropdown/multiselect-dropdown.js";
 import Stubegru from "../../../../../components/stubegru_core/logic/stubegru.js";
-import CalendarModule from "../calendar_module.js";
-import { SelfServiceMeeting } from "../meetings/meeting_service.js";
+import CalendarModule, { SelfServiceMeeting } from "../calendar_module.js";
 import MeetingView from "../meetings/meeting_view.js";
 import CalendarView from "./calendar_view.js";
-import MultiselectDropdown from "../../../../../components/multi_select_dropdown/multiselect-dropdown.js";
 
 export default class CalendarFilterView {
     calendarView: CalendarView;
@@ -14,23 +13,24 @@ export default class CalendarFilterView {
         "webmeeting": "Webmeeting",
     };
 
-    async init(parent: CalendarView, meetingList: SelfServiceMeeting[]) {
+    async init(parent: CalendarView) {
         this.calendarView = parent;
         //Add EventListener for Title-Properties select
         Stubegru.dom.addEventListener("#calendar_view_title_properties", "change", this.calendarView.renderMeetings);
 
-        await this.initFilterDropdowns(meetingList);
+        await this.initFilterDropdowns();
 
         //Add eventListener for filter inputs
         document.querySelectorAll<HTMLElement>(".calendar-filter-input").forEach((elem: HTMLSelectElement) => {
-            Stubegru.dom.addEventListener(elem, "change", this.calendarView.renderMeetings);
+            Stubegru.dom.addEventListener(elem, "change", () => this.calendarView.renderMeetings());
         })
 
         //Init multiple selects
         MultiselectDropdown({ style: { width: "100%", padding: "5px" }, placeholder: "Alle anzeigen", selector: ".calendar-multiple-select" });
     }
 
-    private async initFilterDropdowns(meetingList: SelfServiceMeeting[]) {
+    private async initFilterDropdowns() {
+        const meetingList = await CalendarModule.meetingService.getAllMeeting();
         //Channel filter
         const channelFilterElem = document.querySelector(`.calendar-filter-input[name='channel']`) as HTMLSelectElement;
         for (let propName in CalendarFilterView.channelDescriptions) {

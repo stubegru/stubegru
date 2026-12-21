@@ -1,8 +1,8 @@
+import Alert from "../../../../../components/alert/alert.js";
 import Stubegru from "../../../../../components/stubegru_core/logic/stubegru.js";
 import CalendarModule from "../calendar_module.js";
 import MeetingView from "../meetings/meeting_view.js";
 import CalendarFilterView from "./calendar_filter_view.js";
-import Alert from "../../../../../components/alert/alert.js";
 export default class CalendarView {
     calendarConfig = {
         height: "600px",
@@ -40,7 +40,7 @@ export default class CalendarView {
     fullCalendar;
     filterView;
     textread;
-    async init(meetingList) {
+    async init() {
         this.textread = Stubegru.utils.getParam("textread") == "true";
         if (this.textread) {
             this.showAppointmentContainer();
@@ -50,30 +50,29 @@ export default class CalendarView {
             await this.showInfoText();
         }
         this.filterView = new CalendarFilterView();
-        await this.filterView.init(this, meetingList);
-        let calendarEl = document.querySelector("#calendar_view_container");
+        await this.filterView.init(this);
+        let calendarEl = document.querySelector("#calendar_self_service_view_container");
         //@ts-expect-error
         this.fullCalendar = new FullCalendar.Calendar(calendarEl, this.calendarConfig);
         this.fullCalendar.render();
-        this.refresh();
     }
     async showInfoText() {
         let text = await Stubegru.fetch.getText("ts_modules/calendar/backend/get_self_service_info_text.php");
-        document.querySelector("#self_service_info_text").innerHTML = text;
+        document.querySelector("#calendar_self_service_info_text").innerHTML = text;
     }
     async showCalendarHelp() {
         let text = await Stubegru.fetch.getText("ts_modules/calendar/backend/get_self_service_calendar_help.php");
-        document.querySelector("#self_service_calendar_help").innerHTML = text;
+        document.querySelector("#calendar_self_service_calendar_help").innerHTML = text;
     }
     showAppointmentContainer() {
-        Stubegru.dom.hide("#self_service_info_text_container");
-        Stubegru.dom.show("#self_service_appointment_container");
+        Stubegru.dom.hide("#calendar_self_service_info_text_container");
+        Stubegru.dom.show("#calendar_self_service_appointment_container");
     }
-    refresh = async () => {
-        await CalendarModule.meetingController.refreshMeetingList();
-        this.renderMeetings();
-    };
-    renderMeetings = () => {
+    renderMeetings = (meetingList) => {
+        //If no meetingList is provided -> use cached list from state (used on filter updates)
+        if (meetingList == undefined) {
+            meetingList = CalendarModule.state.meetingList;
+        }
         //Remove old meetings
         this.fullCalendar.removeAllEvents();
         let titleProperties = { channel: false, owner: false, title: false };
@@ -81,7 +80,6 @@ export default class CalendarView {
         const selectedOptions = elem.querySelectorAll('option:checked');
         Array.from(selectedOptions).forEach((elem) => titleProperties[elem.value] = true);
         //Add new meetings
-        let meetingList = CalendarModule.meetingController.meetingList;
         this.addMeetings(meetingList, titleProperties);
     };
     addMeetings(meetingList, titleProperties) {

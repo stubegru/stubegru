@@ -1,20 +1,18 @@
 import Alert from '../../../../../components/alert/alert.js';
 import CalendarModule from '../calendar_module.js';
 export default class MeetingController {
-    meetingList;
     async init() {
         await this.refreshMeetingList();
         setInterval(this.refreshMeetingList, 1000 * 60 * 5); //Refresh meetingList every 5 minutes
     }
     async refreshMeetingList() {
-        this.meetingList = await CalendarModule.meetingService.getAll();
-    }
-    getMeeting(meetingId) {
-        return this.meetingList.find(e => e.id == meetingId);
+        const meetingList = await CalendarModule.meetingService.getAllMeeting();
+        CalendarModule.state.meetingList = meetingList;
+        CalendarModule.calendarView.renderMeetings(meetingList);
     }
     async clickOnMeetingHandler(meetingId) {
         try {
-            let meeting = await CalendarModule.meetingService.get(meetingId);
+            let meeting = await CalendarModule.meetingService.getMeeting(meetingId);
             this.openFreeMeeting(meeting.id);
         }
         catch (error) {
@@ -26,25 +24,25 @@ export default class MeetingController {
             });
         }
     }
-    async openFreeMeeting(meetingId) {
+    openFreeMeeting = async (meetingId) => {
         let m = CalendarModule.meetingView;
-        m.setModalVisible(true);
+        m.modal.show();
         m.setModalTitle("Termindetails");
         await m.resetAllForms();
-        const meeting = this.getMeeting(meetingId);
+        const meeting = await CalendarModule.meetingService.getMeeting(meetingId);
         m.setMeetingDetailData(meeting);
-        let resp = await CalendarModule.meetingService.isBlock(meetingId);
+        let resp = await CalendarModule.meetingService.isMeetingBlock(meetingId);
         let isUnblocked = !resp.isBlocked;
         m.enableDetailMeetingForm(false);
         CalendarModule.meetingClientView.showAssignButtons(isUnblocked, false, false, false);
         CalendarModule.meetingClientView.setClientVisible(false);
         if (resp.isBlocked) {
             m.setInfoAlert(`Dieser Termin ist gerade von einer anderen Person ausgewählt worden. Daher kann dieser Termin aktuell nicht vergeben werden. Bitte buchen Sie einen anderen Termin oder versuchen Sie es zu einem späteren Zeitpunkt nochmal!`);
-            await CalendarModule.calendarView.refresh();
+            await this.refreshMeetingList();
             return;
         }
         CalendarModule.meetingClientView.setAssignAssignButtonEvent(() => {
             CalendarModule.meetingClientController.openMeetingForAssignment(meetingId);
         });
-    }
+    };
 }

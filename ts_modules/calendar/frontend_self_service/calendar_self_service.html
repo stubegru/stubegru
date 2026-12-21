@@ -1,9 +1,9 @@
 <!-- KALENDER Box Start-->
-<div id="self_service_info_text_container" class="container-fluid" style="padding:20px 15px;">
+<div id="calendar_self_service_info_text_container" class="container-fluid" style="padding:20px 15px;">
     <div class="info-text-container">
         <div class="row">
             <div class="col-sm-12">
-                <div id="self_service_info_text"></div>
+                <div id="calendar_self_service_info_text"></div>
             </div>
         </div>
         <hr style="border-color: #00000070;">
@@ -19,7 +19,7 @@
 </div>
 
 
-<div id="self_service_appointment_container" style="display: none;">
+<div id="calendar_self_service_appointment_container" style="display: none;">
 
     <div id="calendar_body" style="margin: 50px;">
         <div class="alert alert-info">
@@ -65,7 +65,7 @@
             <div class="col-sm-8">
                 <div class="panel panel-default">
                     <div class="panel-body">
-                        <div id="calendar_view_container"></div>
+                        <div id="calendar_self_service_view_container"></div>
                     </div>
                 </div>
             </div>
@@ -77,13 +77,13 @@
 
 
 
-<div id="meeting_detail_view_modal" class="modal fade" style="display: none;" tabindex="-1" role="dialog" aria-hidden="true">
+<div id="calendar_self_service_meeting_detail_view_modal" class="modal fade" style="display: none;" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" style="min-width : 80%;">
         <div class="modal-content">
             <div class="modal-header">
                 <div class="row">
                     <div class="col-xs-8">
-                        <h4 class="modal-title" id="meeting_detail_view_title">Termin Details</h4>
+                        <h4 class="modal-title" id="calendar_self_service_meeting_detail_view_title">Termin Details</h4>
                     </div>
                     <div class="col-xs-4">
                         <div id="calendar_modal_changes_info" class="text-right"><i class="fas fa-circle" style="color: #5cb85c"></i> Alle Änderungen gespeichert</div>
@@ -92,24 +92,24 @@
             </div>
             <div class="modal-body">
                 <div class="calendar-detail-container">
-                    <form id="calendar_meeting_detail_form">
+                    <form id="calendar_self_service_meeting_detail_form">
                         <div class="row">
                             <div class='col-sm-4'>
                                 <div class="form-group">
                                     <label>Datum</label>
-                                    <input autocomplete="off" type='date' id="meeting_detail_date" class="form-control meeting-details" required>
+                                    <input autocomplete="off" type='date' id="calendar_self_service_meeting_detail_date" class="form-control meeting-details" required>
                                 </div>
                             </div>
                             <div class='col-sm-4'>
                                 <div class="form-group">
                                     <label>Beginn</label>
-                                    <input autocomplete="off" type='time' id="meeting_detail_start" class="form-control meeting-details" required>
+                                    <input autocomplete="off" type='time' id="calendar_self_service_meeting_detail_start" class="form-control meeting-details" required>
                                 </div>
                             </div>
                             <div class='col-sm-4'>
                                 <div class="form-group">
                                     <label>Ende</label>
-                                    <input autocomplete="off" id="meeting_detail_end" type='time' class="form-control meeting-details" required>
+                                    <input autocomplete="off" id="calendar_self_service_meeting_detail_end" type='time' class="form-control meeting-details" required>
                                 </div>
 
                             </div>
@@ -118,19 +118,19 @@
                             <div class="col-sm-4" style="display:block;">
                                 <div class="form-group">
                                     <label>Thema</label>
-                                    <input class="form-control meeting-details" id="meeting_detail_title" required>
+                                    <input class="form-control meeting-details" id="calendar_self_service_meeting_detail_title" required>
                                 </div>
                             </div>
                             <div class="col-sm-4">
                                 <div class="form-group">
                                     <label>Berater*in</label>
-                                    <input type="text" id="meeting_detail_owner" class="form-control meeting-details" required>
+                                    <input type="text" id="calendar_self_service_meeting_detail_owner" class="form-control meeting-details" required>
                                 </div>
                             </div>
                             <div class="col-sm-4">
                                 <div class="form-group">
                                     <label>Möglicher Kontaktkanal</label>
-                                    <input type="text" id="meeting_detail_channel" class="form-control meeting-details" required>
+                                    <input type="text" id="calendar_self_service_meeting_detail_channel" class="form-control meeting-details" required>
                                 </div>
                             </div>
                         </div>
@@ -140,7 +140,7 @@
 
                 </div>
 
-                <div id="meeting_client_data_container">
+                <div id="calendar_self_service_meeting_client_data_container">
                     <div class="text-center">
                         <h3 style="margin-bottom:0px;">Persönliche Daten</h3>
                     </div>
@@ -148,26 +148,26 @@
                     <div class="alert alert-success">
                         <i class="fas fa-lock"></i> Ihre persönlichen Daten werden verschlüsselt übertragen und sind ausschließlich von der beratenden Person bis zum Tag des Termins einsehbar.
                         <br>
-                        <div id="self_service_privacy_text" class="collapse" style="overflow:hidden;">
+                        <div id="calendar_self_service_privacy_text" class="collapse" style="overflow:hidden;">
                             <!-- Loaded dynamically from mail_templates/self_service_privacy_text.html-->
                         </div>
-                        <a id="self_service_privacy_toggle" style="cursor:pointer;" data-toggle="collapse" data-target="#self_service_privacy_text" aria-expanded="false" aria-controls="self_service_privacy_text">
+                        <a id="calendar_self_service_privacy_toggle" style="cursor:pointer;" data-toggle="collapse" data-target="calendar_self_service_privacy_text" aria-expanded="false" aria-controls="self_service_privacy_text">
                             <i class="fas fa-caret-down"></i> Weitere Hinweise zum Datenschutz
                         </a>
                     </div>
-                    <form id="meeting_client_data_form">
+                    <form id="calendar_self_service_meeting_client_data_form">
                         <div class="row">
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label>Ihr Name:</label>
-                                    <input type="text" class="form-control terminmodal-input meeting-client" id="meeting_client_name" required>
+                                    <input type="text" class="form-control terminmodal-input calendar-self-service-meeting-client" id="calendar_self_service_meeting_client_name" required>
                                 </div>
                             </div>
 
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label>Gewünschter Kontaktkanal:</label>
-                                    <select id="meeting_client_channel" class="form-control terminmodal-input meeting-client" required>
+                                    <select id="calendar_self_service_meeting_client_channel" class="form-control terminmodal-input calendar-self-service-meeting-client" required>
 
                                     </select>
                                 </div>
@@ -177,25 +177,25 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label>Ihr Anliegen:</label>
-                                    <textarea id="meeting_client_issue" class="form-control terminmodal-input meeting-client" rows="4" style="resize: vertical;"></textarea>
+                                    <textarea id="calendar_self_service_meeting_client_issue" class="form-control terminmodal-input calendar-self-service-meeting-client" rows="4" style="resize: vertical;"></textarea>
                                 </div>
                             </div>
                             <div class="col-sm-6">
 
                                 <div class="form-group">
                                     <label>Ihre Telefonnummer:</label>
-                                    <input type="text" class="form-control terminmodal-input meeting-client" id="meeting_client_phone" placeholder="für Rückfragen oder bei Terminausfall">
+                                    <input type="text" class="form-control terminmodal-input calendar-self-service-meeting-client" id="calendar_self_service_meeting_client_phone" placeholder="für Rückfragen oder bei Terminausfall">
                                 </div>
                                 <div class="form-group">
                                     <label>Ihre E-Mail Adresse:</label>
-                                    <input type="text" class="form-control terminmodal-input meeting-client" id="meeting_client_mail" required="">
+                                    <input type="text" class="form-control terminmodal-input calendar-self-service-meeting-client" id="calendar_self_service_meeting_client_mail" required="">
                                 </div>
 
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-1 text-right">
-                                <input type="checkbox" id="meeting_client_survey" class="form-control terminmodal-input meeting-client">
+                                <input type="checkbox" id="calendar_self_service_meeting_client_survey" class="form-control terminmodal-input calendar-self-service-meeting-client">
                             </div>
                             <div class="col-sm-11">
                                 <div class="form-group">
@@ -210,9 +210,9 @@
                 <br>
                 <div class="row" style="margin-top: 10px;">
                     <div class="col-md-12 text-center">
-                        <button class="btn btn-lg btn-primary calendar-assign-button" id="meeting_assign_assign_button"><i class="far fa-calendar-plus"></i>&nbsp; Terminbuchung starten</button>
-                        <button class="btn btn-lg btn-secondary calendar-assign-button" id="meeting_assign_cancel_button"><i class="far fa-calendar-times"></i>&nbsp;Terminbuchung abbrechen</button>
-                        <button class="btn btn-lg btn-success calendar-assign-button" id="meeting_assign_save_button" type="submit" form="meeting_client_data_form"><i class="far fa-calendar-check"></i>&nbsp;Termin jetzt buchen</button>
+                        <button class="btn btn-lg btn-primary calendar-assign-button" id="calendar_self_service_meeting_assign_assign_button"><i class="far fa-calendar-plus"></i>&nbsp; Terminbuchung starten</button>
+                        <button class="btn btn-lg btn-secondary calendar-assign-button" id="calendar_self_service_meeting_assign_cancel_button"><i class="far fa-calendar-times"></i>&nbsp;Terminbuchung abbrechen</button>
+                        <button class="btn btn-lg btn-success calendar-assign-button" id="calendar_self_service_meeting_assign_save_button" type="submit" form="calendar_self_service_meeting_client_data_form"><i class="far fa-calendar-check"></i>&nbsp;Termin jetzt buchen</button>
                     </div>
                 </div>
                 <br>
@@ -233,23 +233,23 @@
 </div>
 
 <!-- Container for assign meeting feedback -->
-<div id="self_service_feedback_container" style="display: none;">
+<div id="calendar_self_service_feedback_container" style="display: none;">
 
     <div class="panel panel-default">
         <div class="panel-body">
             <div class="alert alert-success">
-                <div class="text-center" id="self_service_feedback_alert">
+                <div class="text-center" id="calendar_self_service_feedback_alert">
                     <h3>
                         <i class="fas fa-check-circle" style="color: #28a745;"></i>
                         Termin erfolgreich gebucht!
                     </h3>
-                    <p id="self_service_feedback_client_mail">
+                    <p id="calendar_self_service_feedback_client_mail">
 
                     </p>
                 </div>
             </div>
 
-            <div class="container" style="background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px; margin-top: 20px;" id="self_service_mail_template">
+            <div class="container" style="background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px; margin-top: 20px;" id="calendar_self_service_mail_template">
                 <!-- The mail content is displayed here after successful meeting appointment-->
             </div>
 
@@ -263,7 +263,7 @@
 </div>
 
 <!-- Modal for Assign meeting feedback -->
-<div class="modal fade" tabindex="-1" role="dialog" data-backdrop="static" id="meeting_assign_feedback_modal">
+<div class="modal fade" tabindex="-1" role="dialog" data-backdrop="static" id="calendar_self_service_meeting_assign_feedback_modal">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -277,7 +277,7 @@
 </div>
 
 <!-- Container for calendar help (loaded from mail_templates) -->
-<div class="container" style="margin-top:20px;" id="self_service_calendar_help">
+<div class="container" style="margin-top:20px;" id="calendar_self_service_calendar_help">
 </div>
 
 <!-- KALENDAR Box Ende-->

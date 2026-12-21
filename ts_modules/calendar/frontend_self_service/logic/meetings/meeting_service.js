@@ -3,14 +3,14 @@ export default class MeetingService {
     async getAdvisorList() {
         return await Stubegru.fetch.getJson("ts_modules/calendar/backend/meetings/get_advisors_self_service.php");
     }
-    async get(meetingId) {
+    async getMeeting(meetingId) {
         let meetingList = await Stubegru.fetch.getJson("ts_modules/calendar/backend/meetings/get_meetings_self_service.php", { meetingId: meetingId });
         return meetingList[0];
     }
-    async getAll() {
+    async getAllMeeting() {
         return await Stubegru.fetch.getJson("ts_modules/calendar/backend/meetings/get_meetings_self_service.php");
     }
-    async isBlock(meetingId) {
+    async isMeetingBlock(meetingId) {
         let resp = await Stubegru.fetch.postJson("ts_modules/calendar/backend/meetings/is_meeting_block.php", { meetingId: meetingId });
         if (resp.status == "error") {
             throw new Error(resp.message);
@@ -18,7 +18,7 @@ export default class MeetingService {
         ;
         return resp;
     }
-    async setBlock(meetingId, blockMeeting) {
+    async setMeetingBlock(meetingId, blockMeeting) {
         blockMeeting = blockMeeting ? 1 : 0;
         let resp = await Stubegru.fetch.postJson("ts_modules/calendar/backend/meetings/set_meeting_block.php", { meetingId: meetingId, blockMeeting: blockMeeting });
         if (resp.status == "error") {

@@ -1,10 +1,8 @@
 import Alert from '../../../../../components/alert/alert.js';
-import CalendarModule from '../calendar_module.js';
-import { SelfServiceMeeting } from './meeting_service.js';
+import CalendarModule, { SelfServiceMeeting } from '../calendar_module.js';
 
 export default class MeetingController {
 
-    meetingList: SelfServiceMeeting[];
 
     async init() {
         await this.refreshMeetingList();
@@ -12,18 +10,14 @@ export default class MeetingController {
     }
 
     async refreshMeetingList() {
-        this.meetingList = await CalendarModule.meetingService.getAll();
+        const meetingList = await CalendarModule.meetingService.getAllMeeting();
+        CalendarModule.state.meetingList = meetingList;
+        CalendarModule.calendarView.renderMeetings(meetingList);
     }
-
-    getMeeting(meetingId: string) {
-        return this.meetingList.find(e => e.id == meetingId);
-    }
-
-
 
     async clickOnMeetingHandler(meetingId: string) {
         try {
-            let meeting = await CalendarModule.meetingService.get(meetingId);
+            let meeting = await CalendarModule.meetingService.getMeeting(meetingId);
             this.openFreeMeeting(meeting.id);
         } catch (error) {
             Alert.alert({
@@ -36,17 +30,17 @@ export default class MeetingController {
     }
 
 
-    async openFreeMeeting(meetingId) {
+    openFreeMeeting = async (meetingId: string) => {
         let m = CalendarModule.meetingView;
 
-        m.setModalVisible(true);
+        m.modal.show();
         m.setModalTitle("Termindetails");
         await m.resetAllForms();
 
-        const meeting = this.getMeeting(meetingId);
+        const meeting = await CalendarModule.meetingService.getMeeting(meetingId);
         m.setMeetingDetailData(meeting);
 
-        let resp = await CalendarModule.meetingService.isBlock(meetingId);
+        let resp = await CalendarModule.meetingService.isMeetingBlock(meetingId);
         let isUnblocked = !resp.isBlocked;
         m.enableDetailMeetingForm(false);
         CalendarModule.meetingClientView.showAssignButtons(isUnblocked, false, false, false);
@@ -54,7 +48,7 @@ export default class MeetingController {
 
         if (resp.isBlocked) {
             m.setInfoAlert(`Dieser Termin ist gerade von einer anderen Person ausgewählt worden. Daher kann dieser Termin aktuell nicht vergeben werden. Bitte buchen Sie einen anderen Termin oder versuchen Sie es zu einem späteren Zeitpunkt nochmal!`);
-            await CalendarModule.calendarView.refresh();
+            await this.refreshMeetingList();
             return;
         }
 
