@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
-    "target": "esnext", /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */
-    "module": "esnext", /* Specify what module code is generated. */
-    "skipLibCheck": true, /* Skip type checking all .d.ts files. */
+    "target": "esnext",
+    "module": "nodenext",
+    "skipLibCheck": true
   },
   "include": ["ts_modules", "components"]
 }
