@@ -4,7 +4,7 @@ require_once "$BASE_PATH/utils/auth_and_database.php";
 permissionRequest("MAIL_LOG");
 
 try {
-    $selectStatement = $dbPdo->query("SELECT * FROM `mail_log` ORDER BY `timestamp` DESC;");
+    $selectStatement = $dbPdo->query("SELECT `id`, `timestamp`, `recipient`, `subject`, `attachmentName`, `status`, `initiator`, `mailMethod` FROM `mail_log` ORDER BY `timestamp` DESC;");
     $resultList = $selectStatement->fetchAll(PDO::FETCH_ASSOC);
     echo json_encode($resultList);
 
