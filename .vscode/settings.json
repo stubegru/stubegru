@@ -1,6 +1,8 @@
 {
     "files.exclude": {
-        "**/*.js": true,
+        "**/*.js": {
+            "when": "$(basename).ts"
+        },
         "CITATION.cff": true,
         "LICENSE": true,
         "package.json": true,
