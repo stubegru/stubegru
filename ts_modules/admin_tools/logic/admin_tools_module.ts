@@ -4,9 +4,6 @@ import AdminToolsView from "./admin_tools_view.js";
 
 export default class AdminToolsModule {
 
-    admin_tools_mail_log_table;
-    admin_tools_cronjob_mail_table;
-
     static state = {};
 
     static service: AdminToolsService;
