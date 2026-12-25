@@ -18,7 +18,7 @@
         "admin_tools.html"
     ],
     "js": [
-        "admin_tools.js"
+        "logic/admin_tools_module.js"
     ],
     "css": [],
     "cronjob": []

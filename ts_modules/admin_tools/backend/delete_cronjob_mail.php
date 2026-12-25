@@ -5,9 +5,9 @@ require_once "$BASE_PATH/utils/auth_and_database.php";
 permissionRequest("MAIL_LOG");
 
 try {
-    $mailId = $_GET["mailId"];
+    $mailId = $_GET["id"];
 
-    $deleteStatement = $dbPdo->prepare("DELETE FROM cronjob_mails WHERE id = :mailId;");
+    $deleteStatement = $dbPdo->prepare("DELETE FROM `cronjob_mails` WHERE id = :mailId;");
     $deleteStatement->bindValue(':mailId', $mailId);
     $deleteStatement->execute();
 
