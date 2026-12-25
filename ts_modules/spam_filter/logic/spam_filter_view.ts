@@ -1,6 +1,6 @@
 import Stubegru from "../../../components/stubegru_core/logic/stubegru.js";
 import StubegruModal from "../../../components/stubegru_core/logic/stubegru_modal.js";
-import { TableSortable } from "../../../components/table-sortable/ts_wrapper.js";
+import { TableSortable } from "../../../components/table-sortable/table_sortable_ts_wrapper.js";
 import UserUtils from "../../../components/user_utils/user_utils.js";
 import SpamFilterModule, { SpamFilter, SpamFilterListItem } from "./spam_filter_module.js";
 
@@ -29,9 +29,10 @@ export default class SpamFilterView {
             expires: "Ablaufdatum",
             actionButton: "",
         }
-        let searchInput = document.querySelector<HTMLInputElement>("#spam_filter_filter_input");
-        let searchInputClear = document.querySelector<HTMLInputElement>("#spam_filter_filter_clear_button");
-        this.table = new TableSortable("#spam_filter_table", tableColumns, searchInput, searchInputClear, 10, this.registerListItemButtons);
+        const searchInput = "#spam_filter_filter_input";
+        const searchInputClear = "#spam_filter_filter_clear_button";
+        const tableSelector = "#spam_filter_table";
+        this.table = new TableSortable(tableSelector, tableColumns, searchInput, searchInputClear, this.registerListItemButtons);
 
 
         Stubegru.dom.addEventListener("#spam_filter_create_button", "click", SpamFilterModule.controller.showSpamFilterModalForCreate);

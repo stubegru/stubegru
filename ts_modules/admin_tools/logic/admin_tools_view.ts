@@ -1,17 +1,39 @@
 import Stubegru from "../../../components/stubegru_core/logic/stubegru.js";
+import { TableSortable } from "../../../components/table-sortable/table_sortable_ts_wrapper.js";
+import UserUtils from "../../../components/user_utils/user_utils.js";
 import AdminToolsModule, { CronjobMailObject, MailLogObject } from "./admin_tools_module.js";
 
 export default class AdminToolsView {
 
+    cronjobMailTable: TableSortable;
+    mailLogTable: TableSortable;
+
     init() {
-        this.initMailLogTable();
         this.initCronjobMailTable();
+        this.initMailLogTable();
 
         document.querySelector("#admin_tools_execute_cronjob_button").addEventListener("click", AdminToolsModule.controller.handleExecuteCronjob);
-        document.querySelector("#mailLogKeepMails").innerHTML = `${stubegru.constants.CUSTOM_CONFIG.mailLogKeepDays} Tagen`;
+        document.querySelector("#admin_tools_mail_log_keep_days_label").innerHTML = `${Stubegru.constants.CUSTOM_CONFIG.mailLogKeepDays} Tagen`;
     }
 
-    async renderCronjobMailTable(mailList:CronjobMailObject[]) {
+
+    initCronjobMailTable() {
+        const columns = {
+            "date": "Geplantes Datum",
+            "recipient": "Empfänger",
+            "subject": "Betreff",
+            "attachmentName": "Anhang",
+            "type": "Typ",
+            "action": ""
+        };
+        const tableSelector = '#admin_tools_cronjob_mail_table';
+        const searchField = "#admin_tools_cronjob_mail_filter";
+        const clearSearchButton = "#admin_tools_cronjob_mail_clear_filter_button";
+
+        this.cronjobMailTable = new TableSortable(tableSelector, columns, searchField, clearSearchButton, this.registerCronjobMailDeleteButtons);
+    }
+
+    async renderCronjobMailTable(mailList: CronjobMailObject[]) {
         let tableDataList = [];
 
         for (const mail of mailList) {
@@ -28,55 +50,43 @@ export default class AdminToolsView {
             });
         }
 
-        //Add table data and refresh
-        this.admin_tools_cronjob_mail_table.setData(tableDataList, null);
-
-        //Keep sorting state consistent (the table plugin does not care about this...)
-        let sort = this.admin_tools_cronjob_mail_table._sorting;
-        sort.currentCol = sort.currentCol == '' ? "date" : sort.currentCol;
-        sort.dir = sort.dir == '' ? "asc" : (sort.dir == "asc" ? "desc" : "asc"); //<-- Yes, this looks ugly, but the sorting logic of this table-plugin is really crazy :D
-        this.admin_tools_cronjob_mail_table.sortData(sort.currentCol, sort.dir);
+        this.cronjobMailTable.update(tableDataList, "date");
     }
 
-    initCronjobMailTable() {
-        let tableOptions = {
-            data: [],
-            columns: {
-                "date": "Geplantes Datum",
-                "recipient": "Empfänger",
-                "subject": "Betreff",
-                "attachmentName": "Anhang",
-                "type": "Typ",
-                "action": ""
-            },
-            rowsPerPage: 10,
-            pagination: true,
-            nextText: "<i class='fas fa-angle-right'>",
-            prevText: "<i class='fas fa-angle-left'>",
-            searchField: document.getElementById("admin_tools_cronjob_mail_filter"),
-            tableDidUpdate: AdminTools.registerCronjobMailDeleteButtons
-        };
 
-        //@ts-expect-error
-        AdminTools.admin_tools_cronjob_mail_table = $('#admin_tools_cronjob_mail_table').tableSortable(tableOptions);
-
-        //Register clear filter button
-        document.querySelector("#admin_tools_cronjob_mail_clear_filter_button").addEventListener("click", () => {
-            document.querySelector("#admin_tools_cronjob_mail_filter").value = "";
-            document.querySelector("#admin_tools_cronjob_mail_filter").dispatchEvent(new Event("input"));
+    registerCronjobMailDeleteButtons() {
+        document.querySelectorAll(".cronjob-mail-delete-button").forEach((elem) => {
+            let mailId = elem.getAttribute("data-mail-id");
+            elem.addEventListener("click", () => AdminToolsModule.controller.handleDeleteCronjobMail(mailId));
         })
     }
 
+    showCronjobOutput(text: string) {
+        document.querySelector("#admin_tools_cronjob_log").innerHTML = text;
+        Stubegru.dom.show("#admin_tools_cronjob_log");
+    }
 
 
+    initMailLogTable() {
+        const columns = {
+            "timestamp": "Datum",
+            "recipient": "Empfänger",
+            "subject": "Betreff",
+            "attachmentName": "Anhang",
+            "status": "Status",
+            "initiator": "Absender",
+            "mailMethod": "Protokoll"
+        };
+        const tableSelector = '#admin_tools_mail_log_table';
+        const searchInput = "#admin_tools_mail_log_filter";
+        const searchClearButton = "#admin_tools_mail_log_clear_filter_button";
 
+        this.mailLogTable = new TableSortable(tableSelector, columns, searchInput, searchClearButton);
+    }
 
-
-
-
-    async renderMailLogTable(logList :MailLogObject[]) {
+    async renderMailLogTable(logList: MailLogObject[]) {
         let tableDataList = [];
-        let userList = await stubegru.modules.userUtils.getAllUsers();
+        let userList = await UserUtils.getAllUsers();
 
         for (const mail of logList) {
             let status = `<span class="label label-${mail.status == "OK" ? "success" : "danger"}">${mail.status}</span>`;
@@ -93,57 +103,7 @@ export default class AdminToolsView {
             });
         }
 
-        //Add table data and refresh
-        AdminTools.admin_tools_mail_log_table.setData(tableDataList, null);
-
-        //Keep sorting state consistent (the table plugin does not care about this...)
-        let sort = AdminTools.admin_tools_mail_log_table._sorting;
-        sort.currentCol = sort.currentCol == '' ? "timestamp" : sort.currentCol;
-        sort.dir = sort.dir == '' ? "asc" : (sort.dir == "asc" ? "desc" : "asc"); //<-- Yes, this looks ugly, but the sorting logic of this table-plugin is really crazy :D
-        AdminTools.admin_tools_mail_log_table.sortData(sort.currentCol, sort.dir);
-    }
-
-    initMailLogTable() {
-        let tableOptions = {
-            data: [],
-            columns: {
-                "timestamp": "Datum",
-                "recipient": "Empfänger",
-                "subject": "Betreff",
-                "attachmentName": "Anhang",
-                "status": "Status",
-                "initiator": "Absender",
-                "mailMethod": "Protokoll"
-            },
-            rowsPerPage: 10,
-            pagination: true,
-            nextText: "<i class='fas fa-angle-right'>",
-            prevText: "<i class='fas fa-angle-left'>",
-            searchField: document.getElementById("admin_tools_mail_log_filter"),
-        };
-
-        //@ts-expect-error
-        AdminTools.admin_tools_mail_log_table = $('#admin_tools_mail_log_table').tableSortable(tableOptions);
-
-        //Register clear filter button
-        document.querySelector("#admin_tools_mail_log_clear_filter_button").addEventListener("click", () => {
-            document.querySelector("#admin_tools_mail_log_filter").value = "";
-            document.querySelector("#admin_tools_mail_log_filter").dispatchEvent(new Event("input"));
-        })
-    }
-
-
-
-    registerCronjobMailDeleteButtons() {
-        document.querySelectorAll(".cronjob-mail-delete-button").forEach((elem) => {
-            let mailId = elem.getAttribute("data-mail-id");
-            elem.addEventListener("click", () => AdminTools.deleteCronjobMail(mailId));
-        })
-    }
-
-    showCronjobOutput(text: string) {
-        document.querySelector("#admin_tools_cronjob_log").innerHTML = text;
-        Stubegru.dom.show("#admin_tools_cronjob_log");
+        this.mailLogTable.update(tableDataList, "timestamp");
     }
 
 }

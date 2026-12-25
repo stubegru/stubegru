@@ -1,7 +1,7 @@
 import Stubegru from '../../../components/stubegru_core/logic/stubegru.js';
 import StubegruModal from '../../../components/stubegru_core/logic/stubegru_modal.js';
 import StubegruToggle from '../../../components/stubegru_toggle/stubegru_toggle.js';
-import { TableSortable } from '../../../components/table-sortable/ts_wrapper.js';
+import { TableSortable } from '../../../components/table-sortable/table_sortable_ts_wrapper.js';
 import { Permission } from '../../../components/user_utils/permission_request.js';
 import { StubegruUser, StubegruUserWithPerm } from '../../../components/user_utils/user_utils.js';
 import UserManagementModule, { UserListItem, UserManagementDataForUpdate, UserRole } from './user_management_module.js';
@@ -33,9 +33,10 @@ export default class UserManagementView {
             roleText: "Rolle",
             actionButton: "",
         }
-        let searchInput = document.querySelector<HTMLInputElement>("#user_management_filter_input");
-        let searchInputClear = document.querySelector<HTMLInputElement>("#user_management_filter_clear_button");
-        this.table = new TableSortable("#user_management_table", tableColumns, searchInput, searchInputClear, 10, this.registerListItemButtons);
+        const searchInput = "#user_management_filter_input";
+        const searchInputClear = "#user_management_filter_clear_button";
+        const tableSelector = "#user_management_table";
+        this.table = new TableSortable(tableSelector, tableColumns, searchInput, searchInputClear, this.registerListItemButtons);
 
         Stubegru.dom.addEventListener("#user_management_create_user_button", "click", UserManagementModule.controller.showUserModalForCreate);
 

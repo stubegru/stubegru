@@ -10,17 +10,25 @@ export class TableSortable {
         searchField: undefined,
         tableDidUpdate: undefined,
     };
-    constructor(selector, columns, searchInput, searchClearBtn, rowsPerPage = 10, onUpdate) {
+    constructor(tableSelector, columns, searchInput, searchClearButton, onUpdate, rowsPerPage) {
+        const resolvedSearchInput = typeof searchInput === "string"
+            ? document.querySelector(searchInput)
+            : searchInput;
+        const resolvedSearchClearBtn = typeof searchClearButton === "string"
+            ? document.querySelector(searchClearButton)
+            : searchClearButton;
         this.options.columns = columns;
-        this.options.searchField = searchInput;
-        this.options.rowsPerPage = rowsPerPage;
+        this.options.searchField = resolvedSearchInput;
+        this.options.rowsPerPage = rowsPerPage || 10;
         this.options.tableDidUpdate = onUpdate || function () { };
         //@ts-expect-error 
-        this.table = $(selector).tableSortable(this.options);
-        searchClearBtn.addEventListener("click", () => {
-            searchInput.value = "";
-            searchInput.dispatchEvent(new Event("input"));
-        });
+        this.table = $(tableSelector).tableSortable(this.options);
+        if (resolvedSearchInput && resolvedSearchClearBtn) {
+            resolvedSearchClearBtn.addEventListener("click", () => {
+                resolvedSearchInput.value = "";
+                resolvedSearchInput.dispatchEvent(new Event("input"));
+            });
+        }
     }
     update(data, sortingColumn, sortingDirection = "asc") {
         //Add table data and refresh

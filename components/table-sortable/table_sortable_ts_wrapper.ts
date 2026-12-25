@@ -13,19 +13,29 @@ export class TableSortable {
         tableDidUpdate: undefined,
     };
 
-    constructor(selector: string, columns: object, searchInput: HTMLInputElement, searchClearBtn: HTMLElement, rowsPerPage = 10, onUpdate?: Function) {
+    constructor(tableSelector: string | HTMLElement, columns: object, searchInput?: string | HTMLInputElement, searchClearButton?: string | HTMLElement, onUpdate?: Function, rowsPerPage?: number) {
+
+        const resolvedSearchInput = typeof searchInput === "string"
+            ? document.querySelector<HTMLInputElement>(searchInput)
+            : searchInput;
+        const resolvedSearchClearBtn = typeof searchClearButton === "string"
+            ? document.querySelector<HTMLElement>(searchClearButton)
+            : searchClearButton;
+
         this.options.columns = columns;
-        this.options.searchField = searchInput;
-        this.options.rowsPerPage = rowsPerPage;
+        this.options.searchField = resolvedSearchInput;
+        this.options.rowsPerPage = rowsPerPage || 10;
         this.options.tableDidUpdate = onUpdate || function () { };
 
         //@ts-expect-error 
-        this.table = $(selector).tableSortable(this.options);
+        this.table = $(tableSelector).tableSortable(this.options);
 
-        searchClearBtn.addEventListener("click", () => {
-            searchInput.value = "";
-            searchInput.dispatchEvent(new Event("input"));
-        })
+        if (resolvedSearchInput && resolvedSearchClearBtn) {
+            resolvedSearchClearBtn.addEventListener("click", () => {
+                resolvedSearchInput.value = "";
+                resolvedSearchInput.dispatchEvent(new Event("input"));
+            });
+        }
     }
 
 
@@ -45,7 +55,7 @@ export class TableSortable {
      * @param column id of the sorting column
      * @param direction "asc" or "desc" for sorting direction
      */
-    restoreSortState(column: string, direction: SortingDirection = "asc") {
+    private restoreSortState(column: string, direction: SortingDirection = "asc") {
         let sort = this.table._sorting;
         sort.currentCol = sort.currentCol == '' ? column : sort.currentCol;
         let swappedDirection = direction == "asc" ? "desc" : "asc";
